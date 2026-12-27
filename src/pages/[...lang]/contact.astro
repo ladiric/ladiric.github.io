@@ -1,0 +1,217 @@
+---
+// Contact form. It posts to the site's Cloudflare Worker (worker/site), which checks Turnstile and emails the
+// message on; no email address or phone number appears on the site. The two public settings come from the
+// build environment (GitHub repository variables, or .env locally); without the Worker's address the form is off.
+import type { GetStaticPaths } from 'astro';
+import SimplePage from '../../components/SimplePage.astro';
+import LanguageRedirect from '../../components/LanguageRedirect.astro';
+import { defaultLanguage, languages, multilingual, pagePath, ui, uiTable } from '../../lib/cv';
+
+// One page per language: /contact/ with one language; /en/contact/, /hu/contact/ … with several, where /contact/ itself
+// forwards to the visitor's language.
+export const getStaticPaths = (() =>
+	multilingual
+		? [...languages.map((lang) => ({ params: { lang }, props: { lang } })), { params: { lang: undefined }, props: { lang: undefined } }]
+		: [{ params: { lang: undefined }, props: { lang: languages[0] } }]) satisfies GetStaticPaths;
+const { lang: pageLang } = Astro.props as { lang?: string };
+const lang = pageLang ?? defaultLanguage;
+const u = ui(lang);
+
+const api = (import.meta.env.PUBLIC_API_URL ?? '').replace(/\/$/, '');
+const endpoint = api && `${api}/contact`;
+// Turnstile's documented test key (always passes) when none is set, so the page can be tried locally.
+const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITEKEY || '1x00000000000000000000AA';
+---
+
+{!pageLang && <LanguageRedirect path="/contact/" title={u('contact')} />}
+{pageLang && (
+<SimplePage title={u('contact')} description={u('contactDescription')} lang={lang} page="/contact/">
+	<p>{u('contactIntro')}</p>
+
+	{!endpoint && <p class="notice">{u('contactUnavailable')}</p>}
+
+	<form class="contact" data-contact data-endpoint={endpoint} novalidate={false}>
+		<label>
+			<span>{u('fieldName')}</span>
+			<input name="name" autocomplete="name" required maxlength="100" />
+		</label>
+		<label>
+			<span>{u('fieldEmail')}</span>
+			<input name="email" type="email" autocomplete="email" required maxlength="200" />
+		</label>
+		<label>
+			<span>{u('fieldMessage')}</span>
+			<textarea name="message" rows="7" required minlength="10" maxlength="5000"></textarea>
+		</label>
+
+		<!-- For bots only: people never see or fill this field. -->
+		<div class="trap" aria-hidden="true">
+			<label>Website <input name="website" tabindex="-1" autocomplete="off" /></label>
+		</div>
+		<input type="hidden" name="started" />
+		<input type="hidden" name="page" />
+
+		<div class="cf-turnstile" data-sitekey={sitekey} data-theme="auto" data-size="flexible" data-language={lang}></div>
+		<script is:inline>
+			// The full-size check is at least 300px wide, too wide for a small phone: there it uses the compact one.
+			// Runs before Turnstile's script, which reads data-size when it draws the check.
+			if (window.innerWidth < 400) document.querySelectorAll('.cf-turnstile').forEach((el) => (el.dataset.size = 'compact'));
+		</script>
+
+		<button type="submit" disabled={!endpoint}>{u('sendButton')}</button>
+		<p class="status" role="status" aria-live="polite" tabindex="-1" data-status></p>
+		<p class="fine" set:html={u('contactFine', { x: pagePath('/privacy/', lang) })} />
+	</form>
+	<noscript><p class="notice">{u('contactNoScript')}</p></noscript>
+	<script type="application/json" data-ui-texts set:html={JSON.stringify(uiTable(lang))} />
+</SimplePage>
+)}
+
+<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+<script>
+	import { uiText } from '../../lib/ui-client';
+	const form = document.querySelector<HTMLFormElement>('[data-contact]')!;
+	const status = form.querySelector<HTMLElement>('[data-status]')!;
+	const button = form.querySelector('button')!;
+	const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement;
+	field('started').value = String(Date.now());
+	field('page').value = location.href;
+
+	// The Worker's answers, as interface texts.
+	const messages: Record<string, string> = {
+		ok: 'contactSent',
+		invalid: 'contactInvalid',
+		captcha: 'contactCaptcha',
+		send: 'contactSendError',
+		network: 'contactNetwork',
+	};
+	const show = (key: string, ok = false) => {
+		status.textContent = uiText(messages[key] ?? messages.send);
+		status.className = `status ${ok ? 'is-ok' : 'is-error'}`;
+		status.focus();
+	};
+
+	form.addEventListener('submit', async (event) => {
+		event.preventDefault();
+		if (!form.reportValidity()) return;
+		button.disabled = true;
+		button.textContent = uiText('sending');
+		try {
+			const res = await fetch(form.dataset.endpoint!, { method: 'POST', body: new FormData(form) });
+			const out = await res.json().catch(() => ({ ok: false, error: 'send' }));
+			if (out.ok) {
+				show('ok', true);
+				form.reset();
+				(window as { siteTrack?: (e: string) => void }).siteTrack?.('contact-sent');
+			} else show(out.error);
+		} catch {
+			show('network');
+		} finally {
+			button.disabled = false;
+			button.textContent = uiText('sendButton');
+			field('started').value = String(Date.now());
+			(window as { turnstile?: { reset: () => void } }).turnstile?.reset();
+		}
+	});
+</script>
+
+<style>
+	.contact {
+		display: grid;
+		gap: 1rem;
+		margin-top: 1.25rem;
+	}
+
+	label {
+		display: grid;
+		gap: 0.35rem;
+	}
+
+	label span {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		text-transform: uppercase;
+		letter-spacing: 0.1em;
+		color: var(--muted);
+	}
+
+	input,
+	textarea {
+		font: inherit;
+		color: var(--fg);
+		background: var(--bg);
+		border: 1px solid var(--line);
+		border-radius: 0.5rem;
+		padding: 0.6rem 0.75rem;
+	}
+
+	textarea {
+		resize: vertical;
+	}
+
+	input:focus-visible,
+	textarea:focus-visible,
+	button:focus-visible {
+		outline: 2px solid var(--blue-ring);
+		outline-offset: 1px;
+		border-color: var(--link);
+	}
+
+	.trap {
+		position: absolute;
+		left: -10000px;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+	}
+
+	button {
+		justify-self: start;
+		font: inherit;
+		font-weight: 600;
+		color: var(--on-blue);
+		background: var(--blue);
+		border: 0;
+		border-radius: 999px;
+		padding: 0.6rem 1.4rem;
+		cursor: pointer;
+	}
+
+	button:disabled {
+		opacity: 0.55;
+		cursor: not-allowed;
+	}
+
+	.status:empty {
+		display: none;
+	}
+
+	.status {
+		margin: 0;
+		padding: 0.6rem 0.8rem;
+		border-radius: 0.5rem;
+	}
+
+	.status.is-ok {
+		background: var(--blue-tint);
+		color: var(--fg);
+	}
+
+	.status.is-error {
+		background: rgba(200, 60, 60, 0.1);
+		color: var(--fg);
+	}
+
+	.notice {
+		padding: 0.6rem 0.8rem;
+		border-radius: 0.5rem;
+		background: var(--blue-tint);
+	}
+
+	.fine {
+		margin: 0;
+		font-size: 0.85rem;
+		color: var(--muted) !important;
+	}
+</style>

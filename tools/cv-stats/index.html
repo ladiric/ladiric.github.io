@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="robots" content="noindex" />
+		<title>Site statistics · ladiric.me</title>
+		<style>
+			:root {
+				color-scheme: light dark;
+				--bg: #f4f5f8;
+				--card: #fff;
+				--fg: #1b2230;
+				--muted: #555b66;
+				--line: #d8dce5;
+				--accent: #3468b8;
+				--bar: #3468b833;
+			}
+			@media (prefers-color-scheme: dark) {
+				:root {
+					--bg: #0e1420;
+					--card: #161f2e;
+					--fg: #e6e9ef;
+					--muted: #9aa3b2;
+					--line: #2a3446;
+					--accent: #7fa6e6;
+					--bar: #7fa6e633;
+				}
+			}
+			body {
+				margin: 0;
+				background: var(--bg);
+				color: var(--fg);
+				font: 15px/1.5 Inter, system-ui, sans-serif;
+			}
+			main {
+				max-width: 72rem;
+				margin: 0 auto;
+				padding: 1.5rem 1.25rem 3rem;
+			}
+			header {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: baseline;
+				gap: 0.5rem 1.5rem;
+				margin-bottom: 1.25rem;
+			}
+			h1 {
+				margin: 0;
+				font-size: 1.5rem;
+			}
+			.periods button {
+				font: inherit;
+				padding: 0.3rem 0.8rem;
+				border: 1px solid var(--line);
+				background: var(--card);
+				color: var(--fg);
+				border-radius: 999px;
+				cursor: pointer;
+			}
+			.periods button[aria-pressed='true'] {
+				background: var(--accent);
+				border-color: var(--accent);
+				color: #fff;
+			}
+			.note {
+				color: var(--muted);
+				font-size: 0.85rem;
+			}
+			.note a {
+				color: var(--accent);
+			}
+			.tiles {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+				gap: 0.75rem;
+				margin-bottom: 1rem;
+			}
+			.tile,
+			section {
+				background: var(--card);
+				border: 1px solid var(--line);
+				border-radius: 0.6rem;
+				padding: 0.9rem 1rem;
+			}
+			.tile b {
+				display: block;
+				font-size: 1.6rem;
+				font-variant-numeric: tabular-nums;
+			}
+			.tile span,
+			h2 {
+				font: 500 0.72rem/1.2 ui-monospace, 'JetBrains Mono', monospace;
+				letter-spacing: 0.1em;
+				text-transform: uppercase;
+				color: var(--muted);
+			}
+			h2 {
+				margin: 0 0 0.6rem;
+			}
+			.grid {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+				gap: 0.75rem;
+			}
+			.wide {
+				grid-column: 1 / -1;
+			}
+			table {
+				width: 100%;
+				border-collapse: collapse;
+			}
+			td {
+				padding: 0.2rem 0;
+				vertical-align: top;
+			}
+			td.k {
+				position: relative;
+				padding-left: 0.4rem;
+				overflow-wrap: anywhere;
+			}
+			td.k i {
+				position: absolute;
+				inset: 0.1rem auto 0.1rem 0;
+				background: var(--bar);
+				border-radius: 3px;
+				z-index: 0;
+			}
+			td.k span {
+				position: relative;
+			}
+			td.n {
+				width: 4rem;
+				text-align: right;
+				font-variant-numeric: tabular-nums;
+			}
+			.empty {
+				color: var(--muted);
+				font-style: italic;
+			}
+			svg {
+				display: block;
+				width: 100%;
+				height: 140px;
+			}
+			svg rect {
+				fill: var(--accent);
+			}
+			svg text {
+				fill: var(--muted);
+				font-size: 10px;
+			}
+			.error {
+				padding: 0.8rem 1rem;
+				border-radius: 0.5rem;
+				background: #c83c3c1a;
+			}
+		</style>
+	</head>
+	<body>
+		<main>
+			<header>
+				<h1>Site statistics</h1>
+				<div class="periods" role="group" aria-label="Period">
+					<button type="button" data-days="7">7 days</button>
+					<button type="button" data-days="30">30 days</button>
+					<button type="button" data-days="90">90 days</button>
+				</div>
+				<p class="note">
+					Events from the site's Worker (Workers Analytics Engine, kept 3 months). Page speed, and visits counted by Cloudflare
+					itself, are in <a href="https://dash.cloudflare.com/?to=/:account/web-analytics" target="_blank" rel="noopener">Web Analytics</a>.
+				</p>
+			</header>
+			<div id="out"><p class="note">Loading…</p></div>
+		</main>
+
+		<script>
+			const out = document.getElementById('out');
+			const NAMES = {
+				pageview: 'Page views',
+				'cv-download': 'CV downloads',
+				'contact-open': 'Contact page opened',
+				'contact-sent': 'Messages sent',
+				outbound: 'Outside links',
+				'card-open': 'Cards opened',
+				search: 'Searches',
+			};
+			const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+			const table = (title, rows, opts = {}) => {
+				const max = Math.max(1, ...rows.map((r) => r.n));
+				const body = rows.length
+					? `<table>${rows
+							.map(
+								(r) =>
+									`<tr><td class="k"><i style="width:${((r.n / max) * 100).toFixed(1)}%"></i><span>${esc((opts.label ?? ((k) => k))(r.key) || '—')}</span></td><td class="n">${r.n.toLocaleString('en-US')}</td></tr>`,
+							)
+							.join('')}</table>`
+					: '<p class="empty">Nothing yet</p>';
+				return `<section class="${opts.wide ? 'wide' : ''}"><h2>${title}</h2>${body}</section>`;
+			};
+			// Page views per day as bars, with a date under the first, middle and last.
+			const chart = (rows, days) => {
+				const byDay = new Map(rows.map((r) => [r.key, r.n]));
+				const list = [];
+				for (let i = days - 1; i >= 0; i--) {
+					const d = new Date(Date.now() - i * 86400000).toISOString().slice(0, 10);
+					list.push([d, byDay.get(d) ?? 0]);
+				}
+				const max = Math.max(1, ...list.map(([, n]) => n));
+				const w = 1000 / list.length;
+				const bars = list
+					.map(([d, n], i) => {
+						const h = (n / max) * 110;
+						return `<rect x="${(i * w + w * 0.15).toFixed(1)}" y="${(115 - h).toFixed(1)}" width="${(w * 0.7).toFixed(1)}" height="${h.toFixed(1)}" rx="1.5"><title>${d}: ${n}</title></rect>`;
+					})
+					.join('');
+				const labels = [0, Math.floor(list.length / 2), list.length - 1]
+					.map((i) => `<text x="${(i * w + w / 2).toFixed(1)}" y="134" text-anchor="middle">${list[i][0].slice(5)}</text>`)
+					.join('');
+				return `<section class="wide"><h2>Page views per day (most: ${max})</h2><svg viewBox="0 0 1000 140" preserveAspectRatio="none" role="img" aria-label="Page views per day">${bars}${labels}</svg></section>`;
+			};
+
+			async function load(days) {
+				document.querySelectorAll('[data-days]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.days === String(days))));
+				history.replaceState(null, '', `?days=${days}`);
+				out.innerHTML = '<p class="note">Loading…</p>';
+				let data;
+				try {
+					const res = await fetch(`/__stats/api?days=${days}`);
+					data = await res.json();
+					if (!res.ok) throw new Error(data.error || res.statusText);
+				} catch (error) {
+					out.innerHTML = `<p class="error">${esc(error.message)}</p>`;
+					return;
+				}
+				const total = Object.fromEntries(data.events.map((r) => [r.key, r.n]));
+				const tiles = Object.entries(NAMES)
+					.map(([k, name]) => `<div class="tile"><b>${(total[k] ?? 0).toLocaleString('en-US')}</b><span>${name}</span></div>`)
+					.join('');
+				out.innerHTML = `<div class="tiles">${tiles}</div><div class="grid">
+					${chart(data.daily, data.days)}
+					${table('CV downloads', data.downloads)}
+					${table('Pages', data.pages)}
+					${table('Came from', data.referrers)}
+					${table('Outside links clicked', data.outbound)}
+					${table('Cards opened', data.cards)}
+					${table('Searches', data.searches)}
+					${table('Language', data.languages)}
+					${table('Countries', data.countries)}
+					${table('Devices', data.devices)}
+				</div>`;
+			}
+
+			document.querySelectorAll('[data-days]').forEach((b) => b.addEventListener('click', () => load(Number(b.dataset.days))));
+			load(Number(new URLSearchParams(location.search).get('days')) || 30);
+		</script>
+	</body>
+</html>

@@ -1,0 +1,21 @@
+ladiric.me
+Copyright 2026 Richárd Ládi (https://ladiric.me)
+
+This product includes software developed by Richárd Ládi (https://ladiric.me).
+
+If you use, copy or adapt this code, keep this NOTICE file with it and credit
+"Richárd Ládi (https://ladiric.me)" wherever your project lists its credits or
+third-party notices, for example in its README, an "About" or credits page, or
+the site's footer, as required by section 4(d) of the Apache License 2.0.
+
+The license covers the source code only. It does not cover:
+
+- the CV content: src/data/cv.json, the texts on the site and the PDF CVs
+  generated from them (personal data of Richárd Ládi, all rights reserved);
+- the personal logo and icons: public/favicon*.png, public/favicon.ico,
+  public/apple-touch-icon.png (all rights reserved);
+- the company and school logos in public/logos/, which are trademarks of their
+  owners and are used here only to name them;
+- third-party parts under their own licenses: the fonts in tools/pdf/fonts/
+  (SIL Open Font License 1.1) and the Lucide icons in src/icons/lucide/
+  (ISC License, see src/icons/lucide/LICENSE).

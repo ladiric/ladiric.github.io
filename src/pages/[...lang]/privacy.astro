@@ -1,0 +1,45 @@
+---
+// Privacy notice for the site, in every language (interface texts privacy…): hosting, cookieless visit
+// statistics and the contact form (both Cloudflare), and the settings kept in the browser. No cookies are used,
+// so there is no banner.
+import type { GetStaticPaths } from 'astro';
+import SimplePage from '../../components/SimplePage.astro';
+import LanguageRedirect from '../../components/LanguageRedirect.astro';
+import { defaultLanguage, formatUpdated, languages, multilingual, pagePath, ui } from '../../lib/cv';
+
+// One page per language: /privacy/ with one language; /en/privacy/, /hu/privacy/ … with several, where /privacy/ itself
+// forwards to the visitor's language.
+export const getStaticPaths = (() =>
+	multilingual
+		? [...languages.map((lang) => ({ params: { lang }, props: { lang } })), { params: { lang: undefined }, props: { lang: undefined } }]
+		: [{ params: { lang: undefined }, props: { lang: languages[0] } }]) satisfies GetStaticPaths;
+const { lang: pageLang } = Astro.props as { lang?: string };
+const lang = pageLang ?? defaultLanguage;
+const u = ui(lang);
+const sections = ['Stats', 'Contact', 'Hosting', 'Browser', 'Rights'];
+---
+
+{!pageLang && <LanguageRedirect path="/privacy/" title={u('privacy')} />}
+{pageLang && (
+<SimplePage title={u('privacy')} description={u('privacyDescription')} lang={lang} page="/privacy/">
+	<p set:html={u('privacyIntro')} />
+	{
+		sections.map((s) => (
+			<>
+				<h2>{u(`privacy${s}Title`)}</h2>
+				<p set:html={u(`privacy${s}`, { x: pagePath('/contact/', lang) })} />
+			</>
+		))
+	}
+	<p class="updated">{u('lastUpdated', { x: formatUpdated('long', lang) })}</p>
+</SimplePage>
+)}
+
+<style>
+	.updated {
+		margin-top: 1.5rem;
+		font-size: 0.85rem;
+		font-style: italic;
+		color: var(--muted) !important;
+	}
+</style>

@@ -1,0 +1,21 @@
+// The site's back end: a Cloudflare Worker for the contact form and the visit statistics, deployed on its own
+// (`npx wrangler deploy` in this folder), beside the static site on GitHub Pages. See README.md.
+{
+	"name": "ladiric-site",
+	"main": "src/index.js",
+	"compatibility_date": "2026-12-01",
+	// Serves on the site's own domain, so the browser talks to ladiric.me only (and blockers leave it alone).
+	"routes": [{ "pattern": "api.ladiric.me", "custom_domain": true }],
+	// The contact form sends to your own verified inbox only. The address is a secret (TO_ADDRESS), never in
+	// this file, so it stays out of the repository.
+	"send_email": [{ "name": "EMAIL" }],
+	// Visit statistics: one data point per page view or action, kept by Cloudflare for three months.
+	"analytics_engine_datasets": [{ "binding": "STATS", "dataset": "ladiric_site" }],
+	"vars": {
+		// Pages allowed to post: the site, and the local dev server for testing.
+		"ALLOWED_ORIGINS": "https://ladiric.me,http://localhost:4321",
+		// The contact form's sender, on ladiric.me (onboarded for Email Sending in Cloudflare).
+		"FROM_ADDRESS": "contact-form@ladiric.me",
+	},
+	// Secrets, set once with `npx wrangler secret put <NAME>`: TURNSTILE_SECRET, TO_ADDRESS.
+}

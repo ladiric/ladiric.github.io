@@ -1,0 +1,1317 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="robots" content="noindex" />
+		<title>CV editor</title>
+		<style>
+			:root {
+				--bg: #f2f4f7;
+				--surface: #ffffff;
+				--fg: #1b2230;
+				--muted: #5d6676;
+				--line: #d9dee6;
+				--blue: #3468b8;
+				--blue-tint: #e6ecf6;
+				--red: #b42318;
+				--red-tint: #fdecea;
+				--green: #2f7d4f;
+				--mono: 'JetBrains Mono', ui-monospace, monospace;
+				color-scheme: light;
+			}
+			* {
+				box-sizing: border-box;
+			}
+			body {
+				margin: 0;
+				font: 15px/1.5 Inter, system-ui, sans-serif;
+				color: var(--fg);
+				background: var(--bg);
+				height: 100dvh;
+				display: grid;
+				grid-template-rows: auto 1fr;
+			}
+			button,
+			input,
+			select,
+			textarea {
+				font: inherit;
+				color: inherit;
+			}
+			button {
+				cursor: pointer;
+				border: 1px solid var(--line);
+				background: var(--surface);
+				border-radius: 8px;
+				padding: 0.3rem 0.75rem;
+			}
+			button:hover {
+				border-color: var(--blue);
+				color: var(--blue);
+			}
+			button.primary {
+				background: var(--blue);
+				border-color: var(--blue);
+				color: #fff;
+				font-weight: 600;
+			}
+			button.primary:disabled {
+				opacity: 0.45;
+				cursor: default;
+			}
+			button.icon {
+				padding: 0.1rem 0.45rem;
+				font-size: 0.85rem;
+				color: var(--muted);
+			}
+			button.danger:hover {
+				border-color: var(--red);
+				color: var(--red);
+			}
+			.top {
+				display: flex;
+				align-items: center;
+				gap: 1rem;
+				padding: 0.6rem 1.25rem;
+				background: var(--surface);
+				border-bottom: 1px solid var(--line);
+			}
+			.top strong {
+				font-size: 1.05rem;
+			}
+			.top .file {
+				font-family: var(--mono);
+				font-size: 0.8rem;
+				color: var(--muted);
+			}
+			#status {
+				margin-left: auto;
+				font-size: 0.85rem;
+				color: var(--muted);
+			}
+			#status.dirty {
+				color: var(--blue);
+				font-weight: 600;
+			}
+			#status.saved {
+				color: var(--green);
+			}
+			.top a {
+				color: var(--blue);
+				font-size: 0.9rem;
+			}
+			.layout {
+				display: grid;
+				grid-template-columns: 11rem 19rem minmax(0, 1fr);
+				min-height: 0;
+			}
+			.layout > * {
+				overflow-y: auto;
+				min-height: 0;
+			}
+			#sections {
+				padding: 0.75rem 0.5rem;
+				border-right: 1px solid var(--line);
+			}
+			#sections button {
+				display: block;
+				width: 100%;
+				text-align: left;
+				border: 0;
+				background: none;
+				padding: 0.35rem 0.75rem;
+				border-radius: 6px;
+			}
+			#sections button[aria-current='true'] {
+				background: var(--blue-tint);
+				color: var(--blue);
+				font-weight: 600;
+			}
+			#items {
+				border-right: 1px solid var(--line);
+				background: var(--surface);
+				display: flex;
+				flex-direction: column;
+			}
+			#items .list {
+				flex: 1;
+				overflow-y: auto;
+				padding: 0.5rem;
+			}
+			#items .item {
+				display: block;
+				width: 100%;
+				text-align: left;
+				border: 1px solid transparent;
+				background: none;
+				padding: 0.45rem 0.65rem;
+				border-radius: 8px;
+				margin-bottom: 2px;
+			}
+			#items .item:hover {
+				border-color: var(--line);
+				color: inherit;
+			}
+			#items .item[aria-current='true'] {
+				background: var(--blue-tint);
+				border-color: var(--blue);
+			}
+			#items .item small {
+				display: block;
+				color: var(--muted);
+				font-size: 0.78rem;
+				white-space: nowrap;
+				overflow: hidden;
+				text-overflow: ellipsis;
+			}
+			#items .item.private {
+				opacity: 0.6;
+			}
+			#items .tools {
+				padding: 0.6rem;
+				border-top: 1px solid var(--line);
+				display: flex;
+				gap: 0.4rem;
+				flex-wrap: wrap;
+			}
+			#items .search {
+				width: auto;
+				margin: 0.6rem 0.6rem 0;
+				padding: 0.35rem 0.6rem;
+				border: 1px solid var(--line);
+				border-radius: 8px;
+			}
+			#form {
+				padding: 1.25rem 1.75rem 6rem;
+			}
+			#form h1 {
+				margin: 0 0 0.25rem;
+				font-size: 1.35rem;
+			}
+			#form .hint-top {
+				color: var(--muted);
+				margin: 0 0 1.25rem;
+				font-size: 0.9rem;
+			}
+			.field {
+				display: grid;
+				grid-template-columns: 10rem minmax(0, 1fr) auto;
+				gap: 0.75rem;
+				align-items: start;
+				padding: 0.45rem 0;
+			}
+			.field > label,
+			.field > .label {
+				padding-top: 0.4rem;
+				font-size: 0.85rem;
+				color: var(--muted);
+			}
+			.field > label .req {
+				color: var(--blue);
+			}
+			.field.block {
+				grid-template-columns: minmax(0, 1fr) auto;
+			}
+			.field.block > .label {
+				grid-column: 1;
+			}
+			.field.block > .control {
+				grid-column: 1 / -1;
+			}
+			input[type='text'],
+			input[type='number'],
+			textarea,
+			select {
+				width: 100%;
+				padding: 0.4rem 0.6rem;
+				border: 1px solid var(--line);
+				border-radius: 8px;
+				background: var(--surface);
+			}
+			textarea {
+				resize: vertical;
+				min-height: 2.3rem;
+				line-height: 1.5;
+				field-sizing: content;
+			}
+			input:focus,
+			textarea:focus,
+			select:focus {
+				outline: 2px solid var(--blue);
+				outline-offset: -1px;
+				border-color: var(--blue);
+			}
+			.desc {
+				font-size: 0.78rem;
+				color: var(--muted);
+				margin-top: 0.2rem;
+			}
+			.group {
+				border: 1px solid var(--line);
+				border-radius: 10px;
+				background: var(--surface);
+				margin: 0.35rem 0;
+			}
+			.group > summary {
+				display: flex;
+				align-items: center;
+				gap: 0.5rem;
+				padding: 0.5rem 0.75rem;
+				cursor: pointer;
+				list-style: none;
+			}
+			.group > summary::before {
+				content: '▸';
+				color: var(--muted);
+				font-size: 0.8rem;
+			}
+			.group[open] > summary::before {
+				content: '▾';
+			}
+			.group > summary .title {
+				flex: 1;
+				min-width: 0;
+				white-space: nowrap;
+				overflow: hidden;
+				text-overflow: ellipsis;
+			}
+			.group > summary .count {
+				font-size: 0.8rem;
+				color: var(--muted);
+			}
+			.group > .inner {
+				padding: 0.25rem 0.9rem 0.75rem;
+				border-top: 1px solid var(--line);
+			}
+			.array > .add {
+				margin-top: 0.35rem;
+			}
+			.chips {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.35rem;
+				align-items: center;
+				padding: 0.3rem;
+				border: 1px solid var(--line);
+				border-radius: 8px;
+				background: var(--surface);
+			}
+			.chip {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.25rem;
+				padding: 0.05rem 0.25rem 0.05rem 0.55rem;
+				border-radius: 999px;
+				background: var(--blue-tint);
+				font-size: 0.85rem;
+			}
+			.chip button {
+				border: 0;
+				background: none;
+				padding: 0 0.25rem;
+				color: var(--muted);
+			}
+			.chips input {
+				flex: 1;
+				min-width: 9rem;
+				border: 0 !important;
+				outline: none !important;
+				padding: 0.2rem 0.3rem !important;
+			}
+			.add-field {
+				margin-top: 0.5rem;
+				display: flex;
+				gap: 0.5rem;
+				align-items: center;
+			}
+			.add-field select {
+				width: auto;
+				color: var(--muted);
+			}
+			.langs-side {
+				display: grid;
+				gap: 0.5rem;
+			}
+			.lang-cell {
+				display: grid;
+				gap: 0.15rem;
+				min-width: 0;
+			}
+			.lang-cell > span {
+				font-family: var(--mono);
+				font-size: 0.7rem;
+				text-transform: uppercase;
+				color: var(--muted);
+			}
+			.lang-cell.missing input,
+			.lang-cell.missing textarea {
+				border-color: #d9a400;
+				background: color-mix(in srgb, #d9a400 8%, transparent);
+			}
+			.lang-row {
+				display: grid;
+				grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+				gap: 0.5rem;
+				align-items: start;
+				margin-bottom: 0.35rem;
+			}
+			.lang-row span {
+				font-family: var(--mono);
+				font-size: 0.8rem;
+				padding-top: 0.5rem;
+				color: var(--muted);
+			}
+.id-row {
+				display: flex;
+				gap: 0.75rem;
+				align-items: center;
+				padding-top: 0.35rem;
+			}
+			code.id {
+				font: 0.8rem var(--mono);
+				color: var(--muted);
+				background: var(--bg);
+				border-radius: 6px;
+				padding: 0.15rem 0.45rem;
+			}
+						.link-btn {
+				border: 0;
+				background: none;
+				padding: 0;
+				color: var(--blue);
+				font-size: 0.82rem;
+			}
+			#errors {
+				position: fixed;
+				left: 50%;
+				bottom: 1.25rem;
+				transform: translateX(-50%);
+				width: min(52rem, calc(100% - 2rem));
+				max-height: 40vh;
+				overflow: auto;
+				background: var(--red-tint);
+				border: 1px solid var(--red);
+				color: var(--red);
+				border-radius: 10px;
+				padding: 0.75rem 1rem;
+				box-shadow: 0 8px 28px rgba(14, 20, 32, 0.18);
+			}
+			#errors pre {
+				margin: 0.4rem 0 0;
+				white-space: pre-wrap;
+				font: 0.82rem/1.5 var(--mono);
+			}
+			#errors button {
+				float: right;
+			}
+.connections {
+				margin-top: 2rem;
+				padding-top: 1rem;
+				border-top: 1px solid var(--line);
+			}
+			.connections h2 {
+				font-size: 1.05rem;
+				margin: 0 0 0.25rem;
+			}
+			.connections h3 {
+				font-size: 0.9rem;
+				margin: 1.25rem 0 0.35rem;
+				color: var(--muted);
+				font-weight: 600;
+			}
+			.chip-list {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.4rem;
+				margin-top: 0.6rem;
+			}
+			.chip-link {
+				border: 1px solid transparent;
+				padding: 0.15rem 0.6rem;
+			}
+			.chip-link small {
+				color: var(--muted);
+				margin-left: 0.35rem;
+			}
+			.link-row {
+				display: flex;
+				width: 100%;
+				justify-content: space-between;
+				gap: 1rem;
+				text-align: left;
+				border: 0;
+				border-bottom: 1px solid var(--line);
+				border-radius: 0;
+				background: none;
+				padding: 0.45rem 0.25rem;
+			}
+			.link-row small {
+				color: var(--muted);
+				text-align: right;
+			}
+			.empty {
+				color: var(--muted);
+				padding: 1rem;
+			}
+		</style>
+	</head>
+	<body>
+		<header class="top">
+			<strong>CV editor</strong>
+			<span class="file">src/data/cv.json · local only, never published</span>
+			<span id="status">Loading…</span>
+			<a href="/" target="cv-preview">Open the site ↗</a>
+			<button id="revert" type="button" disabled>Discard changes</button>
+			<button id="save" class="primary" type="button" disabled>Save <kbd>Ctrl+S</kbd></button>
+		</header>
+		<div class="layout">
+			<nav id="sections" aria-label="Parts of the CV"></nav>
+			<aside id="items" aria-label="Items"></aside>
+			<main id="form"></main>
+		</div>
+		<div id="errors" role="alert" hidden></div>
+
+		<script type="module">
+			// ---------- state ----------
+			let schema;
+			let doc;
+			let saved = '';
+			let section = 'roles';
+			let index = 0;
+			let filter = '';
+			let tagFilter = '';
+
+			const SECTIONS = [
+				['identity', 'Identity'],
+				['summaries', 'Summaries'],
+				['roles', 'Roles'],
+				['companies', 'Companies'],
+				['education', 'Education'],
+				['trainings', 'Trainings'],
+				['expertiseGroups', 'Expertise'],
+				['skillGroups', 'Tools'],
+				['languages', 'Languages'],
+				['interests', 'Interests'],
+				['tags', 'Tags'],
+				['views', 'Views'],
+				['interface', 'Interface texts'],
+				['meta', 'Settings'],
+			];
+
+			// Texts that read better in a big box.
+			const LONG = new Set(['text', 'summary', 'note', 'context', 'notes', 'headline', 'short', 'people_focus', 'pl_focus', 'technical']);
+
+			// Fields whose value is the id of something else in the file.
+			const text = (v) => (v == null ? '' : typeof v === 'string' ? v : (v.en ?? Object.values(v)[0] ?? ''));
+			const REFS = {
+				companyId: () => doc.companies.map((c) => [c.id, c.name ?? text(c.publicName)]),
+				groupId: () => doc.companies.map((c) => [c.id, c.name ?? text(c.publicName)]),
+				clientId: () => doc.companies.filter((c) => c.kind === 'client').map((c) => [c.id, c.name ?? text(c.publicName)]),
+				summaryId: () => doc.summaries.map((s) => [s.id, short(text(s.text))]),
+				educationId: () => doc.education.map((e) => [e.id, text(e.qualification)]),
+				parallelWith: () => doc.roles.map((r) => [r.id, `${text(r.title)} (${r.start})`]),
+				groups: () => (doc.expertiseGroups ?? []).map((g) => [g.id, text(g.name)]),
+			};
+			const tagOptions = () => doc.tags.map((t) => [t.id, text(t.label) || t.id]);
+			const short = (s, n = 70) => (s.length > n ? `${s.slice(0, n - 1)}…` : s) || '(empty)';
+
+			// ---------- schema helpers ----------
+			const refName = (s) => s?.$ref?.split('/').pop();
+			const deref = (s) => {
+				while (s?.$ref) s = schema.$defs[refName(s)];
+				return s ?? {};
+			};
+			const defaultFor = (s) => {
+				const name = refName(s);
+				if (name === 'LocalizedText') return '';
+				s = deref(s);
+				if (s.const !== undefined) return s.const;
+				if (s.enum) return s.enum[0];
+				if (s.oneOf) return defaultFor(s.oneOf[0]);
+				if (s.allOf) return defaultFor(s.allOf.find((x) => x.$ref || x.type) ?? s.allOf[0]);
+				const type = Array.isArray(s.type) ? s.type[0] : s.type;
+				if (type === 'object') {
+					const o = {};
+					for (const k of s.required ?? []) o[k] = defaultFor(s.properties?.[k] ?? {});
+					// Every new item gets its own id straight away.
+					if (refName(s.properties?.id) === 'Id') o.id = crypto.randomUUID();
+					return o;
+				}
+				if (type === 'array') return [];
+				if (type === 'number' || type === 'integer') return s.minimum ?? 0;
+				if (type === 'boolean') return false;
+				return '';
+			};
+			const humanize = (k) =>
+				String(k)
+					.replace(/_/g, ' ')
+					.replace(/([a-z])([A-Z])/g, '$1 $2')
+					.replace(/^./, (c) => c.toUpperCase());
+
+			// ---------- dom helpers ----------
+			const h = (tag, props = {}, ...children) => {
+				const el = document.createElement(tag);
+				for (const [k, v] of Object.entries(props)) {
+					if (v == null || v === false) continue;
+					if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+					else if (k === 'class') el.className = v;
+					else if (k in el && k !== 'list') el[k] = v;
+					else el.setAttribute(k, v === true ? '' : v);
+				}
+				for (const c of children.flat()) if (c != null && c !== false) el.append(c);
+				return el;
+			};
+
+			const changed = () => {
+				const dirty = JSON.stringify(doc) !== saved;
+				const status = document.getElementById('status');
+				status.textContent = dirty ? 'Unsaved changes' : 'All changes saved';
+				status.className = dirty ? 'dirty' : '';
+				document.getElementById('save').disabled = !dirty;
+				document.getElementById('revert').disabled = !dirty;
+				refreshConnections();
+			};
+
+			// ---------- tags and connections ----------
+			const tagLabel = (id) => text(doc.tags.find((t) => t.id === id)?.label) || id;
+
+			// Every tag used anywhere inside an item, with where it was found.
+			// For a role that is its own tags plus those of its responsibilities, achievements and assignments.
+			function tagsIn(item) {
+				const found = new Map();
+				const walk = (node, where) => {
+					if (Array.isArray(node)) return node.forEach((x) => walk(x, where));
+					if (!node || typeof node !== 'object') return;
+					for (const [k, v] of Object.entries(node)) {
+						// A view's groups count as all of their skills.
+						const ids = k === 'groups' && Array.isArray(v) ? v.flatMap((g) => doc.expertiseGroups?.find((x) => x.id === g)?.skills ?? []) : v;
+						if ((k === 'tags' || k === 'skills' || k === 'groups') && Array.isArray(v)) {
+							for (const id of ids) {
+								if (!found.has(id)) found.set(id, new Set());
+								found.get(id).add(where);
+							}
+						} else if (typeof v === 'object') walk(v, WHERE[k] ?? where);
+					}
+				};
+				walk(item, 'itself');
+				return found;
+			}
+			const WHERE = { responsibilities: 'responsibility', achievements: 'achievement', assignments: 'assignment', items: 'skill' };
+
+			// Roles that share at least one tag with a set of tags.
+			const rolesSharing = (tags) =>
+				doc.roles
+					.map((r, i) => [r, i, [...tagsIn(r).keys()].filter((id) => tags.has(id))])
+					.filter(([, , shared]) => shared.length > 0)
+					.sort((a, b) => b[2].length - a[2].length);
+
+			const go = (where, i) => {
+				section = where;
+				index = i;
+				filter = '';
+				tagFilter = '';
+				drawAll();
+				document.getElementById('form').scrollTop = 0;
+			};
+
+			const tagChip = (id, extra) =>
+				h(
+					'button',
+					{ type: 'button', class: 'chip chip-link', title: 'Open this tag', onclick: () => go('tags', doc.tags.findIndex((t) => t.id === id)) },
+					tagLabel(id),
+					extra ? h('small', {}, extra) : null,
+				);
+
+			// The panel under the form: how the selected item connects to the rest of the CV.
+			function connections() {
+				const item = Array.isArray(doc[section]) ? doc[section][index] : null;
+				if (!item) return null;
+				const parts = [];
+				if (section === 'roles') {
+					const tags = [...tagsIn(item)].sort((a, b) => tagLabel(a[0]).localeCompare(tagLabel(b[0])));
+					parts.push(
+						h('h2', {}, 'Tags across this role'),
+						h('p', { class: 'desc' }, 'Its own tags plus those of its responsibilities, achievements and assignments. Views, expertise and skills connect to the role through these.'),
+						tags.length ? h('div', { class: 'chip-list' }, tags.map(([id, where]) => tagChip(id, [...where].filter((w) => w !== 'itself').join(', ')))) : h('p', { class: 'desc' }, 'No tags yet.'),
+					);
+					const own = new Set(tags.map(([id]) => id));
+					const linked = (list, sec, name) =>
+						(doc[list] ?? [])
+							.map((x, i) => [x, i, [...tagsIn(x).keys()].filter((id) => own.has(id))])
+							.filter(([, , s]) => s.length)
+							.map(([x, i, s]) => h('button', { type: 'button', class: 'link-row', onclick: () => go(sec, i) }, h('span', {}, name(x)), h('small', {}, s.map(tagLabel).join(', '))));
+					const groups = [
+						['Expertise groups', linked('expertiseGroups', 'expertiseGroups', (x) => text(x.name))],
+						['Tools', linked('skillGroups', 'skillGroups', (x) => text(x.name))],
+						['Training', linked('trainings', 'trainings', (x) => text(x.name))],
+						['Views', linked('views', 'views', (x) => text(x.label))],
+					].filter(([, rows]) => rows.length);
+					for (const [label, rows] of groups) parts.push(h('h3', {}, `${label} connected through these tags`), h('div', {}, rows));
+				} else if (section === 'tags') {
+					const rows = [];
+					for (const [sec, label] of SECTIONS) {
+						if (sec === 'tags' || !Array.isArray(doc[sec])) continue;
+						doc[sec].forEach((x, i) => {
+							const where = tagsIn(x).get(item.id);
+							if (where) rows.push(h('button', { type: 'button', class: 'link-row', onclick: () => go(sec, i) }, h('span', {}, `${label}: ${itemTitle(x)}`), h('small', {}, [...where].map((w) => (w === 'itself' ? 'directly' : `in a ${w}`)).join(', '))));
+						});
+					}
+					parts.push(h('h2', {}, 'Used in'), rows.length ? h('div', {}, rows) : h('p', { class: 'desc' }, 'Not used anywhere yet.'));
+				} else {
+					const own = new Set(tagsIn(item).keys());
+					if (!own.size) return null;
+					const rows = rolesSharing(own).map(([r, i, shared]) =>
+						h('button', { type: 'button', class: 'link-row', onclick: () => go('roles', i) }, h('span', {}, `${text(r.title)} · ${r.start} – ${r.end}`), h('small', {}, shared.map(tagLabel).join(', '))),
+					);
+					parts.push(h('h2', {}, 'Connected roles'), h('p', { class: 'desc' }, 'Roles that share a tag with this item, anywhere in the role.'), rows.length ? h('div', {}, rows) : h('p', { class: 'desc' }, 'No role shares its tags yet.'));
+				}
+				return h('section', { class: 'connections', id: 'connections' }, parts);
+			}
+			let pending;
+			const refreshConnections = () => {
+				clearTimeout(pending);
+				pending = setTimeout(() => {
+					const old = document.getElementById('connections');
+					const fresh = connections();
+					if (old && fresh) old.replaceWith(fresh);
+				}, 300);
+			};
+
+			// ---------- editors ----------
+			// Each editor edits parent[key] in place. `redraw` rebuilds just that editor after a structural change.
+			function editor(parent, key, sch, ctx = {}) {
+				const name = refName(sch);
+				const s = deref(sch);
+				const value = parent[key];
+				const redraw = (el) => () => {
+					el.replaceWith(editor(parent, key, sch, ctx));
+					changed();
+				};
+
+				if (name === 'LocalizedText') return localized(parent, key, ctx);
+				if (name === 'TagRef') return select(parent, key, tagOptions(), false);
+				if (name === 'Id' && key === 'id') return idField(parent, key);
+				if (name === 'TagRefs' || (s.allOf && s.allOf.some((x) => refName(x) === 'TagRefs'))) return chips(parent, key, tagOptions);
+				if (REFS[key]) return Array.isArray(value) ? chips(parent, key, REFS[key]) : select(parent, key, REFS[key](), !ctx.required);
+				if (s.enum) return select(parent, key, s.enum.map((v) => [v, v]), !ctx.required);
+				if (s.oneOf) {
+					// e.g. an end date: a YYYY-MM or "present".
+					const hint = s.oneOf.some((o) => o.const === 'present') ? 'YYYY-MM, or present' : '';
+					return input(parent, key, hint);
+				}
+				const type = Array.isArray(s.type) ? s.type : [s.type];
+				if (type.includes('object') && s.properties) return object(parent, key, s, ctx);
+				if (type.includes('object')) return map(parent, key, s);
+				if (type.includes('array')) return array(parent, key, s, ctx);
+				if (type.includes('boolean')) {
+					return h('input', {
+						type: 'checkbox',
+						checked: !!value,
+						onchange: (e) => {
+							parent[key] = e.target.checked;
+							changed();
+						},
+					});
+				}
+				if (type.includes('number') || type.includes('integer')) {
+					const numeric = !type.includes('string');
+					return input(parent, key, '', numeric ? 'number' : 'mixed');
+				}
+				return LONG.has(key) || String(value ?? '').length > 70 ? area(parent, key) : input(parent, key, deref(sch).pattern === '^[0-9]{4}(-(0[1-9]|1[0-2]))?$' ? 'YYYY-MM' : '');
+			}
+
+			// An item's own id: generated, so it is shown rather than typed. Changing a used id would break links to it.
+			function idField(parent, key) {
+				const used = () => JSON.stringify(doc).split(`"${parent[key]}"`).length - 2 > 0;
+				const shown = h('code', { class: 'id' }, parent[key] || '—');
+				return h(
+					'div',
+					{ class: 'id-row' },
+					shown,
+					h(
+						'button',
+						{
+							type: 'button',
+							class: 'link-btn',
+							title: 'Give this item a new generated id',
+							onclick: () => {
+								if (used() && !confirm('Other items point at this id. Give it a new one anyway? Those links will break.')) return;
+								parent[key] = crypto.randomUUID();
+								shown.textContent = parent[key];
+								changed();
+							},
+						},
+						'new id',
+					),
+				);
+			}
+
+			function input(parent, key, placeholder = '', kind = 'text') {
+				return h('input', {
+					type: kind === 'number' ? 'number' : 'text',
+					value: parent[key] ?? '',
+					placeholder,
+					oninput: (e) => {
+						const v = e.target.value;
+						// Numbers stay numbers; "~50" or "5–10" stay text.
+						parent[key] = kind === 'number' ? Number(v) : kind === 'mixed' && /^-?\d+(\.\d+)?$/.test(v) ? Number(v) : v;
+						changed();
+					},
+				});
+			}
+
+			function area(parent, key) {
+				return h('textarea', {
+					rows: 2,
+					value: parent[key] ?? '',
+					oninput: (e) => {
+						parent[key] = e.target.value;
+						changed();
+					},
+				});
+			}
+
+			function select(parent, key, options, allowEmpty) {
+				const el = h(
+					'select',
+					{
+						onchange: (e) => {
+							parent[key] = e.target.value;
+							changed();
+						},
+					},
+					allowEmpty ? h('option', { value: '' }, '—') : null,
+					options.map(([v, label]) => h('option', { value: v, selected: parent[key] === v, title: v }, label || v)),
+				);
+				if (!allowEmpty && (parent[key] == null || parent[key] === '')) el.prepend(h('option', { value: '', selected: true, disabled: true }, 'Choose…'));
+				else if (parent[key] != null && parent[key] !== '' && !options.some(([v]) => v === parent[key])) el.prepend(h('option', { value: parent[key], selected: true }, `${parent[key]} (unknown)`));
+				return el;
+			}
+
+			// A list of ids as removable chips, with a picker to add more.
+			function chips(parent, key, optionsFn) {
+				const box = h('div', { class: 'chips' });
+				const draw = () => {
+					const list = parent[key] ?? [];
+					const options = optionsFn();
+					const label = (id) => options.find(([v]) => v === id)?.[1] ?? id;
+					const listId = `dl-${Math.random().toString(36).slice(2)}`;
+					const entry = h('input', {
+						type: 'text',
+						placeholder: 'Add…',
+						list: listId,
+						onchange: (e) => {
+							const typed = e.target.value.trim();
+							// Picked by name; the id is what gets stored.
+							const v = options.find(([id, l]) => l === typed)?.[0] ?? options.find(([id]) => id === typed)?.[0] ?? typed;
+							if (!v || list.includes(v)) return;
+							parent[key] = [...list, v];
+							changed();
+							draw();
+							box.querySelector('input')?.focus();
+						},
+					});
+					entry.setAttribute('list', listId);
+					box.replaceChildren(
+						...list.map((id, i) =>
+							h(
+								'span',
+								{ class: 'chip', title: id },
+								label(id),
+								h(
+									'button',
+									{
+										type: 'button',
+										'aria-label': `Remove ${id}`,
+										onclick: () => {
+											parent[key] = list.filter((_, j) => j !== i);
+											changed();
+											draw();
+										},
+									},
+									'×',
+								),
+							),
+						),
+						entry,
+						h(
+							'datalist',
+							{ id: listId },
+							options.filter(([v]) => !list.includes(v)).map(([v, l]) => h('option', { value: l || v })),
+						),
+					);
+				};
+				draw();
+				return box;
+			}
+
+			// A text in every language of the site (meta.languages), side by side, English first. Stored as a plain
+			// string while only English is filled in, and as { "en": …, "hu": … } once any translation is: an empty
+			// translation is left out (the site then shows English) and marked here as missing.
+			function localized(parent, key, ctx) {
+				const langs = [...new Set(['en', ...(doc.meta?.languages ?? ['en'])])];
+				const value = (lang) => {
+					const v = parent[key];
+					return v == null ? '' : typeof v === 'string' ? (lang === 'en' ? v : '') : (v[lang] ?? '');
+				};
+				const write = (lang, text) => {
+					const v = parent[key];
+					const all = Object.fromEntries(langs.map((l) => [l, value(l)]));
+					// Translations into languages no longer listed are kept.
+					if (v && typeof v === 'object') for (const [l, t] of Object.entries(v)) if (!(l in all)) all[l] = t;
+					all[lang] = text;
+					const filled = Object.fromEntries(Object.entries(all).filter(([l, t]) => t !== '' || l === 'en'));
+					parent[key] = Object.keys(filled).length === 1 ? filled.en : filled;
+					changed();
+				};
+				const long = LONG.has(key) || text(parent[key]).length > 70;
+				const wrap = h('div', { class: 'langs-side', style: `grid-template-columns: repeat(${langs.length}, minmax(0, 1fr))` });
+				wrap.replaceChildren(
+					...langs.map((lang) => {
+						const field = h(long ? 'textarea' : 'input', {
+							...(long ? { rows: 2 } : { type: 'text' }),
+							value: value(lang),
+							placeholder: lang === 'en' ? '' : 'Missing: the site shows English',
+							oninput: (e) => {
+								write(lang, e.target.value);
+								cell.classList.toggle('missing', lang !== 'en' && e.target.value === '' && value('en') !== '');
+							},
+						});
+						const cell = h('label', { class: 'lang-cell' + (lang !== 'en' && !value(lang) && value('en') ? ' missing' : '') }, h('span', {}, lang), field);
+						return cell;
+					}),
+				);
+				return wrap;
+			}
+
+			// An object with known properties: present ones as fields, absent optional ones in an "add" menu.
+			function object(parent, key, s, ctx) {
+				if (parent[key] == null || typeof parent[key] !== 'object') parent[key] = defaultFor(s);
+				const obj = parent[key];
+				const wrap = h('div', { class: 'object' });
+				const draw = () => {
+					const required = new Set(s.required ?? []);
+					const props = Object.entries(s.properties).filter(([k]) => k !== '$schema');
+					const present = props.filter(([k]) => k in obj);
+					const absent = props.filter(([k]) => !(k in obj));
+					wrap.replaceChildren(
+						...present.map(([k, ps]) => fieldRow(obj, k, ps, required.has(k), () => {
+							delete obj[k];
+							changed();
+							draw();
+						})),
+						absent.length
+							? h(
+									'div',
+									{ class: 'add-field' },
+									h(
+										'select',
+										{
+											onchange: (e) => {
+												const k = e.target.value;
+												if (!k) return;
+												obj[k] = defaultFor(s.properties[k]);
+												changed();
+												draw();
+												wrap.querySelector(`[data-key="${k}"] input, [data-key="${k}"] textarea, [data-key="${k}"] select`)?.focus();
+											},
+										},
+										h('option', { value: '' }, '+ add a field'),
+										absent.map(([k]) => h('option', { value: k }, humanize(k))),
+									),
+								)
+							: null,
+					);
+				};
+				draw();
+				return wrap;
+			}
+
+			function fieldRow(obj, k, ps, required, onRemove) {
+				const s = deref(ps);
+				// A translatable field shows its own note only: the general one on LocalizedText would repeat on every text.
+				const description = ps.description ?? (refName(ps) === 'LocalizedText' ? undefined : s.description);
+				const nested = (s.type === 'object' && s.properties) || s.type === 'array' || (s.type === 'object' && !s.properties);
+				const isChips = refName(ps) === 'TagRefs' || REFS[k] || (s.allOf && s.allOf.some((x) => refName(x) === 'TagRefs'));
+				const control = h('div', { class: 'control' }, editor(obj, k, ps, { required }), description ? h('div', { class: 'desc' }, description) : null);
+				const remove = required
+					? h('span')
+					: h('button', { type: 'button', class: 'icon danger', title: `Remove ${humanize(k)}`, onclick: onRemove }, '×');
+				if (nested && !isChips) {
+					return h('div', { class: 'field block', 'data-key': k }, h('div', { class: 'label' }, humanize(k), required ? h('span', { class: 'req' }, ' *') : null), remove, control);
+				}
+				return h('div', { class: 'field', 'data-key': k }, h('label', {}, humanize(k), required ? h('span', { class: 'req' }, ' *') : null), control, remove);
+			}
+
+			// An object whose keys are chosen, e.g. achievement variants: short, technical…
+			function map(parent, key, s) {
+				if (parent[key] == null) parent[key] = {};
+				const obj = parent[key];
+				const keys = deref(s.propertyNames)?.enum;
+				const wrap = h('div');
+				const draw = () => {
+					const unused = (keys ?? []).filter((k) => !(k in obj));
+					wrap.replaceChildren(
+						...Object.keys(obj).map((k) =>
+							fieldRow(obj, k, s.additionalProperties ?? { type: 'string' }, false, () => {
+								delete obj[k];
+								changed();
+								draw();
+							}),
+						),
+						keys
+							? unused.length
+								? h(
+										'div',
+										{ class: 'add-field' },
+										h(
+											'select',
+											{
+												onchange: (e) => {
+													if (!e.target.value) return;
+													obj[e.target.value] = defaultFor(s.additionalProperties ?? {});
+													changed();
+													draw();
+												},
+											},
+											h('option', { value: '' }, '+ add'),
+											unused.map((k) => h('option', { value: k }, humanize(k))),
+										),
+									)
+								: null
+							: h(
+									'button',
+									{
+										type: 'button',
+										class: 'link-btn',
+										onclick: () => {
+											const k = prompt('Name of the new entry');
+											if (!k || k in obj) return;
+											obj[k] = defaultFor(s.additionalProperties ?? {});
+											changed();
+											draw();
+										},
+									},
+									'+ add',
+								),
+					);
+				};
+				draw();
+				return wrap;
+			}
+
+			const itemTitle = (x) => {
+				if (x == null || typeof x !== 'object') return String(x ?? '');
+				return text(x.project ?? x.title ?? x.name ?? x.qualification ?? x.language ?? x.label ?? x.text ?? x.value) || x.id || '(new)';
+			};
+
+			function array(parent, key, s, ctx) {
+				if (!Array.isArray(parent[key])) parent[key] = [];
+				const list = parent[key];
+				const items = s.items ?? {};
+				const itemSchema = deref(items);
+				const simple = !(itemSchema.type === 'object' || refName(items) === 'LocalizedText');
+				const wrap = h('div', { class: 'array' });
+				const openSet = new Set();
+				const draw = () => {
+					const move = (i, d) => {
+						const j = i + d;
+						if (j < 0 || j >= list.length) return;
+						[list[i], list[j]] = [list[j], list[i]];
+						changed();
+						draw();
+					};
+					const del = (i) => {
+						if (!simple && !confirm(`Remove “${itemTitle(list[i])}”?`)) return;
+						list.splice(i, 1);
+						changed();
+						draw();
+					};
+					const buttons = (i) => [
+						h('button', { type: 'button', class: 'icon', title: 'Move up', disabled: i === 0, onclick: (e) => (e.preventDefault(), move(i, -1)) }, '↑'),
+						h('button', { type: 'button', class: 'icon', title: 'Move down', disabled: i === list.length - 1, onclick: (e) => (e.preventDefault(), move(i, 1)) }, '↓'),
+						h('button', { type: 'button', class: 'icon danger', title: 'Remove', onclick: (e) => (e.preventDefault(), del(i)) }, '×'),
+					];
+					wrap.replaceChildren(
+						...list.map((item, i) => {
+							if (simple) {
+								return h('div', { class: 'lang-row', style: 'grid-template-columns: minmax(0,1fr) auto' }, editor(list, i, items), h('span', {}, ...buttons(i)));
+							}
+							const det = h(
+								'details',
+								{ class: 'group', open: openSet.has(item), ontoggle: (e) => (e.target.open ? openSet.add(item) : openSet.delete(item)) },
+								h('summary', {}, h('span', { class: 'title' }, itemTitle(item)), item?.visibility === 'private' ? h('span', { class: 'count' }, 'private') : null, ...buttons(i)),
+								h('div', { class: 'inner' }, editor(list, i, items)),
+							);
+							return det;
+						}),
+						h(
+							'button',
+							{
+								type: 'button',
+								class: 'add',
+								onclick: () => {
+									const fresh = defaultFor(items);
+									list.push(fresh);
+									openSet.add(fresh);
+									changed();
+									draw();
+								},
+							},
+							`+ Add ${humanize(singular(key)).toLowerCase()}`,
+						),
+					);
+				};
+				draw();
+				return wrap;
+			}
+
+			const singular = (k) => String(k).replace(/ies$/, 'y').replace(/s$/, '');
+
+			// ---------- layout ----------
+			const topSchema = (name) => schema.properties[name];
+
+			function drawSections() {
+				const nav = document.getElementById('sections');
+				nav.replaceChildren(
+					...SECTIONS.filter(([k]) => k in schema.properties).map(([k, label]) =>
+						h(
+							'button',
+							{
+								type: 'button',
+								'aria-current': String(k === section),
+								onclick: () => {
+									section = k;
+									index = 0;
+									filter = '';
+									drawAll();
+								},
+							},
+							label,
+						),
+					),
+				);
+			}
+
+			const subtitle = (x) => {
+				if (section === 'roles') {
+					const c = doc.companies.find((c) => c.id === x.companyId);
+					return `${x.start} – ${x.end} · ${c ? (c.name ?? text(c.publicName)) : x.companyId}`;
+				}
+				if (section === 'companies') return x.kind ?? 'employer';
+				if (section === 'education') return x.institution;
+				if (section === 'summaries') return text(x.text).slice(0, 80);
+				return x.id ?? '';
+			};
+
+			function drawItems() {
+				const pane = document.getElementById('items');
+				const value = doc[section];
+				if (!Array.isArray(value)) {
+					pane.replaceChildren(h('p', { class: 'empty' }, 'A single block: edit it on the right.'));
+					return;
+				}
+				const list = value
+					.map((x, i) => [x, i])
+					.filter(([x]) => {
+						const tags = tagsIn(x);
+						if (tagFilter && !tags.has(tagFilter)) return false;
+						if (!filter) return true;
+						// Tags are stored as ids, so search their names too.
+						const haystack = `${JSON.stringify(x)} ${[...tags.keys()].map(tagLabel).join(' ')}`.toLowerCase();
+						return filter.toLowerCase().split(/\s+/).every((w) => haystack.includes(w));
+					});
+				const items = deref(topSchema(section).items);
+				const move = (d) => {
+					const j = index + d;
+					if (j < 0 || j >= value.length) return;
+					[value[index], value[j]] = [value[j], value[index]];
+					index = j;
+					changed();
+					drawAll();
+				};
+				pane.replaceChildren(
+					section === 'tags'
+						? null
+						: h(
+								'select',
+								{
+									class: 'search',
+									'aria-label': 'Only items with this tag',
+									onchange: (e) => {
+										tagFilter = e.target.value;
+										drawItems();
+									},
+								},
+								h('option', { value: '' }, 'Any tag'),
+								[...doc.tags]
+									.sort((a, b) => text(a.label).localeCompare(text(b.label)))
+									.map((tg) => h('option', { value: tg.id, selected: tg.id === tagFilter }, text(tg.label) || tg.id)),
+							),
+					h('input', {
+						type: 'text',
+						class: 'search',
+						placeholder: 'Filter (words or tag names)…',
+						value: filter,
+						oninput: (e) => {
+							filter = e.target.value;
+							drawItems();
+							pane.querySelector('.search').focus();
+						},
+					}),
+					h(
+						'div',
+						{ class: 'list' },
+						list.map(([x, i]) =>
+							h(
+								'button',
+								{
+									type: 'button',
+									class: `item${x.visibility === 'private' ? ' private' : ''}`,
+									'aria-current': String(i === index),
+									onclick: () => {
+										index = i;
+										drawAll();
+									},
+								},
+								itemTitle(x),
+								h('small', {}, subtitle(x)),
+							),
+						),
+					),
+					h(
+						'div',
+						{ class: 'tools' },
+						h(
+							'button',
+							{
+								type: 'button',
+								onclick: () => {
+									value.splice(index + 1, 0, defaultFor(topSchema(section).items));
+									index = value.length === 1 ? 0 : index + 1;
+									changed();
+									drawAll();
+								},
+							},
+							'+ New',
+						),
+						h('button', { type: 'button', class: 'icon', title: 'Move up', onclick: () => move(-1) }, '↑'),
+						h('button', { type: 'button', class: 'icon', title: 'Move down', onclick: () => move(1) }, '↓'),
+						h(
+							'button',
+							{
+								type: 'button',
+								class: 'icon danger',
+								onclick: () => {
+									if (!value[index] || !confirm(`Delete “${itemTitle(value[index])}”?`)) return;
+									value.splice(index, 1);
+									index = Math.max(0, index - 1);
+									changed();
+									drawAll();
+								},
+							},
+							'Delete',
+						),
+					),
+				);
+				pane.querySelector('[aria-current="true"]')?.scrollIntoView({ block: 'nearest' });
+			}
+
+			function drawForm() {
+				const main = document.getElementById('form');
+				const label = SECTIONS.find(([k]) => k === section)?.[1] ?? section;
+				const top = deref(topSchema(section));
+				let body;
+				let title;
+				if (Array.isArray(doc[section])) {
+					if (!doc[section][index]) {
+						main.replaceChildren(h('p', { class: 'empty' }, 'Nothing here yet. Use “+ New”.'));
+						return;
+					}
+					title = itemTitle(doc[section][index]);
+					body = editor(doc[section], index, top.items);
+				} else {
+					title = label;
+					body = editor(doc, section, topSchema(section));
+				}
+				main.replaceChildren(
+					h('h1', {}, title),
+					h('p', { class: 'hint-top' }, deref(Array.isArray(doc[section]) ? top.items : top).description ?? `${label}. Fields marked * are required.`),
+					body,
+					connections(),
+				);
+			}
+
+			function drawAll() {
+				drawSections();
+				drawItems();
+				drawForm();
+			}
+
+			// ---------- load and save ----------
+			let version = null;
+			async function load() {
+				const [s, r] = await Promise.all([fetch('/__edit/api/schema').then((x) => x.json()), fetch('/__edit/api/cv')]);
+				schema = s;
+				// The file's fingerprint: a save is only accepted while the file is unchanged since it was loaded.
+				version = r.headers.get('X-CV-Version');
+				doc = JSON.parse(await r.text());
+				saved = JSON.stringify(doc);
+				drawAll();
+				changed();
+			}
+
+			const errors = document.getElementById('errors');
+			async function save() {
+				if (JSON.stringify(doc) === saved) return;
+				const status = document.getElementById('status');
+				status.textContent = 'Saving…';
+				const res = await fetch('/__edit/api/cv', {
+					method: 'PUT',
+					headers: { 'Content-Type': 'application/json', 'X-CV-Version': version ?? '' },
+					body: JSON.stringify(doc),
+				});
+				const out = await res.json().catch(() => ({ error: `HTTP ${res.status}` }));
+				if (!res.ok) {
+					errors.hidden = false;
+					errors.replaceChildren(
+						h('button', { type: 'button', class: 'icon', onclick: () => (errors.hidden = true) }, 'Close'),
+						h('strong', {}, res.status === 409 ? 'Not saved: the file changed' : 'Not saved: fix these first'),
+						h('pre', {}, out.error),
+					);
+					changed();
+					return;
+				}
+				errors.hidden = true;
+				version = out.version;
+				saved = JSON.stringify(doc);
+				changed();
+				status.textContent = 'Saved · the site has reloaded';
+				status.className = 'saved';
+				drawItems();
+			}
+
+			document.getElementById('save').addEventListener('click', save);
+			document.getElementById('revert').addEventListener('click', () => {
+				if (!confirm('Throw away the unsaved changes?')) return;
+				doc = JSON.parse(saved);
+				drawAll();
+				changed();
+			});
+			addEventListener('keydown', (e) => {
+				if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+					e.preventDefault();
+					save();
+				}
+			});
+			addEventListener('beforeunload', (e) => {
+				if (JSON.stringify(doc) !== saved) e.preventDefault();
+			});
+
+			load().catch((e) => {
+				document.getElementById('status').textContent = `Could not load: ${e.message}`;
+			});
+		</script>
+	</body>
+</html>

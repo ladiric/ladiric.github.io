@@ -1,0 +1,4465 @@
+---
+import { cvDescription, cvStructuredData, cvTitle } from '../lib/seo';
+import Layout from '../layouts/Layout.astro';
+import Org from './Org.astro';
+import ToolsList from './ToolsList.astro';
+import SiteFooter from './SiteFooter.astro';
+import PhoneMenu from './PhoneMenu.astro';
+import Icon from './Icon.astro';
+import { iconSvg } from '../lib/icons';
+import CloseIcon from '../icons/close.svg';
+import ChevronLeftIcon from '../icons/chevron-left.svg';
+import ChevronRightIcon from '../icons/chevron-right.svg';
+import MoonIcon from '../icons/moon.svg';
+import ParallelIcon from '../icons/parallel.svg';
+import SearchIcon from '../icons/search.svg';
+import SunIcon from '../icons/sun.svg';
+import {
+	defaultLanguage,
+	formatUpdated,
+	languageNames,
+	languages,
+	lastUpdated,
+	pdfDownloadName,
+	pdfPath,
+	multilingual,
+	pagePath,
+	profileFor,
+	tocFor,
+	ui,
+	uiTable,
+	viewLabel,
+	viewPath,
+	views,
+	type View,
+} from '../lib/cv';
+
+interface Props {
+	view: View;
+	lang: string;
+}
+
+const { view, lang } = Astro.props;
+const p = profileFor(view, lang);
+const isHome = view.path === '/';
+const label = viewLabel(view, lang);
+// The site's own texts in this language (cv.json "interface").
+const u = ui(lang);
+const moreOf = (what: 'achievement' | 'responsibility', n: number) => u(what === 'responsibility' ? 'moreResponsibilities' : 'moreAchievements', { n });
+const more = (n: number) => moreOf('achievement', n);
+// In a position view, a group's badges that are not relevant go behind "N more", like a card's lines.
+const splitView = <T extends { highlighted: boolean }>(items: T[]) =>
+	isHome ? { shown: items, rest: [] as T[] } : { shown: items.filter((x) => x.highlighted), rest: items.filter((x) => !x.highlighted) };
+const moreBadges = (what: 'skill' | 'tool', n: number) => u(what === 'skill' ? 'moreSkills' : 'moreTools', { n });
+
+// The Expertise and Tools sections in one shape. In a position view each category keeps its relevant badges
+// in its row and ends it with "N more …"; categories with nothing relevant hide behind "N more categories with
+// M more …", on a line of its own under the section.
+type SectionBadge = { label: string; id: string; tags: string; highlighted: boolean };
+// A whole category can be picked for the search: it then matches anything carrying any of its skills or tools.
+const catKey = (kind: 'skills' | 'tools', name: string) => `cat:${kind}:${name}`;
+const categories = [
+	...p.expertise.map((g) => ({ key: catKey('skills', g.name), label: g.name, ids: g.skills.map((x) => x.id) })),
+	...p.skillGroups.map((g) => ({ key: catKey('tools', g.name), label: g.name, ids: [...new Set(g.items.map((x) => x.tags[0]))] })),
+];
+const shapeSection = (groups: { name: string; key: string; icon?: string; highlighted: boolean; badges: SectionBadge[] }[], what: 'skill' | 'tool') => {
+	const hidden = isHome ? [] : groups.filter((g) => !g.highlighted);
+	const count = hidden.reduce((n, g) => n + g.badges.length, 0);
+	const catsText = hidden.length
+		? u('moreCategories', { n: hidden.length, x: moreBadges(what, count) })
+		: '';
+	return {
+		groups: groups.map((g) => {
+			const { shown, rest } = g.highlighted ? splitView(g.badges) : { shown: g.badges, rest: [] as SectionBadge[] };
+			return {
+				...g,
+				shown,
+				rest,
+				tucked: !isHome && !g.highlighted,
+				moreText: rest.length ? moreBadges(what, rest.length) : '',
+			};
+		}),
+		catsText,
+	};
+};
+const expertiseSection = shapeSection(
+	p.expertise.map((g) => ({ ...g, key: catKey('skills', g.name), badges: g.skills.map((x) => ({ label: x.label, id: x.id, tags: x.id, highlighted: x.highlighted })) })),
+	'skill',
+);
+const toolsSection = shapeSection(
+	p.skillGroups.map((g) => ({ ...g, key: catKey('tools', g.name), badges: g.items.map((x) => ({ label: x.name, id: x.tags[0], tags: x.tags.join(' '), highlighted: x.highlighted })) })),
+	'tool',
+);
+
+// The full CV (no highlighting) is kept apart from the skill-focused views.
+const fullView = views.find((v) => v.path === '/')!;
+const focusViews = views.filter((v) => v.path !== '/');
+
+// Links to the contact and privacy pages in this language.
+// "Last updated {x}", split where the date goes, so the date can be a <time>.
+const updatedParts = u('lastUpdated', { x: '\u0000' }).split('\u0000');
+
+// ---------- year rail ----------
+// Every role, practice, volunteering and qualification is a span on the rail; a dot marks each year in which one started.
+const anchor = (kind: string, id: string) => `${kind}-${id}`;
+const spans = [
+	...p.employers.flatMap((e) => e.roles.map((r) => ({ id: anchor('role', r.id), start: r.startYear, end: r.endYear, parts: r.parts }))),
+	...[...p.brief, ...p.volunteering, ...p.education.flatMap((e) => e.practice)].map((r) => ({ id: anchor('role', r.id), start: r.startYear, end: r.endYear, parts: r.parts })),
+	...p.education.map((e) => ({ id: anchor('edu', e.id), start: e.startYear, end: e.endYear })),
+];
+const firstYear = Math.min(...spans.map((s) => s.start));
+const lastYear = Math.max(...spans.map((s) => s.end));
+const pos = (year: number) => ((lastYear - year) / (lastYear - firstYear)) * 100;
+const dotYears = [...new Set(spans.map((s) => s.start))].sort((a, b) => b - a);
+// The current year is always shown on the rail (ongoing roles run up to it), in bold blue. The page
+// moves it to the visitor's year, so it stays current without a rebuild.
+const thisYear = new Date().getFullYear();
+const showNow = thisYear >= firstYear && thisYear <= lastYear && !dotYears.includes(thisYear);
+// A dot jumps to the newest item that started in its year.
+const dotTarget = (year: number) => spans.find((s) => s.start === year)!.id;
+// Roles still running: the page stretches them (and the rail) to the visitor's current year.
+const ongoingIds = [...p.employers.flatMap((e) => e.roles), ...p.brief, ...p.volunteering, ...p.education.flatMap((e) => e.practice)]
+	.filter((r) => r.ongoing)
+	.map((r) => anchor('role', r.id));
+const railData = JSON.stringify(Object.fromEntries(spans.map((s) => [s.id, 'parts' in s && s.parts ? [s.start, s.end, s.parts] : [s.start, s.end]])));
+
+// The "#" picker: every searchable skill and tool, in the page's own groups. Each one is listed once,
+// where it first appears; anything in no group comes last under "Other".
+const tagGroups = (() => {
+	const seen = new Set<string>();
+	const take = (ids: string[]) => ids.filter((id) => !seen.has(id) && (seen.add(id), true));
+	const sections = [
+		{ section: u('expertise'), groups: p.expertise.map((g) => ({ name: g.name, key: catKey('skills', g.name), icon: iconSvg(g.icon), items: take(g.skills.map((s) => s.id)) })) },
+		{ section: u('tools'), groups: p.skillGroups.map((g) => ({ name: g.name, key: catKey('tools', g.name), icon: iconSvg(g.icon), items: take(g.items.map((x) => x.tags[0])) })) },
+	];
+	const rest = take(p.tagIndex.map((x) => x.id));
+	if (rest.length) sections.push({ section: u('other'), groups: [{ name: u('other'), key: undefined, icon: undefined, items: rest }] });
+	return sections.map((s) => ({ ...s, groups: s.groups.filter((g) => g.items.length) })).filter((s) => s.groups.length);
+})();
+
+// "On this page": the parts of the CV, in page order.
+const toc = tocFor(p, lang);
+// Each main section's heading shows the same icon as its bookmark.
+const sectionIcon = (id: string) => toc.find((t) => t.id === id)?.icon;
+
+---
+
+<Layout
+	title={cvTitle(view, lang)}
+	description={cvDescription(view, lang)}
+	structuredData={cvStructuredData(view, lang)}
+	lang={lang}
+	alternates={multilingual ? [...languages.map((l) => ({ lang: l, href: viewPath(view, l) })), { lang: 'x-default', href: view.path }] : []}
+>
+	<div class="page" id="top">
+		<!-- ---------- profile card: stays on the left while scrolling on wide screens ---------- -->
+		<aside class="profile" aria-label={u('profile')}>
+
+			<div>
+				<header class="profile-head">
+					<img class="site-logo" src="/favicon-192.png" width="40" height="40" alt="" />
+					<h1>{p.name}</h1>
+					<p class="tagline">{p.headline}</p>
+					<p class="meta">{p.location}</p>
+					<p class="profile-updated">{updatedParts[0]}<time datetime={lastUpdated}>{formatUpdated('long', lang)}</time>{updatedParts[1]}</p>
+				</header>
+
+				<nav class="views" aria-labelledby="views-label">
+					<div class="views-head">
+						<p class="card-label" id="views-label">{u('highlightForPosition')}</p>
+						{
+							isHome ? (
+								// Holds the place of "✕ Clear", so the label sits exactly where it does in a position view.
+								<span class="clear clear-placeholder" aria-hidden="true">
+									✕&nbsp;{u('clear')}
+								</span>
+							) : (
+								<a class="clear" href={viewPath(fullView, lang)}>
+									<span aria-hidden="true">✕</span>&nbsp;{u('clear')}<span class="visually-hidden">: {u('showFullCv')}</span>
+								</a>
+							)
+						}
+					</div>
+					<div class="view-focus">
+						{
+							focusViews.map((v) => (
+								<a href={viewPath(v, lang)} aria-current={v.id === view.id ? 'page' : undefined}>
+									<Icon name={v.icon} />
+									<span>{viewLabel(v, lang)}</span>
+								</a>
+							))
+						}
+					</div>
+				</nav>
+
+				<section class="summary" data-search-unit data-search-keep>
+					<h2 class="card-label">{isHome ? u('summary') : u('summaryFor', { x: label })}</h2>
+					<p class="lead">{p.summary}</p>
+				</section>
+
+				<!-- The PDF CV for this view, made at build time (tools/pdf); in English for now. -->
+				<a
+					class="pdf-link"
+					href={pdfPath(view, lang)}
+					download={pdfDownloadName(view, lang)}
+					type="application/pdf"
+					data-event="cv-download"
+					data-event-cv={isHome ? 'Full CV' : viewLabel(view, 'en')}
+				>
+					<Icon name="file-down" />
+					{isHome ? u('downloadCv') : u('downloadCvFor', { x: label })}
+				</a>
+			</div>
+		</aside>
+
+		<nav class="bookmarks" aria-labelledby="bookmarks-label">
+			<p class="card-label" id="bookmarks-label">
+				{u('bookmarks')}<span class="bookmarks-current" data-bookmarks-current aria-hidden="true"></span>
+			</p>
+			<ul>
+				{
+					toc.map((t) => (
+						<li class:list={{ 'is-sub': 'sub' in t }}>
+							<a href={`#${t.id}`} data-toc={t.id}>
+								<Icon name={t.icon} />
+								<span>{t.label}</span>
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</nav>
+
+		<!-- ---------- toolbar: search (expands on hover, focus or typing), language, colour mode ---------- -->
+		<div class="toolbar">
+			<a class="toolbar-logo" href={viewPath(view, lang)} aria-label={p.name}>
+				<img src="/favicon-192.png" width="40" height="40" alt="" />
+			</a>
+			<div class="searchbar" role="search">
+					<div class="search-field" data-search-field>
+						<SearchIcon width={18} height={18} aria-hidden="true" />
+						<span class="search-badges" data-search-badges></span>
+						<input
+							type="search"
+							aria-label={u('searchLabel')}
+							data-search
+							role="combobox"
+							aria-autocomplete="list"
+							aria-expanded="false"
+							aria-controls="tag-suggest"
+							placeholder={u('searchPlaceholder')}
+							data-placeholder-phone={u('searchPlaceholderPhone')}
+							autocomplete="off"
+							spellcheck="false"
+						/>
+						<span class="search-status" data-search-status aria-live="polite"></span>
+						<button type="button" class="search-nav" data-search-prev aria-label={u('previousMatch')} title={`${u('previousMatch')} (Shift+Enter)`}>
+							<ChevronLeftIcon width={16} height={16} aria-hidden="true" />
+						</button>
+						<button type="button" class="search-nav" data-search-next aria-label={u('nextMatch')} title={`${u('nextMatch')} (Enter)`}>
+							<ChevronRightIcon width={16} height={16} aria-hidden="true" />
+						</button>
+						<kbd aria-hidden="true">/</kbd>
+						<button type="button" class="search-clear" data-search-clear aria-label={u('clearSearch')}>
+							<CloseIcon width={16} height={16} aria-hidden="true" />
+						</button>
+					</div>
+					<div class="tag-suggest" id="tag-suggest" data-tag-suggest role="listbox" aria-label={u('skillsAndTools')} hidden></div>
+					<!-- On a phone the "#" list fills the screen: this closes it, keeping what was picked. -->
+					<div class="suggest-done">
+						<button type="button" data-suggest-done>{u('done')}</button>
+					</div>
+					<!-- The full-screen window's footer, under "Done", like the other phone windows. -->
+					<footer class="suggest-foot sheet-foot">© <span data-current-year>{new Date().getFullYear()}</span> {p.name}</footer>
+					<!-- Opened from the phone's filter button, the list is a full-screen window: this is its top. -->
+					<div class="suggest-head sheet-head">
+						<img class="sheet-logo" src="/favicon-192.png" alt="" width="40" height="40" />
+						<p class="sheet-title">{u('filter')}</p>
+						<!-- The eraser drops everything picked (shown only while something is); ✓ keeps what was picked;
+						     ✕ puts back what was there when the window opened. -->
+						<button type="button" class="menu-btn suggest-clear" data-suggest-clear aria-label={u('clearAll')}>
+							<Icon name="eraser" />
+						</button>
+						<button type="button" class="menu-btn suggest-save" data-suggest-done aria-label={u('save')}>
+							<Icon name="check" />
+						</button>
+						<button type="button" class="menu-btn" data-suggest-cancel aria-label={u('cancel')}>
+							<span class="swap" aria-hidden="true">
+								<span class="swap-from"><Icon name="list-filter" /></span>
+								<span class="swap-to"><CloseIcon width={18} height={18} /></span>
+							</span>
+						</button>
+					</div>
+					<script type="application/json" data-tag-index set:html={JSON.stringify(p.tagIndex)} />
+					<script type="application/json" data-tag-groups set:html={JSON.stringify(tagGroups)} />
+					<script type="application/json" data-categories set:html={JSON.stringify(categories)} />
+					<script type="application/json" data-ui-texts set:html={JSON.stringify(uiTable(lang))} />
+			</div>
+				<!-- Phone: opens the skills and tools list without typing "#". -->
+				<button type="button" class="menu-btn" data-suggest-open aria-controls="tag-suggest" aria-label={u('filter')}>
+					<Icon name="list-filter" />
+				</button>
+				{multilingual && (<nav class="langs" aria-label={u('language')}>
+					{
+						languages.map((l) => (
+							<a
+								href={viewPath(view, l)}
+								hreflang={l}
+								lang={l}
+								title={languageNames[l]?.native ?? l}
+								aria-current={l === lang ? 'true' : undefined}
+							>
+								{languageNames[l]?.short ?? l.toUpperCase()}
+							</a>
+						))
+					}
+				</nav>)}
+				<button type="button" class="theme-toggle" data-theme-toggle aria-label={u('themeToggle')}>
+					<MoonIcon class="when-light" width={16} height={16} aria-hidden="true" />
+					<SunIcon class="when-dark" width={16} height={16} aria-hidden="true" />
+					<span class="when-light">{u('dark')}</span><span class="when-dark">{u('light')}</span>
+				</button>
+				<button type="button" class:list={['menu-btn', { 'is-active': !isHome }]} data-sheet-open="filter-sheet" aria-haspopup="dialog" aria-label={u('highlightForPosition')}>
+					<Icon name="eye" />
+				</button>
+				<button type="button" class="menu-btn" data-sheet-open="menu-sheet" aria-haspopup="dialog" aria-label={u('menu')}>
+					<span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+				</button>
+		</div>
+
+		<main>
+
+			<section class="experience" id="experience" data-search-group>
+				<h2 class="section-title">
+					<Icon name={sectionIcon('experience')} />
+					{u('experience')}
+				</h2>
+				<ol class="employers">
+					{
+						p.employers.map((employer) => (
+							<li class:list={['employer', { dim: !employer.highlighted }]} data-search-group>
+								<h3><Org lang={lang} name={employer.name} url={employer.url} linkedin={employer.linkedin} context={employer.context} logo={employer.logo} /></h3>
+								<ol class="cards">
+									{employer.roles.map((role) => (
+										<li>
+											<details
+												open={!isHome && role.highlighted}
+												id={anchor('role', role.id)}
+												data-tags={role.tags.join(' ')}
+												data-role-tools={role.roleTools.join(' ')}
+												data-rail-item
+												data-search-unit
+												class:list={['card', { dim: !role.highlighted }]}
+											>
+												<summary>
+													<span class="dates">{role.dates}</span>
+													<span class="card-title">
+														{role.title}
+														{role.parallelNote && (
+															<span class="parallel" role="img" aria-label={role.parallelNote} data-tip={role.parallelNote} data-parallel={role.parallelIds.map((id) => `role-${id}`).join(' ')}>
+																<ParallelIcon width={18} height={18} aria-hidden="true" />
+															</span>
+														)}
+													</span>
+													<span class="card-sub">
+														<Org lang={lang} name={role.company} url={role.companyUrl} linkedin={role.companyLinkedin} context={role.companyContext} logo={role.companyLogo} /> · {role.location}
+													</span>
+													<span class="chevron" aria-hidden="true" />
+												</summary>
+												<div class="card-body">
+													{role.summary && <h4 class="card-label">{u('roleDescription')}</h4>}
+													{role.summary && <p class="role-summary">{role.summary}</p>}
+													{role.responsibilities.length + role.responsibilitiesMore.length > 0 && <h4 class="card-label">{u('keyResponsibilities')}</h4>}
+													{role.responsibilities.length > 0 && (
+														<ul class="highlights">
+															{role.responsibilities.map((x) => (
+																<li data-tags={x.tags}>{x.text}</li>
+															))}
+														</ul>
+													)}
+													{role.responsibilitiesMore.length > 0 && (
+														<details class="more">
+															<summary>{moreOf('responsibility', role.responsibilitiesMore.length)}</summary>
+															<ul class="highlights">
+																{role.responsibilitiesMore.map((x) => (
+																	<li data-tags={x.tags}>{x.text}</li>
+																))}
+															</ul>
+														</details>
+													)}
+													{role.highlights.length + role.more.length > 0 && <h4 class="card-label">{u('keyAchievements')}</h4>}
+													{role.highlights.length > 0 && (
+														<ul class="highlights">
+															{role.highlights.map((h) => (
+																<li data-tags={h.tags}>{h.text}</li>
+															))}
+														</ul>
+													)}
+													{role.more.length > 0 && (
+														<details class="more">
+															<summary>{more(role.more.length)}</summary>
+															<ul class="highlights">
+																{role.more.map((h) => (
+																	<li data-tags={h.tags}>{h.text}</li>
+																))}
+															</ul>
+														</details>
+													)}
+													{role.assignments.length > 0 && (
+														<div class="assignments">
+															<h4>{u('clientAssignments')}</h4>
+															<ol>
+																{role.assignments.map((a) => (
+																	<li class:list={['assignment', { dim: !a.highlighted }]}>
+																		<p class="assignment-head">
+																			<strong>{a.project}</strong>
+																			<span class="dates">{a.dates}</span>
+																		</p>
+																		<p class="assignment-sub">
+																			{a.role} · <Org lang={lang} name={a.client} url={a.clientUrl} linkedin={a.clientLinkedin} context={a.clientContext} logo={a.clientLogo} />
+																			{a.location && ` · ${a.location}`}
+																		</p>
+																		{a.summary && <p class="assignment-summary">{a.summary}</p>}
+																		{a.roleSummary && <h5 class="card-label">{u('roleDescription')}</h5>}
+																		{a.roleSummary && <p class="assignment-role">{a.roleSummary}</p>}
+																		{a.responsibilities.length + a.responsibilitiesMore.length > 0 && <h5 class="card-label">{u('keyResponsibilities')}</h5>}
+																		{a.responsibilities.length > 0 && (
+																			<ul class="highlights">
+																				{a.responsibilities.map((x) => (
+																					<li data-tags={x.tags}>{x.text}</li>
+																				))}
+																			</ul>
+																		)}
+																		{a.responsibilitiesMore.length > 0 && (
+																			<details class="more">
+																				<summary>{moreOf('responsibility', a.responsibilitiesMore.length)}</summary>
+																				<ul class="highlights">
+																					{a.responsibilitiesMore.map((x) => (
+																						<li data-tags={x.tags}>{x.text}</li>
+																					))}
+																				</ul>
+																			</details>
+																		)}
+																		{a.highlights.length + a.more.length > 0 && (a.roleSummary || a.responsibilities.length + a.responsibilitiesMore.length > 0) && (
+																			<h5 class="card-label">{u('keyAchievements')}</h5>
+																		)}
+																		{a.highlights.length > 0 && (
+																			<ul class="highlights">
+																				{a.highlights.map((h) => (
+																					<li data-tags={h.tags}>{h.text}</li>
+																				))}
+																			</ul>
+																		)}
+																		{a.more.length > 0 && (
+																			<details class="more">
+																				<summary>{more(a.more.length)}</summary>
+																				<ul class="highlights">
+																					{a.more.map((h) => (
+																						<li data-tags={h.tags}>{h.text}</li>
+																					))}
+																				</ul>
+																			</details>
+																		)}
+																	</li>
+																))}
+															</ol>
+														</div>
+													)}
+													{role.showExpertise && <ToolsList lang={lang} focus={!isHome} groups={role.expertise} label={u('expertise')} noun="skills" />}
+													{role.showTools && <ToolsList lang={lang} focus={!isHome} groups={role.tools} />}
+												</div>
+											</details>
+										</li>
+									))}
+								</ol>
+							</li>
+						))
+					}
+				</ol>
+
+				{
+					p.brief.length > 0 && (
+						<div class="group" id="earlier" data-search-group>
+							<h3 class="xgroup-name">
+								<Icon name="history" />
+								{u('earlier')}
+							</h3>
+							<ol class="cards">
+								{p.brief.map((r) => (
+									<li>
+										{r.summary || r.tools.length + r.responsibilities.length + r.responsibilitiesMore.length + r.highlights.length + r.more.length > 0 ? (
+											<details
+												open={!isHome && r.highlighted}
+												id={anchor('role', r.id)}
+											data-tags={r.tags.join(' ')}
+											data-role-tools={r.roleTools.join(' ')}
+												data-rail-item
+												data-search-unit
+												class:list={['card', { dim: !r.highlighted }]}
+											>
+												<summary>
+												<span class="dates">{r.dates}</span>
+												<span class="card-title">{r.title}</span>
+												<span class="card-sub">
+													<Org lang={lang} name={r.organisation} url={r.companyUrl} linkedin={r.companyLinkedin} context={r.companyContext} logo={r.companyLogo} /> · {r.location}
+													{r.kind && <span class="kind">{r.kind}</span>}
+												</span>
+													<span class="chevron" aria-hidden="true" />
+												</summary>
+												<div class="card-body">
+													{r.summary && <h4 class="card-label">{u('roleDescription')}</h4>}
+													{r.summary && <p class="role-summary">{r.summary}</p>}
+													{r.responsibilities.length + r.responsibilitiesMore.length > 0 && <h4 class="card-label">{u('keyResponsibilities')}</h4>}
+													{r.responsibilities.length > 0 && (
+														<ul class="highlights">
+															{r.responsibilities.map((x) => (
+																<li data-tags={x.tags}>{x.text}</li>
+															))}
+														</ul>
+													)}
+													{r.responsibilitiesMore.length > 0 && (
+														<details class="more">
+															<summary>{moreOf('responsibility', r.responsibilitiesMore.length)}</summary>
+															<ul class="highlights">
+																{r.responsibilitiesMore.map((x) => (
+																	<li data-tags={x.tags}>{x.text}</li>
+																))}
+															</ul>
+														</details>
+													)}
+													{r.highlights.length + r.more.length > 0 && <h4 class="card-label">{u('keyAchievements')}</h4>}
+													{r.highlights.length > 0 && (
+														<ul class="highlights">
+															{r.highlights.map((h) => (
+																<li data-tags={h.tags}>{h.text}</li>
+															))}
+														</ul>
+													)}
+													{r.more.length > 0 && (
+														<details class="more">
+															<summary>{more(r.more.length)}</summary>
+															<ul class="highlights">
+																{r.more.map((h) => (
+																	<li data-tags={h.tags}>{h.text}</li>
+																))}
+															</ul>
+														</details>
+													)}
+													{r.showExpertise && <ToolsList lang={lang} focus={!isHome} groups={r.expertise} label={u('expertise')} noun="skills" />}
+													{r.showTools && <ToolsList lang={lang} focus={!isHome} groups={r.tools} />}
+												</div>
+											</details>
+										) : (
+										<div
+											id={anchor('role', r.id)}
+											data-tags={r.tags.join(' ')}
+											data-role-tools={r.roleTools.join(' ')}
+											data-rail-item
+											data-search-unit
+											tabindex="0"
+											class:list={['card', 'card-static', { dim: !r.highlighted }]}
+										>
+											<div class="card-head">
+												<span class="dates">{r.dates}</span>
+												<span class="card-title">{r.title}</span>
+												<span class="card-sub">
+													<Org lang={lang} name={r.organisation} url={r.companyUrl} linkedin={r.companyLinkedin} context={r.companyContext} logo={r.companyLogo} /> · {r.location}
+													{r.kind && <span class="kind">{r.kind}</span>}
+												</span>
+											</div>
+										</div>
+										)}
+									</li>
+								))}
+							</ol>
+						</div>
+					)
+				}
+			</section>
+
+			<section id="education" data-search-group>
+				<h2 class="section-title">
+					<Icon name={sectionIcon('education')} />
+					{u('education')}
+				</h2>
+				<ol class="cards">
+					{
+						p.education.map((e) => (
+							<li>
+								<details
+									id={anchor('edu', e.id)}
+									data-tags={(e.tags ?? []).join(' ')}
+									data-role-tools={e.roleTools.join(' ')}
+									data-rail-item
+									data-search-unit
+									class:list={['card', { dim: !e.highlighted }]}
+								>
+									<summary>
+										<span class="dates">{e.dates}</span>
+										<span class="card-title">
+											<Icon name={e.icon} />
+											{e.qualification}
+										</span>
+										<span class="card-sub">
+											<Org lang={lang} name={e.institution} url={e.website} linkedin={e.linkedin} context={e.context} logo={e.logo} /> · {e.location}
+										</span>
+										<span class="chevron" aria-hidden="true" />
+									</summary>
+									{(e.note || e.thesis || e.subjects.length > 0 || e.tools.length > 0) && (
+										<div class="card-body">
+											{e.note && <h4 class="card-label">{u('major')}</h4>}
+											{e.note && <p class="role-summary">{e.note}</p>}
+											{e.thesis && <h4 class="card-label">{u('thesis')}</h4>}
+											{e.thesis && <p class="role-summary">{e.thesis}</p>}
+											{e.subjects.length > 0 && <h4 class="card-label">{u('keySubjects')}</h4>}
+											{e.subjects.length > 0 && (
+												<ul class="tags subjects">
+													{e.subjects.map((s) => (
+														<li>{s}</li>
+													))}
+												</ul>
+											)}
+											<ToolsList lang={lang} focus={!isHome} groups={e.tools} />
+										</div>
+									)}
+								</details>
+									{e.practice.length > 0 && (
+										<ol class="cards practice">
+											{e.practice.map((r) => (
+												<li>
+												{r.summary || r.tools.length + r.responsibilities.length + r.responsibilitiesMore.length + r.highlights.length + r.more.length > 0 ? (
+													<details
+														open={!isHome && r.highlighted}
+														id={anchor('role', r.id)}
+											data-tags={r.tags.join(' ')}
+											data-role-tools={r.roleTools.join(' ')}
+														data-rail-item
+														data-search-unit
+														class:list={['card', { dim: !r.highlighted }]}
+													>
+														<summary>
+														<span class="dates">{r.dates}</span>
+														<span class="card-title">{r.title}</span>
+														<span class="card-sub">
+															<Org lang={lang} name={r.organisation} url={r.companyUrl} linkedin={r.companyLinkedin} context={r.companyContext} logo={r.companyLogo} /> · {r.location}
+															<span class="kind">{u('industryPractice')}</span>
+														</span>
+															<span class="chevron" aria-hidden="true" />
+														</summary>
+														<div class="card-body">
+															{r.summary && <h4 class="card-label">{u('roleDescription')}</h4>}
+															{r.summary && <p class="role-summary">{r.summary}</p>}
+															{r.responsibilities.length + r.responsibilitiesMore.length > 0 && <h4 class="card-label">{u('keyResponsibilities')}</h4>}
+															{r.responsibilities.length > 0 && (
+																<ul class="highlights">
+																	{r.responsibilities.map((x) => (
+																		<li data-tags={x.tags}>{x.text}</li>
+																	))}
+																</ul>
+															)}
+															{r.responsibilitiesMore.length > 0 && (
+																<details class="more">
+																	<summary>{moreOf('responsibility', r.responsibilitiesMore.length)}</summary>
+																	<ul class="highlights">
+																		{r.responsibilitiesMore.map((x) => (
+																			<li data-tags={x.tags}>{x.text}</li>
+																		))}
+																	</ul>
+																</details>
+															)}
+															{r.highlights.length + r.more.length > 0 && <h4 class="card-label">{u('keyAchievements')}</h4>}
+															{r.highlights.length > 0 && (
+																<ul class="highlights">
+																	{r.highlights.map((h) => (
+																		<li data-tags={h.tags}>{h.text}</li>
+																	))}
+																</ul>
+															)}
+															{r.more.length > 0 && (
+																<details class="more">
+																	<summary>{more(r.more.length)}</summary>
+																	<ul class="highlights">
+																		{r.more.map((h) => (
+																			<li data-tags={h.tags}>{h.text}</li>
+																		))}
+																	</ul>
+																</details>
+															)}
+															{r.showExpertise && <ToolsList lang={lang} focus={!isHome} groups={r.expertise} label={u('expertise')} noun="skills" />}
+															{r.showTools && <ToolsList lang={lang} focus={!isHome} groups={r.tools} />}
+														</div>
+													</details>
+												) : (
+												<div
+													id={anchor('role', r.id)}
+											data-tags={r.tags.join(' ')}
+											data-role-tools={r.roleTools.join(' ')}
+													data-rail-item
+													data-search-unit
+													tabindex="0"
+													class:list={['card', 'card-static', { dim: !r.highlighted }]}
+												>
+													<div class="card-head">
+														<span class="dates">{r.dates}</span>
+														<span class="card-title">{r.title}</span>
+														<span class="card-sub">
+															<Org lang={lang} name={r.organisation} url={r.companyUrl} linkedin={r.companyLinkedin} context={r.companyContext} logo={r.companyLogo} /> · {r.location}
+															<span class="kind">{u('industryPractice')}</span>
+														</span>
+													</div>
+												</div>
+												)}
+												</li>
+											))}
+										</ol>
+									)}
+							</li>
+						))
+					}
+				</ol>
+				{
+					p.trainings.length > 0 && (
+						<div class="group" id="training" data-search-group>
+							<h3 class="xgroup-name">
+								<Icon name="award" />
+								{u('trainings')}
+							</h3>
+							<ul class="tags">
+								{p.trainings.map((x) => (
+									<li data-search-unit data-tags={x.tags.join(' ')} class:list={{ dim: !x.highlighted }}>
+										{x.name}
+									</li>
+								))}
+							</ul>
+						</div>
+					)
+				}
+			</section>
+
+			{
+				p.volunteering.length > 0 && (
+					<section id="volunteering" data-search-group>
+						<h2 class="section-title">
+					<Icon name={sectionIcon('volunteering')} />
+					{u('volunteering')}
+				</h2>
+						<ol class="cards">
+							{p.volunteering.map((r) => (
+								<li>
+									{r.summary || r.tools.length + r.responsibilities.length + r.responsibilitiesMore.length + r.highlights.length + r.more.length > 0 ? (
+										<details
+											open={!isHome && r.highlighted}
+											id={anchor('role', r.id)}
+											data-tags={r.tags.join(' ')}
+											data-role-tools={r.roleTools.join(' ')}
+											data-rail-item
+											data-search-unit
+											class:list={['card', { dim: !r.highlighted }]}
+										>
+											<summary>
+											<span class="dates">{r.dates}</span>
+											<span class="card-title">{r.title}</span>
+											<span class="card-sub">
+												<Org lang={lang} name={r.organisation} url={r.companyUrl} linkedin={r.companyLinkedin} context={r.companyContext} logo={r.companyLogo} /> · {r.location}
+											</span>
+												<span class="chevron" aria-hidden="true" />
+											</summary>
+											<div class="card-body">
+												{r.summary && <h4 class="card-label">{u('roleDescription')}</h4>}
+												{r.summary && <p class="role-summary">{r.summary}</p>}
+												{r.responsibilities.length + r.responsibilitiesMore.length > 0 && <h4 class="card-label">{u('keyResponsibilities')}</h4>}
+												{r.responsibilities.length > 0 && (
+													<ul class="highlights">
+														{r.responsibilities.map((x) => (
+															<li data-tags={x.tags}>{x.text}</li>
+														))}
+													</ul>
+												)}
+												{r.responsibilitiesMore.length > 0 && (
+													<details class="more">
+														<summary>{moreOf('responsibility', r.responsibilitiesMore.length)}</summary>
+														<ul class="highlights">
+															{r.responsibilitiesMore.map((x) => (
+																<li data-tags={x.tags}>{x.text}</li>
+															))}
+														</ul>
+													</details>
+												)}
+												{r.highlights.length + r.more.length > 0 && <h4 class="card-label">{u('keyAchievements')}</h4>}
+												{r.highlights.length > 0 && (
+													<ul class="highlights">
+														{r.highlights.map((h) => (
+															<li data-tags={h.tags}>{h.text}</li>
+														))}
+													</ul>
+												)}
+												{r.more.length > 0 && (
+													<details class="more">
+														<summary>{more(r.more.length)}</summary>
+														<ul class="highlights">
+															{r.more.map((h) => (
+																<li data-tags={h.tags}>{h.text}</li>
+															))}
+														</ul>
+													</details>
+												)}
+												{r.showExpertise && <ToolsList lang={lang} focus={!isHome} groups={r.expertise} label={u('expertise')} noun="skills" />}
+												{r.showTools && <ToolsList lang={lang} focus={!isHome} groups={r.tools} />}
+											</div>
+										</details>
+									) : (
+									<div
+										id={anchor('role', r.id)}
+											data-tags={r.tags.join(' ')}
+											data-role-tools={r.roleTools.join(' ')}
+										data-rail-item
+										data-search-unit
+										tabindex="0"
+										class:list={['card', 'card-static', { dim: !r.highlighted }]}
+									>
+										<div class="card-head">
+											<span class="dates">{r.dates}</span>
+											<span class="card-title">{r.title}</span>
+											<span class="card-sub">
+												<Org lang={lang} name={r.organisation} url={r.companyUrl} linkedin={r.companyLinkedin} context={r.companyContext} logo={r.companyLogo} /> · {r.location}
+											</span>
+										</div>
+									</div>
+									)}
+								</li>
+							))}
+						</ol>
+					</section>
+				)
+			}
+
+			<section id="languages" data-search-group>
+				<h2 class="section-title">
+					<Icon name={sectionIcon('languages')} />
+					{u('languages')}
+				</h2>
+				<ul class="plain">
+					{
+						p.languages.map((l) => (
+							<li data-search-unit data-never-dim class="language">
+								<Icon name={l.icon} />
+								<strong>{l.language}</strong> — {l.level}
+								{l.codes.length > 0 && <span class="muted"> ({l.codes.join(', ')})</span>}
+							</li>
+						))
+					}
+				</ul>
+			</section>
+
+			<section id="expertise" data-search-group>
+				<h2 class="section-title">
+					<Icon name={sectionIcon('expertise')} />
+					{u('expertise')}
+				</h2>
+				<div class="expertise">
+					{
+						expertiseSection.groups.map((g) => (
+							<div class:list={['xgroup', { dim: !g.highlighted, 'cat-tucked': g.tucked }]} data-search-group>
+								<h3 class="xgroup-name">
+									<Icon name={g.icon} />
+									<button type="button" class="cat-name" data-cat-pick={g.key} aria-pressed="false" title={u('selectCategory')}>
+										{g.name}
+									</button>
+								</h3>
+								<ul class="tags">
+									{g.shown.map((b) => (
+										<li data-search-unit data-tags={b.tags} data-pick={b.id} class:list={{ dim: !b.highlighted }}>
+											{b.label}
+										</li>
+									))}
+									{g.rest.map((b) => (
+										<li data-search-unit data-tags={b.tags} data-pick={b.id} class="dim tucked">
+											{b.label}
+										</li>
+									))}
+									{g.moreText && (
+										<li class="more-inline">
+											<button type="button" data-badges-more={g.moreText} aria-expanded="false">
+												{g.moreText}
+											</button>
+										</li>
+									)}
+								</ul>
+							</div>
+						))
+					}
+				</div>
+				{expertiseSection.catsText && (
+					<button type="button" class="cats-more" data-cats-more={expertiseSection.catsText} aria-expanded="false">
+						{expertiseSection.catsText}
+					</button>
+				)}
+			</section>
+
+			<section id="tools" data-search-group>
+				<h2 class="section-title">
+					<Icon name={sectionIcon('tools')} />
+					{u('tools')}
+				</h2>
+				<div class="expertise">
+					{
+						toolsSection.groups.map((g) => (
+							<div class:list={['xgroup', { dim: !g.highlighted, 'cat-tucked': g.tucked }]} data-search-group>
+								<h3 class="xgroup-name">
+									<Icon name={g.icon} />
+									<button type="button" class="cat-name" data-cat-pick={g.key} aria-pressed="false" title={u('selectCategory')}>
+										{g.name}
+									</button>
+								</h3>
+								<ul class="tags">
+									{g.shown.map((b) => (
+										<li data-search-unit data-tags={b.tags} data-pick={b.id} class:list={{ dim: !b.highlighted }}>
+											{b.label}
+										</li>
+									))}
+									{g.rest.map((b) => (
+										<li data-search-unit data-tags={b.tags} data-pick={b.id} class="dim tucked">
+											{b.label}
+										</li>
+									))}
+									{g.moreText && (
+										<li class="more-inline">
+											<button type="button" data-badges-more={g.moreText} aria-expanded="false">
+												{g.moreText}
+											</button>
+										</li>
+									)}
+								</ul>
+							</div>
+						))
+					}
+				</div>
+				{toolsSection.catsText && (
+					<button type="button" class="cats-more" data-cats-more={toolsSection.catsText} aria-expanded="false">
+						{toolsSection.catsText}
+					</button>
+				)}
+			</section>
+
+			{
+				p.hobbies.length > 0 && (
+					<section id="hobbies" data-search-group>
+						<h2 class="section-title">
+					<Icon name={sectionIcon('hobbies')} />
+					{u('hobbies')}
+				</h2>
+						<div class="expertise">
+							{p.hobbies.map((h) => (
+								<div class:list={['xgroup', 'hobby', { 'cat-tucked': !isHome && !h.highlighted }]} data-search-unit data-tags={h.tags.join(' ')}>
+									<h3 class="xgroup-name">
+										<Icon name={h.icon} />
+										{h.name}
+									</h3>
+									{h.summary && <p class="hobby-summary">{h.summary}</p>}
+									{[
+										{ what: 'skill' as const, extra: 'hobby-skills', items: h.skills.map((x) => ({ id: x.id, label: x.label, highlighted: x.highlighted })) },
+										{ what: 'tool' as const, extra: '', items: h.tools.map((x) => ({ id: x.id, label: x.name, highlighted: x.highlighted })) },
+									].map(
+										({ what, extra, items }) =>
+											items.length > 0 &&
+											(({ shown, rest }) => (
+												<ul class:list={['tags', extra]}>
+													{shown.map((x) => (
+														<li data-pick={x.id}>{x.label}</li>
+													))}
+													{rest.map((x) => (
+														<li data-pick={x.id} class="dim tucked">
+															{x.label}
+														</li>
+													))}
+													{rest.length > 0 && (
+														<li class="more-inline">
+															<button type="button" data-badges-more={moreBadges(what, rest.length)} aria-expanded="false">
+																{moreBadges(what, rest.length)}
+															</button>
+														</li>
+													)}
+												</ul>
+											))(h.highlighted ? splitView(items) : { shown: items, rest: [] }),
+									)}
+								</div>
+							))}
+						</div>
+						{((n) =>
+							n > 0 && (
+								<button type="button" class="cats-more" data-cats-more={u('moreHobbies', { n })} aria-expanded="false">
+									{u('moreHobbies', { n })}
+								</button>
+							))(isHome ? 0 : p.hobbies.filter((h) => !h.highlighted).length)}
+					</section>
+				)
+			}
+
+			<p class="search-empty" data-search-empty hidden>{u('noMatches')}</p>
+		</main>
+
+		<aside class="rail" aria-label={u('timeline')} data-rail={railData} data-first={firstYear} data-last={lastYear} data-ongoing={ongoingIds.join(' ')}>
+			<div class="rail-track">
+				<span class="rail-line"></span>
+				<span class="rail-span" data-rail-span></span>
+				<span class="rail-year rail-cursor" data-rail-cursor aria-hidden="true">
+					<span class="rail-label"></span>
+					<span class="rail-tick"></span>
+				</span>
+				<span class="rail-year rail-end" data-rail-end aria-hidden="true">
+					<span class="rail-label"></span>
+					<span class="rail-dot"></span>
+				</span>
+				<span class="rail-year is-now" data-rail-now style={`top: ${pos(thisYear)}%`} title={u('thisYear')} hidden={!showNow}>
+					<span class="rail-label">{thisYear}</span>
+					<span class="rail-dot"></span>
+				</span>
+				{
+					dotYears.map((year) => (
+						<a
+							class:list={['rail-year', { 'is-now': year === thisYear }]}
+							href={`#${dotTarget(year)}`}
+							data-year={year}
+							data-target={dotTarget(year)}
+							style={`top: ${pos(year)}%`}
+						>
+							<span class="rail-label">{year}</span>
+							<span class="rail-dot" />
+						</a>
+					))
+				}
+			</div>
+		</aside>
+	</div>
+
+	<!-- ---------- phone menus: full-screen, opened from the toolbar (≤40rem) ---------- -->
+	<dialog class="sheet" id="filter-sheet" aria-labelledby="filter-sheet-title">
+		<div class="sheet-head">
+			<img class="sheet-logo" src="/favicon-192.png" width="40" height="40" alt="" />
+			<p class="sheet-title" id="filter-sheet-title">{u('highlightForPosition')}</p>
+			<!-- While a position is shown, the eraser goes back to the full CV (like the filter window's). -->
+			{
+				!isHome && (
+					<a class="menu-btn sheet-erase" href={viewPath(fullView, lang)} aria-label={`${u('clear')}: ${u('showFullCv')}`} title={u('clear')}>
+						<Icon name="eraser" />
+					</a>
+				)
+			}
+			<!-- The eye turning into a cross as the list opens, and back. -->
+			<button type="button" class="menu-btn" data-sheet-close aria-label={u('closeMenu')}>
+				<span class="swap" aria-hidden="true">
+					<span class="swap-from"><Icon name="eye" /></span>
+					<span class="swap-to"><CloseIcon width={18} height={18} /></span>
+				</span>
+			</button>
+		</div>
+		<div class="sheet-body">
+			<p class="sheet-intro">{u('filterIntro')}</p>
+			<ul class="sheet-views">
+				{
+					focusViews.map((v) => (
+						<li>
+							<a href={viewPath(v, lang)} aria-current={v.id === view.id ? 'page' : undefined}>
+								<Icon name={v.icon} />
+								<span>{viewLabel(v, lang)}</span>
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+		<footer class="sheet-foot">© <span data-current-year>{new Date().getFullYear()}</span> {p.name}</footer>
+	</dialog>
+	<PhoneMenu lang={lang} profile={p} />
+	<SiteFooter lang={lang} />
+	<script is:inline>
+		// At the top of the page nothing has scrolled under the toolbar yet, so its fade stops at the toolbar
+		// instead of greying the first heading below it.
+		const atTop = () => document.documentElement.toggleAttribute('data-at-top', scrollY < 4);
+		atTop();
+		addEventListener('scroll', atTop, { passive: true });
+	</script>
+	<script is:inline>
+		// Back to the same reading position after switching skill highlight or language.
+		(() => {
+			const y = sessionStorage.getItem('cv-scroll');
+			if (y === null) return;
+			sessionStorage.removeItem('cv-scroll');
+			history.scrollRestoration = 'manual';
+			scrollTo(0, Number(y));
+		})();
+	</script>
+</Layout>
+
+<script>
+	import { uiText } from '../lib/ui-client';
+	// ---------- light/dark: remembers the visitor's choice, otherwise follows the system ----------
+	const root = document.documentElement;
+	const isDark = () =>
+		root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+	document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((button) => {
+		button.addEventListener('click', () => {
+			const next = isDark() ? 'light' : 'dark';
+			root.dataset.theme = next;
+			try {
+				localStorage.setItem('theme', next);
+			} catch {}
+		});
+	});
+
+	// ---------- phone: Expertise and Tools categories, hobbies and trainings open and close ----------
+	// Each gets a count and chevron at the end of its heading; they start closed. (CSS shows the button and
+	// hides closed contents only on a phone, and not while searching.)
+	document.querySelectorAll<HTMLElement>('#expertise .xgroup, #tools .xgroup, #hobbies .xgroup, #training').forEach((group) => {
+		const head = group.querySelector<HTMLElement>('.xgroup-name');
+		if (!head) return;
+		group.classList.add('is-folded');
+		const toggle = document.createElement('button');
+		toggle.type = 'button';
+		toggle.className = 'fold-toggle';
+		toggle.setAttribute('aria-expanded', 'false');
+		toggle.setAttribute('aria-label', head.textContent!.trim());
+		const count = group.querySelectorAll('li[data-search-unit], li[data-pick]').length;
+		if (count && !group.classList.contains('hobby')) toggle.append(Object.assign(document.createElement('span'), { className: 'fold-count', textContent: String(count) }));
+		toggle.addEventListener('click', () => toggle.setAttribute('aria-expanded', String(!group.classList.toggle('is-folded'))));
+		head.append(toggle);
+		// Without a category name to pick (hobbies, trainings), the whole heading opens and closes it.
+		const pick = head.querySelector<HTMLButtonElement>('.cat-name');
+		if (!pick) return head.addEventListener('click', (event) => event.target !== toggle && !toggle.contains(event.target as Node) && toggle.click());
+		// With one (Expertise, Tools), like the filter window: a tap on the name opens or closes the category,
+		// holding it selects the whole category (its usual click, run by the hold).
+		const phone = matchMedia('(max-width: 40rem)');
+		let hold = 0;
+		let start: [number, number] = [0, 0];
+		let byHold = false;
+		const cancel = () => {
+			clearTimeout(hold);
+			hold = 0;
+			pick.classList.remove('is-holding');
+		};
+		pick.addEventListener('pointerdown', (event) => {
+			if (!phone.matches) return;
+			start = [event.clientX, event.clientY];
+			pick.classList.add('is-holding');
+			hold = window.setTimeout(() => {
+				hold = 0;
+				pick.classList.remove('is-holding');
+				navigator.vibrate?.(15);
+				byHold = true;
+				pick.click();
+				byHold = false;
+			}, 450);
+		});
+		pick.addEventListener('pointermove', (event) => {
+			if (Math.hypot(event.clientX - start[0], event.clientY - start[1]) > 10) cancel();
+		});
+		pick.addEventListener('pointercancel', cancel);
+		pick.addEventListener('contextmenu', (event) => phone.matches && event.preventDefault());
+		// Before the name's own click handler: on a phone only a hold gets through; a tap opens or closes.
+		pick.addEventListener(
+			'click',
+			(event) => {
+				if (!phone.matches || byHold) return;
+				event.preventDefault();
+				event.stopImmediatePropagation();
+				const tapped = hold !== 0;
+				cancel();
+				if (tapped) toggle.click();
+			},
+			{ capture: true },
+		);
+	});
+
+	// ---------- "N more categories" in the Expertise and Tools sections (position views) ----------
+	document.querySelectorAll<HTMLButtonElement>('[data-cats-more]').forEach((button) => {
+		button.addEventListener('click', () => {
+			const open = button.closest('section')!.classList.toggle('show-all');
+			button.setAttribute('aria-expanded', String(open));
+			button.textContent = open ? uiText('showLess') : button.dataset.catsMore!;
+		});
+	});
+	// "N more …" at the end of a category's row shows the rest of that category.
+	document.querySelectorAll<HTMLButtonElement>('[data-badges-more]').forEach((button) => {
+		button.addEventListener('click', () => {
+			const group = button.closest('.xgroup')!;
+			const open = group.classList.toggle('show-all');
+			// A hobby has a row for skills and one for tools: both links follow.
+			group.querySelectorAll<HTMLButtonElement>('[data-badges-more]').forEach((b) => {
+				b.setAttribute('aria-expanded', String(open));
+				b.textContent = open ? uiText('showLess') : b.dataset.badgesMore!;
+			});
+		});
+	});
+
+	// ---------- full-text search, with skills as #badges ----------
+	// Every word must appear (in any order, accents ignored) and every chosen skill must be carried by the item:
+	// all conditions together (AND). Typing "#" lists the skills; picking one turns it into a badge.
+	// Matching items show, everything else hides, and matched words are highlighted.
+	const input = document.querySelector<HTMLInputElement>('[data-search]');
+	if (input) {
+		const status = document.querySelector<HTMLElement>('[data-search-status]')!;
+		const empty = document.querySelector<HTMLElement>('[data-search-empty]')!;
+		const units = [...document.querySelectorAll<HTMLElement>('[data-search-unit]')];
+		const groups = [...document.querySelectorAll<HTMLElement>('[data-search-group]')];
+		const fold = (s: string) => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+		const supportsHighlight = 'highlights' in CSS && typeof Highlight === 'function';
+		const openedBySearch = new Set<HTMLDetailsElement>();
+
+		// Each text node, folded, with a map from folded positions back to the original text.
+		const textNodes = (el: HTMLElement) => {
+			const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+			const out: { node: Text; folded: string; map: number[] }[] = [];
+			for (let n = walker.nextNode() as Text | null; n; n = walker.nextNode() as Text | null) {
+				let folded = '';
+				const map: number[] = [];
+				for (let i = 0; i < n.data.length; i++) {
+					const f = fold(n.data[i]);
+					folded += f;
+					for (let k = 0; k < f.length; k++) map.push(i);
+				}
+				map.push(n.data.length);
+				out.push({ node: n, folded, map });
+			}
+			return out;
+		};
+		const index = units.map((el) => ({
+			el,
+			text: fold(el.textContent ?? '').replace(/\s+/g, ' '),
+			nodes: textNodes(el),
+			tags: new Set((el.dataset.tags ?? '').split(' ').filter(Boolean)),
+		}));
+		const skills: { id: string; label: string }[] = JSON.parse(document.querySelector('[data-tag-index]')?.textContent || '[]');
+		const skillLabel = new Map(skills.map((s) => [s.id, s.label]));
+		const chosen: string[] = [];
+		const badges = document.querySelector<HTMLElement>('[data-search-badges]')!;
+		const suggest = document.querySelector<HTMLElement>('[data-tag-suggest]')!;
+		const categories = new Map<string, { label: string; ids: string[] }>(
+			(JSON.parse(document.querySelector('[data-categories]')?.textContent || '[]') as { key: string; label: string; ids: string[] }[]).map((c) => [
+				c.key,
+				{ label: c.label, ids: c.ids },
+			]),
+		);
+		// A chosen entry is a skill or tool id, or a whole category (any of its ids will do).
+		// A category with some of its items deselected keeps only the rest (still any of them will do).
+		const narrowed = new Map<string, Set<string>>();
+		const idsOf = (entry: string) => (narrowed.has(entry) ? [...narrowed.get(entry)!] : (categories.get(entry)?.ids ?? [entry]));
+		const labelOf = (entry: string) => categories.get(entry)?.label ?? skillLabel.get(entry) ?? entry;
+		const chosenIds = () => new Set(chosen.flatMap(idsOf));
+		const tagGroups: { section: string; groups: { name: string; key?: string; icon?: string; items: string[] }[] }[] = JSON.parse(
+			document.querySelector('[data-tag-groups]')?.textContent || '[]',
+		);
+
+		// Searching folds the page the way a position view does: cards that do not match grey out and close;
+		// a found card keeps its matching lines and badges, the rest wait behind "N more"; in the Expertise and
+		// Tools sections each category keeps its matching badges, and categories with none hide behind
+		// "N more categories". Everything folded comes back with the links or when the search is cleared.
+		const TUCK = 'search-tucked';
+		const closedBySearch = new Set<HTMLDetailsElement>();
+		const openTo = (el: Element, within?: Element) => {
+			for (let d = el.closest('details'); d && (!within || within.contains(d)); d = d.parentElement?.closest('details') ?? null) {
+				if (!d.open) {
+					d.open = true;
+					openedBySearch.add(d);
+				}
+			}
+		};
+		const moreButton = (text: string, onOpen: () => void) => {
+			const button = document.createElement('button');
+			button.type = 'button';
+			button.className = 'search-more';
+			button.textContent = text;
+			button.addEventListener('click', (event) => {
+				// Inside a card's badge list, the click neither opens nor closes it.
+				event.preventDefault();
+				event.stopPropagation();
+				onOpen();
+				(button.closest('.search-more-item') ?? button).remove();
+			});
+			return button;
+		};
+		const inRow = (button: HTMLButtonElement) => Object.assign(document.createElement('li'), { className: 'search-more-item' }).appendChild(button).parentElement!;
+		const unfold = (root: ParentNode) => root.querySelectorAll('.' + TUCK).forEach((x) => x.classList.remove(TUCK));
+
+		// A line stays when it carries the chosen skills (those the card has on its lines at all) and, with
+		// words typed, holds one of them. A card where no line qualifies keeps all its lines.
+		const foldLines = (unit: HTMLElement, terms: string[]) => {
+			const lines = [...unit.querySelectorAll<HTMLElement>('.highlights > li[data-tags]')];
+			if (!lines.length) return;
+			const onLines = new Set(lines.flatMap((li) => li.dataset.tags!.split(' ')));
+			const keep = lines.filter((li) => {
+				const tags = li.dataset.tags!.split(' ');
+				const text = fold(li.textContent ?? '');
+				const byBadges = chosen.every((e) => idsOf(e).some((id) => tags.includes(id)) || !idsOf(e).some((id) => onLines.has(id)));
+				return byBadges && (!terms.length || terms.some((t) => text.includes(t)));
+			});
+			if (!keep.length) return;
+			keep.forEach((li) => openTo(li, unit));
+			const out = lines.filter((li) => !keep.includes(li));
+			if (!out.length) return;
+			out.forEach((li) => li.classList.add(TUCK));
+			// Lists, "more" lists and headers left with nothing to show fold too.
+			unit.querySelectorAll('.highlights').forEach((ul) => {
+				if (!ul.querySelector(`:scope > li:not(.${TUCK})`)) ul.classList.add(TUCK);
+			});
+			unit.querySelectorAll('details.more').forEach((d) => {
+				if (!d.querySelector(`.highlights:not(.${TUCK})`)) d.classList.add(TUCK);
+			});
+			unit.querySelectorAll<HTMLElement>('.card-label').forEach((label) => {
+				let keepLabel = false;
+				for (let x = label.nextElementSibling; x && !x.matches('.card-label, .assignments, .tools, .search-more'); x = x.nextElementSibling) {
+					if (!x.matches('.highlights, details.more') || !x.classList.contains(TUCK)) keepLabel = true;
+				}
+				if (!keepLabel) label.classList.add(TUCK);
+			});
+			const body = unit.querySelector('.card-body') ?? unit;
+			const parts = [...out, ...unit.querySelectorAll('.highlights, details.more, .card-label')];
+			body.insertBefore(
+				moreButton(uiText('moreLines', { n: out.length }), () => parts.forEach((x) => x.classList.remove(TUCK))),
+				body.querySelector(':scope > .tools, :scope > .assignments'),
+			);
+		};
+
+		// A card's Expertise & Skills or Tools & Technologies list keeps only the chosen badges.
+		const foldList = (list: HTMLElement) => {
+			const badges = [...list.querySelectorAll<HTMLElement>('li[data-pick]')];
+			const picked = chosenIds();
+			const out = badges.filter((b) => !picked.has(b.dataset.pick!));
+			if (!out.length) return;
+			out.forEach((b) => b.classList.add(TUCK));
+			// "N more expertise & skills" or "N more tools & technologies", after the list it folds.
+			const moreKey = list.querySelector('[data-tools-noun="skills"]') ? 'moreSkills' : 'moreTools';
+			const cats = [...list.querySelectorAll<HTMLElement>('.role-tools > div')];
+			cats.forEach((c) => {
+				if (!c.querySelector(`li[data-pick]:not(.${TUCK})`)) c.classList.add(TUCK);
+			});
+			const flatOut = list.querySelectorAll(`.tools-flat li[data-pick].${TUCK}`).length;
+			const flat = list.querySelector('.tools-flat');
+			const all = () => {
+				unfold(list);
+				list.querySelectorAll('.search-more-item').forEach((x) => x.remove());
+			};
+			if (flat && flatOut) flat.append(inRow(moreButton(uiText(moreKey, { n: flatOut }), all)));
+			// By category: one link for the badges and categories folded there.
+			const catOut = list.querySelectorAll(`.role-tools li[data-pick].${TUCK}`).length;
+			if (!catOut) return;
+			const hidden = cats.filter((c) => c.classList.contains(TUCK)).length;
+			const text = hidden ? uiText('moreCategories', { n: hidden, x: uiText(moreKey, { n: catOut }) }) : uiText(moreKey, { n: catOut });
+			// With categories folded, the link goes on a line of its own; otherwise it ends the last row.
+			const lastShown = cats.filter((c) => !c.classList.contains(TUCK)).pop();
+			const button = moreButton(text, all);
+			if (lastShown && !hidden) lastShown.querySelector('ul')?.append(inRow(button));
+			else list.querySelector('.role-tools')?.after(button);
+		};
+
+		// The Expertise and Tools sections: each category keeps its found badges.
+		const foldSection = (section: HTMLElement, moreKey: 'moreSkills' | 'moreTools') => {
+			const cats = [...section.querySelectorAll<HTMLElement>('.xgroup')];
+			let hiddenCats = 0;
+			let hiddenBadges = 0;
+			for (const cat of cats) {
+				const badges = [...cat.querySelectorAll<HTMLElement>('li[data-search-unit]')];
+				const out = badges.filter((b) => !b.classList.contains('search-hit'));
+				if (out.length === badges.length) {
+					cat.classList.add(TUCK);
+					hiddenCats++;
+					hiddenBadges += badges.length;
+					continue;
+				}
+				if (!out.length) continue;
+				out.forEach((b) => b.classList.add(TUCK));
+				cat.querySelector('ul.tags')?.append(inRow(moreButton(uiText(moreKey, { n: out.length }), () => unfold(cat))));
+			}
+			if (!hiddenCats) return;
+			const button = moreButton(uiText('moreCategories', { n: hiddenCats, x: uiText(moreKey, { n: hiddenBadges }) }), () =>
+				cats
+					.filter((c) => c.classList.contains(TUCK))
+					.forEach((c) => {
+						c.classList.remove(TUCK);
+						unfold(c);
+					}),
+			);
+			section.querySelector('.expertise')?.after(button);
+		};
+
+		// Hobbies: those not found hide behind "N more hobbies"; a found one keeps its matching badges.
+		const foldHobbies = (terms: string[]) => {
+			const section = document.getElementById('hobbies');
+			if (!section) return;
+			const hobbies = [...section.querySelectorAll<HTMLElement>('.hobby')];
+			const missed = hobbies.filter((h) => !h.classList.contains('search-hit'));
+			missed.forEach((h) => h.classList.add(TUCK));
+			for (const hobby of hobbies.filter((h) => h.classList.contains('search-hit'))) {
+				const badges = [...hobby.querySelectorAll<HTMLElement>('li[data-pick]')];
+				const keep = badges.filter((b) =>
+					chosen.length ? chosenIds().has(b.dataset.pick!) : terms.some((t) => fold(b.textContent ?? '').includes(t)),
+				);
+				// Found by its name or summary alone: every badge stays.
+				if (!keep.length) continue;
+				const all = () => {
+					unfold(hobby);
+					hobby.querySelectorAll('.search-more-item').forEach((x) => x.remove());
+				};
+				hobby.querySelectorAll<HTMLElement>('ul.tags').forEach((row) => {
+					const out = [...row.querySelectorAll<HTMLElement>('li[data-pick]')].filter((b) => !keep.includes(b));
+					if (!out.length) return;
+					out.forEach((b) => b.classList.add(TUCK));
+					const what = row.classList.contains('hobby-skills') ? 'expertise & skills' : 'tools & technologies';
+					row.append(inRow(moreButton(`${out.length} more ${what}`, all)));
+				});
+			}
+			if (missed.length)
+				section.querySelector('.expertise')?.after(
+					moreButton(uiText('moreHobbies', { n: missed.length }), () => missed.forEach((h) => h.classList.remove(TUCK))),
+				);
+		};
+
+		const reset = () => {
+			document.querySelectorAll('.tag-dimmed').forEach((x) => x.classList.remove('tag-dimmed'));
+			unfold(document);
+			document.querySelectorAll('.search-more-item, .search-more').forEach((x) => x.remove());
+			closedBySearch.forEach((d) => (d.open = true));
+			closedBySearch.clear();
+			units.forEach((el) => el.classList.remove('search-hidden', 'search-hit'));
+			groups.forEach((el) => el.classList.remove('search-hidden'));
+			openedBySearch.forEach((d) => (d.open = false));
+			openedBySearch.clear();
+			if (supportsHighlight) CSS.highlights.delete('cv-search');
+			if (supportsHighlight) CSS.highlights.delete('cv-search-current');
+			document.querySelectorAll('.search-current').forEach((x) => x.classList.remove('search-current'));
+			stops = [];
+			at = -1;
+			document.body.classList.remove('is-searching');
+			status.textContent = '';
+			empty.hidden = true;
+		};
+
+		const run = () => {
+			const terms = fold(input.value)
+				.split(/\s+/)
+				.filter((w) => w && !w.startsWith('#'));
+			reset();
+			if (!terms.length && !chosen.length) return;
+			document.body.classList.add('is-searching');
+			const ranges: Range[] = [];
+			let hits = 0;
+			for (const { el, text, nodes, tags } of index) {
+				// What does not match greys out, and a card that was open closes.
+				if (!terms.every((t) => text.includes(t)) || !chosen.every((e) => idsOf(e).some((id) => tags.has(id)))) {
+					// Kept as it is (the summary), or never greyed out (languages); found ones still count.
+					if (el.hasAttribute('data-search-keep') || el.hasAttribute('data-never-dim')) continue;
+					el.classList.add('tag-dimmed');
+					if (el instanceof HTMLDetailsElement && el.open) {
+						el.open = false;
+						closedBySearch.add(el);
+					}
+					continue;
+				}
+				if (!el.hasAttribute('data-search-keep')) hits++;
+				el.classList.add('search-hit');
+				if (el.matches('[data-rail-item]')) {
+					foldLines(el, terms);
+					if (chosen.length) el.querySelectorAll<HTMLElement>('details.tools').forEach(foldList);
+				}
+				for (const { node, folded, map } of nodes) {
+					for (const t of terms) {
+						for (let i = folded.indexOf(t); i !== -1; i = folded.indexOf(t, i + t.length)) {
+							const range = new Range();
+							range.setStart(node, map[i]);
+							range.setEnd(node, map[i + t.length]);
+							ranges.push(range);
+							// Open the card (and its "more" list) that holds the match.
+							for (let d = node.parentElement?.closest('details'); d; d = d.parentElement?.closest('details')) {
+								if (!d.open) {
+									d.open = true;
+									openedBySearch.add(d);
+								}
+							}
+						}
+					}
+				}
+			}
+			foldSection(document.getElementById('expertise')!, 'moreSkills');
+			foldSection(document.getElementById('tools')!, 'moreTools');
+			foldHobbies(terms);
+			if (supportsHighlight) CSS.highlights.set('cv-search', new Highlight(...ranges));
+			// Previous / next step through every word found or, with only badges chosen, every found item.
+			// The Expertise and Tools sections only sum up the facts above them, so their matches are lit but
+			// not counted or stepped through: each place is counted once, where it actually happened.
+			const summary = (n: Node) => !!(n instanceof Element ? n : n.parentElement)?.closest('#expertise, #tools');
+			stops = terms.length
+				? ranges
+						// Not what isn't shown, either: the badges left out of cards on a phone.
+						.filter((r) => !summary(r.startContainer) && !r.startContainer.parentElement?.closest('.' + TUCK) && !!r.startContainer.parentElement?.getClientRects().length)
+						.sort((a, b) => a.compareBoundaryPoints(Range.START_TO_START, b))
+				: units.filter((el) => el.classList.contains('search-hit') && !el.hasAttribute('data-search-keep') && !summary(el));
+			status.textContent = stops.length ? uiText('matches', { n: stops.length }) : '';
+			empty.hidden = hits > 0;
+		};
+
+		// ----- previous / next match -----
+		let stops: (Range | HTMLElement)[] = [];
+		let at = -1;
+		const go = (dir: 1 | -1) => {
+			if (!stops.length) return;
+			at = at < 0 ? (dir > 0 ? 0 : stops.length - 1) : (at + dir + stops.length) % stops.length;
+			document.querySelectorAll('.search-current').forEach((x) => x.classList.remove('search-current'));
+			const stop = stops[at];
+			let target: Element;
+			if (stop instanceof Range) {
+				target = stop.startContainer.parentElement!;
+				if (supportsHighlight) CSS.highlights.set('cv-search-current', new Highlight(stop));
+			} else {
+				target = stop;
+				stop.classList.add('search-current');
+			}
+			for (let d = target.closest('details'); d; d = d.parentElement?.closest('details') ?? null) {
+				if (!d.open) {
+					d.open = true;
+					openedBySearch.add(d);
+				}
+			}
+			const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+			target.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+			status.textContent = `${at + 1} / ${stops.length}`;
+		};
+		(
+			[
+				['[data-search-prev]', -1],
+				['[data-search-next]', 1],
+			] as const
+		).forEach(([sel, dir]) => {
+			const button = document.querySelector<HTMLButtonElement>(sel)!;
+			// mousedown, so the search field keeps focus.
+			button.addEventListener('mousedown', (event) => event.preventDefault());
+			button.addEventListener('click', (event) => {
+				event.preventDefault();
+				go(dir);
+			});
+		});
+
+		const field = document.querySelector<HTMLElement>('[data-search-field]')!;
+		let timer: number | undefined;
+		// On a phone the search field is for words only: skills and tools are picked in the filter window
+		// (no "#" list, no badges in the field), and the filter button shows a dot while any are picked.
+		const phone = matchMedia('(max-width: 40rem)');
+		const hasQuery = () => {
+			const badges = chosen.length > 0 && !phone.matches;
+			field.classList.toggle('has-query', input.value.trim() !== '' || badges);
+			field.classList.toggle('has-badges', badges);
+			document.querySelector('[data-suggest-open]')?.classList.toggle('is-active', chosen.length > 0);
+		};
+		// Its hint leaves out "#" there too.
+		const hint = { wide: input.placeholder, phone: input.dataset.placeholderPhone ?? input.placeholder };
+		const setHint = () => (input.placeholder = phone.matches ? hint.phone : hint.wide);
+		setHint();
+		phone.addEventListener('change', () => {
+			hasQuery();
+			setHint();
+			// The filter window is for phones only: it closes (keeping what was picked) when the window widens.
+			if (!phone.matches && suggest.classList.contains('is-sheet')) closeSuggest();
+		});
+
+		// ----- skill badges -----
+		const drawBadges = () => {
+			// Badges on the page show which skills and tools are in the search.
+			document.body.classList.toggle('has-chosen', chosen.length > 0);
+			const picked = chosenIds();
+			document.querySelectorAll<HTMLButtonElement>('[data-cat-pick]').forEach((b) => {
+				const on = chosen.includes(b.dataset.catPick!);
+				b.setAttribute('aria-pressed', narrowed.has(b.dataset.catPick!) ? 'mixed' : String(on));
+				b.title = uiText(on ? 'unselectCategory' : 'selectCategory');
+			});
+			document.querySelectorAll<HTMLElement>('[data-pick]').forEach((el) => {
+				const on = picked.has(el.dataset.pick!);
+				el.classList.toggle('is-chosen', on);
+				if (el.classList.contains('is-pickable')) el.setAttribute('aria-pressed', String(on));
+			});
+			const chip = (entry: string, onRemove: () => void) => {
+				const badge = document.createElement('span');
+				badge.className = 'search-badge';
+				badge.textContent = `#${labelOf(entry)}`;
+				const remove = document.createElement('button');
+				remove.type = 'button';
+				remove.setAttribute('aria-label', uiText('remove', { x: labelOf(entry) }));
+				remove.textContent = '×';
+				remove.addEventListener('click', (event) => {
+					event.preventDefault();
+					onRemove();
+					afterPick();
+					input.focus();
+				});
+				badge.append(remove);
+				return badge;
+			};
+			badges.replaceChildren(
+				...chosen.map((entry) => {
+					// A narrowed category shows its remaining items, kept together: any of them will do.
+					if (narrowed.has(entry)) {
+						const group = document.createElement('span');
+						group.className = 'search-badge-group';
+						group.title = uiText('anyOf', { x: labelOf(entry) });
+						group.append(...idsOf(entry).map((id) => chip(id, () => dropId(id))));
+						return group;
+					}
+					return chip(entry, () => removeEntry(entry));
+				}),
+			);
+		};
+
+		// ----- "#" suggestions -----
+		let options: { id: string; label: string }[] = [];
+		let active = 0;
+		// The keyboard cursor shows only once the arrow keys are used, or letters typed make Enter pick it.
+		let byKeys = false;
+		// Skill names can have spaces: everything after the last "#" is the query.
+		const hashToken = () => (phone.matches ? null : input.value.match(/(?:^|\s)#([^#]*)$/));
+		// The list can also be open with no "#" typed: after a pick, or from a click on a chosen badge.
+		let browsing = false;
+		const closeSuggest = () => {
+			byKeys = false;
+			browsing = false;
+			suggest.hidden = true;
+			suggest.classList.remove('is-sheet');
+			document.querySelector('.suggest-head .swap')?.classList.remove('is-x');
+			input.setAttribute('aria-expanded', 'false');
+			input.removeAttribute('aria-activedescendant');
+		};
+		// Typing "#" opens every skill and tool in its section and group; typing on filters them by name
+		// (or by group name, which keeps the whole group).
+		// Groups opened in the phone's full-screen list (collapsed by default there; always open on wider screens).
+		const openGroups = new Set<string>();
+		let lastQ: string | null = null;
+		const drawSuggest = () => {
+			const token = hashToken();
+			if (!token && !browsing) return closeSuggest();
+			const q = token ? fold(token[1].trim()) : '';
+			const sections = tagGroups
+				.map((sec) => ({
+					section: sec.section,
+					groups: sec.groups
+						.map((g) => {
+							const whole = q !== '' && fold(g.name).includes(q);
+							return { name: g.name, key: g.key, icon: g.icon, items: g.items.filter((id) => skillLabel.has(id) && (whole || fold(skillLabel.get(id)!).includes(q))) };
+						})
+						.filter((g) => g.items.length),
+				}))
+				.filter((sec) => sec.groups.length);
+			options = sections.flatMap((sec) => sec.groups.flatMap((g) => g.items.map((id) => ({ id, label: skillLabel.get(id)! }))));
+			active = Math.min(active, Math.max(0, options.length - 1));
+			// No skill by that name after a space: it is just words to search for.
+			if (!options.length && token && /\s/.test(token[1])) return closeSuggest();
+			if (!options.length) {
+				suggest.replaceChildren(Object.assign(document.createElement('p'), { className: 'none', textContent: uiText('noSkill') }));
+			} else {
+				let n = 0;
+				const picked = chosenIds();
+				// Same words as last time (a pick, a group opened or closed): the list stays where it was scrolled.
+				const keepScroll = q === lastQ ? suggest.scrollTop : 0;
+				const make = (tag: string, className: string, text?: string) => {
+					const el = document.createElement(tag);
+					el.className = className;
+					if (text) el.textContent = text;
+					return el;
+				};
+				suggest.replaceChildren(
+					...(suggest.classList.contains('is-sheet') ? [make('p', 'suggest-hint', uiText('filterHint'))] : []),
+					...sections.map((sec) => {
+						const box = make('div', 'suggest-section');
+						box.append(make('p', 'suggest-title', sec.section));
+						for (const g of sec.groups) {
+							const row = make('div', 'suggest-group');
+							row.setAttribute('role', 'group');
+							row.setAttribute('aria-label', `${sec.section}: ${g.name}`);
+							if (g.name !== sec.section && g.name !== 'Other') {
+								const name = make('span', 'suggest-group-name');
+								// The icon is our own build-time SVG from data-tag-groups, not user input.
+								if (g.icon) name.append(Object.assign(make('span', 'suggest-icon'), { innerHTML: g.icon }));
+								if (g.key && categories.has(g.key)) {
+									// The category name picks the whole category.
+									const on = chosen.includes(g.key) && !narrowed.has(g.key);
+									const pickCat = make('button', 'cat-name', g.name) as HTMLButtonElement;
+									pickCat.type = 'button';
+									pickCat.title = uiText(on ? 'unselectCategory' : 'selectCategory');
+									pickCat.setAttribute('aria-pressed', narrowed.has(g.key) ? 'mixed' : String(on));
+									const groupKey = `${sec.section}|${g.name}`;
+									// Phone: a tap opens or closes the group; holding it selects or unselects the whole category.
+									let hold = 0;
+									let held = false;
+									let start: [number, number] = [0, 0];
+									const cancelHold = () => {
+										clearTimeout(hold);
+										pickCat.classList.remove('is-holding');
+									};
+									pickCat.addEventListener('pointerdown', (event) => {
+										if (!phone.matches) return;
+										held = false;
+										start = [event.clientX, event.clientY];
+										pickCat.classList.add('is-holding');
+										hold = window.setTimeout(() => {
+											held = true;
+											pickCat.classList.remove('is-holding');
+											navigator.vibrate?.(15);
+											pickWhole();
+										}, 450);
+									});
+									// Scrolling the list is not a hold.
+									pickCat.addEventListener('pointermove', (event) => {
+										if (Math.hypot(event.clientX - start[0], event.clientY - start[1]) > 10) cancelHold();
+									});
+									pickCat.addEventListener('pointercancel', cancelHold);
+									pickCat.addEventListener('pointerup', () => {
+										if (!phone.matches || held || !pickCat.classList.contains('is-holding')) return cancelHold();
+										cancelHold();
+										if (!openGroups.delete(groupKey)) openGroups.add(groupKey);
+										drawSuggest();
+									});
+									pickCat.addEventListener('contextmenu', (event) => phone.matches && event.preventDefault());
+									const pickWhole = () => {
+										toggleCategory(g.key!, true);
+										// The list stays open, without the "#"; in the phone's window the group opens to show what was picked.
+										browsing = true;
+										if (suggest.classList.contains('is-sheet')) openGroups.add(groupKey);
+										drawSuggest();
+									};
+									// mousedown, so the search field keeps focus (wider screens: a click selects it).
+									pickCat.addEventListener('mousedown', (event) => {
+										event.preventDefault();
+										if (phone.matches) return;
+										pickWhole();
+									});
+									name.append(pickCat);
+								} else name.append(g.name);
+								row.append(name);
+								// Phone: the group opens and closes; typing a name opens every group that matches.
+								const groupKey = `${sec.section}|${g.name}`;
+								// A group with something picked in it always stays open, to show what is picked.
+								const hasPicked = g.items.some((id) => picked.has(id));
+								const open = q !== '' || hasPicked || openGroups.has(groupKey);
+								row.classList.toggle('is-collapsed', !open);
+								const toggle = make('button', 'group-toggle') as HTMLButtonElement;
+								toggle.type = 'button';
+								toggle.setAttribute('aria-expanded', String(open));
+								// Held open by its picks: no chevron, as it can't close.
+								toggle.classList.toggle('is-locked', hasPicked);
+								toggle.setAttribute('aria-label', g.name);
+								toggle.append(make('span', 'group-count', String(g.items.length)));
+								toggle.addEventListener('mousedown', (event) => {
+									event.preventDefault();
+									if (!openGroups.delete(groupKey)) openGroups.add(groupKey);
+									drawSuggest();
+								});
+								row.append(toggle);
+							}
+							const items = make('div', 'suggest-items');
+							for (const id of g.items) {
+								const i = n++;
+								const opt = make('span', 'suggest-option', skillLabel.get(id));
+								opt.id = `tag-option-${i}`;
+								opt.setAttribute('role', 'option');
+								// Already in the search (on its own or through its category): click again to take it out.
+								if (picked.has(id)) opt.classList.add('is-chosen');
+								opt.setAttribute('aria-selected', String(i === active));
+								// mousedown, so the search field keeps focus.
+								opt.addEventListener('mousedown', (event) => {
+									event.preventDefault();
+									choose(id);
+								});
+								items.append(opt);
+							}
+							row.append(items);
+							box.append(row);
+						}
+						return box;
+					}),
+				);
+				suggest.classList.toggle('show-active', byKeys || q !== '');
+				input.setAttribute('aria-activedescendant', `tag-option-${active}`);
+				suggest.scrollTop = keepScroll;
+				if (byKeys) suggest.querySelector(`#tag-option-${active}`)?.scrollIntoView({ block: 'nearest' });
+				lastQ = q;
+			}
+			suggest.hidden = false;
+			input.setAttribute('aria-expanded', 'true');
+		};
+		const afterPick = () => {
+			drawBadges();
+			hasQuery();
+			run();
+		};
+		const removeEntry = (entry: string) => {
+			if (chosen.includes(entry)) chosen.splice(chosen.indexOf(entry), 1);
+			narrowed.delete(entry);
+		};
+		// Taking one item out: from a chosen category it narrows the category to the rest, shown one by one.
+		const dropId = (id: string) => {
+			const cat = chosen.find((e) => categories.has(e) && idsOf(e).includes(id));
+			if (!cat) return removeEntry(id);
+			const rest = new Set(idsOf(cat));
+			rest.delete(id);
+			if (rest.size) narrowed.set(cat, rest);
+			else removeEntry(cat);
+		};
+		// Adding one item: back into its narrowed category if it came from there, otherwise on its own.
+		const addId = (id: string) => {
+			const cat = chosen.find((e) => narrowed.has(e) && categories.get(e)!.ids.includes(id));
+			if (!cat) return void chosen.push(id);
+			const rest = narrowed.get(cat)!.add(id);
+			if (rest.size === categories.get(cat)!.ids.length) narrowed.delete(cat);
+		};
+		const toggleId = (id: string) => (chosenIds().has(id) ? dropId(id) : addId(id));
+		const choose = (id: string) => {
+			toggleId(id);
+			const token = hashToken();
+			// The "#" goes once something is picked. Browsing the whole list (a bare "#", or opened from a
+			// badge) it stays open to pick or drop more; a typed name closes it.
+			const keepOpen = browsing || (token !== null && token[1].trim() === '');
+			input.value = input.value.replace(/(?:^|\s)#[^#]*$/, '').trimEnd();
+			if (input.value) input.value += ' ';
+			afterPick();
+			if (keepOpen) {
+				browsing = true;
+				drawSuggest();
+			} else {
+				active = 0;
+				closeSuggest();
+			}
+		};
+
+		// "Select category" puts a whole category in the search; "Unselect category" takes it out again.
+		// From the list itself it stays open (closing and reopening it would flash).
+		const toggleCategory = (key: string, keepOpen = false) => {
+			// A narrowed category gets all its items back; otherwise the name selects or unselects it.
+			const adding = !chosen.includes(key) || narrowed.has(key);
+			// Items of it chosen on their own fold into the category.
+			if (adding) categories.get(key)!.ids.forEach((id) => chosen.includes(id) && removeEntry(id));
+			if (!chosen.includes(key)) chosen.push(key);
+			else if (!narrowed.has(key)) removeEntry(key);
+			narrowed.delete(key);
+			input.value = input.value.replace(/(?:^|\s)#[^#]*$/, '').trimEnd();
+			if (input.value) input.value += ' ';
+			if (!keepOpen) closeSuggest();
+			drawBadges();
+			hasQuery();
+			run();
+			return adding;
+		};
+		document.querySelectorAll<HTMLButtonElement>('[data-cat-pick]').forEach((button) => {
+			button.addEventListener('click', () => {
+				if (!toggleCategory(button.dataset.catPick!)) return;
+				const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+				window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+			});
+		});
+
+		// A skill or tool badge anywhere on the page (Expertise, Tools, a card's tools) adds itself to the
+		// search, like picking it after #, and the page goes back to the top to show what it found.
+		// Clicking a badge that is already in the search takes it out again.
+		document.querySelectorAll<HTMLElement>('[data-pick]').forEach((el) => {
+			const id = el.dataset.pick!;
+			if (!skillLabel.has(id)) return;
+			el.tabIndex = 0;
+			el.setAttribute('role', 'button');
+			el.title = uiText('showWhere', { x: skillLabel.get(id) });
+			el.classList.add('is-pickable');
+			el.setAttribute('aria-pressed', 'false');
+			const pick = (event: Event) => {
+				// Inside a card's tool list, the click neither opens nor closes it.
+				event.preventDefault();
+				event.stopPropagation();
+				if (chosenIds().has(id)) {
+					dropId(id);
+					afterPick();
+					return;
+				}
+				addId(id);
+				afterPick();
+				const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+				window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+			};
+			el.addEventListener('click', pick);
+			el.addEventListener('keydown', (event) => {
+				if (event.key === 'Enter' || event.key === ' ') pick(event);
+			});
+		});
+
+		// The field is a box, not a label (a label would pass clicks to the first × in it): a click on its
+		// empty parts puts the cursor in the input.
+		field.addEventListener('mousedown', (event) => {
+			const target = event.target as Element;
+			if (target === input || target.closest('button, .search-badges')) return;
+			event.preventDefault();
+			input.focus();
+		});
+
+		// A click on a chosen badge in the search field (not its ×) opens the list to change the choice.
+		badges.addEventListener('mousedown', (event) => {
+			if ((event.target as Element).closest('button')) return;
+			event.preventDefault();
+			input.focus();
+			browsing = true;
+			drawSuggest();
+		});
+
+		input.addEventListener('input', () => {
+			browsing = false;
+			hasQuery();
+			drawSuggest();
+			clearTimeout(timer);
+			timer = window.setTimeout(run, 120);
+		});
+		const clear = () => {
+			clearTimeout(timer);
+			input.value = '';
+			chosen.length = 0;
+			narrowed.clear();
+			drawBadges();
+			closeSuggest();
+			field.classList.remove('has-query', 'has-badges');
+			run();
+		};
+		input.addEventListener('keydown', (event) => {
+			const open = !suggest.hidden && options.length > 0;
+			if (open && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) {
+				event.preventDefault();
+				// The first press shows the cursor where it is; later ones move it.
+				if (byKeys) active = (active + (event.key === 'ArrowDown' ? 1 : options.length - 1)) % options.length;
+				byKeys = true;
+				drawSuggest();
+			} else if (open && (event.key === 'Enter' || event.key === 'Tab')) {
+				event.preventDefault();
+				choose(options[active].id);
+			} else if (event.key === 'Enter') {
+				event.preventDefault();
+				go(event.shiftKey ? -1 : 1);
+			} else if (event.key === 'Escape') {
+				if (!suggest.hidden) return closeSuggest();
+				clear();
+				input.blur();
+			} else if (event.key === 'Backspace' && input.selectionStart === 0 && input.selectionEnd === 0 && chosen.length) {
+				const last = chosen[chosen.length - 1];
+				if (narrowed.has(last)) dropId(idsOf(last).pop()!);
+				else removeEntry(last);
+				afterPick();
+			}
+		});
+		input.addEventListener('blur', () => setTimeout(closeSuggest, 100));
+		// What the search held when the filter window opened, for its ✕ to put back.
+		let saved: { chosen: string[]; narrowed: [string, Set<string>][] } | null = null;
+		document.querySelector('[data-suggest-cancel]')?.addEventListener('mousedown', (event) => {
+			event.preventDefault();
+			if (saved) {
+				chosen.splice(0, chosen.length, ...saved.chosen);
+				narrowed.clear();
+				saved.narrowed.forEach(([k, v]) => narrowed.set(k, v));
+				saved = null;
+				afterPick();
+			}
+			input.value = input.value.replace(/(?:^|\s)#[^#]*$/, '').trimEnd();
+			closeSuggest();
+			hasQuery();
+			run();
+		});
+		document.querySelector('[data-suggest-clear]')?.addEventListener('mousedown', (event) => {
+			event.preventDefault();
+			chosen.length = 0;
+			narrowed.clear();
+			afterPick();
+			drawSuggest();
+		});
+		// The phone's filter button: the whole list, as after a bare "#" (without the keyboard); again closes it.
+		document.querySelector('[data-suggest-open]')?.addEventListener('mousedown', (event) => {
+			event.preventDefault();
+			if (!suggest.hidden) return closeSuggest();
+			browsing = true;
+			saved = { chosen: [...chosen], narrowed: [...narrowed].map(([k, v]) => [k, new Set(v)] as [string, Set<string>]) };
+			suggest.classList.add('is-sheet');
+			drawSuggest();
+			// Its filter icon turns into the close cross, like the other phone windows.
+			const swap = document.querySelector('.suggest-head .swap');
+			requestAnimationFrame(() => requestAnimationFrame(() => swap?.classList.add('is-x')));
+		});
+		// "Done" under the phone's full-screen "#" list: closes it and the keyboard; what was picked stays.
+		// On mousedown, like the list's own items, so the field's blur doesn't close the list first.
+		document.querySelectorAll('[data-suggest-done]').forEach((done) => done.addEventListener('mousedown', (event) => {
+			event.preventDefault();
+			input.value = input.value.replace(/(?:^|\s)#[^#]*$/, '').trimEnd();
+			closeSuggest();
+			hasQuery();
+			run();
+			input.blur();
+		}));
+		document.querySelector('[data-search-clear]')?.addEventListener('click', (event) => {
+			event.preventDefault();
+			clear();
+			input.focus();
+		});
+		// Start typing anywhere (or press "/") and the search opens with what you typed.
+		addEventListener('keydown', (event) => {
+			const target = event.target as HTMLElement;
+			if (target.closest('input, textarea, select, [contenteditable]')) return;
+			if (event.ctrlKey || event.metaKey || event.altKey || event.key.length !== 1 || event.key === ' ') return;
+			if (event.key === '/') event.preventDefault();
+			input.focus();
+		});
+	}
+
+	// ---------- keep the reading position when switching skill highlight or language ----------
+	document.querySelectorAll<HTMLAnchorElement>('.view-focus a, .clear, .langs a').forEach((a) =>
+		a.addEventListener('click', (event) => {
+			if (event.ctrlKey || event.metaKey || event.shiftKey || event.button !== 0) return;
+			sessionStorage.setItem('cv-scroll', String(Math.round(scrollY)));
+		}),
+	);
+
+	// ---------- "On this page": mark the part being read ----------
+	const tocLinks = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc]')];
+	if (tocLinks.length) {
+		const targets = tocLinks.map((a) => document.getElementById(a.dataset.toc!)).filter((el): el is HTMLElement => !!el);
+		let ticking = false;
+		const mark = () => {
+			ticking = false;
+			const line = innerHeight * 0.3;
+			let current = targets[0]?.id;
+			for (const el of targets) {
+				if (el.offsetParent !== null && el.getBoundingClientRect().top <= line) current = el.id;
+			}
+			// At the very bottom, the last part is the one being read.
+			if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) current = targets.at(-1)?.id;
+			tocLinks.forEach((a) => a.toggleAttribute('aria-current', a.dataset.toc === current));
+			const label = document.querySelector('[data-bookmarks-current]');
+			// The current part's icon and name, copied from its own bookmark link.
+			if (label) label.replaceChildren(...[...(tocLinks.find((a) => a.dataset.toc === current)?.childNodes ?? [])].map((n) => n.cloneNode(true)));
+		};
+
+		// The island stays open where it fits under the profile card; on shorter windows it folds
+		// to one line (the part being read) and opens on hover or keyboard focus.
+		const island = document.querySelector<HTMLElement>('.bookmarks');
+		const card = document.querySelector<HTMLElement>('.profile');
+		const fit = () => {
+			if (!island || !card || getComputedStyle(island).position !== 'fixed') return;
+			island.classList.remove('is-compact');
+			const open = island.getBoundingClientRect();
+			island.classList.toggle('is-compact', open.top < card.getBoundingClientRect().bottom + 16);
+		};
+		addEventListener('resize', fit);
+		fit();
+		addEventListener('scroll', () => {
+			if (!ticking) {
+				ticking = true;
+				requestAnimationFrame(mark);
+			}
+		}, { passive: true });
+		mark();
+	}
+
+	// ---------- year rail ----------
+	// Hovering or focusing a card lights up its years; an open card stays lit; a dot opens its card.
+	const rail = document.querySelector<HTMLElement>('[data-rail]');
+	if (rail) {
+		const spans: Record<string, [number, number, [number, number][]?]> = JSON.parse(rail.dataset.rail!);
+		const first = Number(rail.dataset.first);
+		let last = Number(rail.dataset.last);
+		// The rail ends at the visitor's current year: in a year after the build, roles still running are
+		// stretched to it and every mark moves to fit.
+		const now = new Date().getFullYear();
+		if (now > last) {
+			last = now;
+			(rail.dataset.ongoing ?? '').split(' ').forEach((id) => spans[id] && (spans[id][1] = now));
+		}
+		const pos = (year: number) => ((last - year) / (last - first)) * 100;
+		rail.querySelectorAll<HTMLElement>('[data-year]').forEach((el) => {
+			el.style.top = `${pos(Number(el.dataset.year))}%`;
+			el.classList.toggle('is-now', Number(el.dataset.year) === now);
+		});
+		const nowMark = rail.querySelector<HTMLElement>('[data-rail-now]');
+		if (nowMark) {
+			nowMark.hidden = now < first || now > last || !!rail.querySelector(`[data-year="${now}"]`);
+			nowMark.style.top = `${pos(now)}%`;
+			nowMark.querySelector('.rail-label')!.textContent = String(now);
+		}
+		const segment = rail.querySelector<HTMLElement>('[data-rail-span]')!;
+		// Years only get a mark when something starts in them; an end year without one gets a temporary mark.
+		const endMark = rail.querySelector<HTMLElement>('[data-rail-end]')!;
+		const years = [...rail.querySelectorAll<HTMLElement>('[data-year]')];
+		const items = [...document.querySelectorAll<HTMLElement>('[data-rail-item]')];
+		let pinned: string | null = null;
+
+		// `also`: further cards to light up with it, when hovering a year on the timeline.
+		const show = (id: string | null, also: string[] = []) => {
+			const span = id ? spans[id] : undefined;
+			rail.classList.toggle('has-active', !!span);
+			items.forEach((el) => {
+				el.classList.toggle('is-active', el.id === id || also.includes(el.id));
+				el.classList.toggle('is-pinned', el.id === pinned);
+			});
+			rail.querySelectorAll('.rail-part').forEach((el) => el.remove());
+			segment.classList.remove('is-split');
+			if (!span) {
+				endMark.classList.remove('is-shown');
+				return;
+			}
+			const [start, end, parts] = span;
+			// A role held in separate stretches shows each stretch as its own short bar.
+			if (parts) {
+				segment.classList.add('is-split');
+				for (const [from, to] of parts) {
+					// A clone keeps the component's scoped-style attribute.
+					const bar = segment.cloneNode() as HTMLElement;
+					bar.removeAttribute('data-rail-span');
+					bar.className = 'rail-span rail-part';
+					bar.style.top = `${pos(to)}%`;
+					bar.style.height = `${pos(from) - pos(to)}%`;
+					segment.after(bar);
+				}
+			}
+			// A role still running continues into the faded top of the line.
+			const ongoing = end >= last;
+			const unmarked = !ongoing && end !== start && !years.some((el) => Number(el.dataset.year) === end);
+			endMark.classList.toggle('is-shown', unmarked);
+			if (unmarked) {
+				endMark.style.top = `${pos(end)}%`;
+				endMark.querySelector('.rail-label')!.textContent = String(end);
+			}
+			segment.classList.toggle('is-ongoing', ongoing);
+			segment.style.top = ongoing ? 'calc(0% - 1.5rem)' : `${pos(end)}%`;
+			segment.style.height = ongoing ? `calc(${pos(start)}% + 1.5rem)` : `${pos(start) - pos(end)}%`;
+			years.forEach((el) => {
+				const y = Number(el.dataset.year);
+				el.classList.toggle('is-start', y === start);
+				el.classList.toggle('in-span', y >= start && y <= end);
+			});
+		};
+
+		items.forEach((el) => {
+			el.addEventListener('pointerenter', () => show(el.id));
+			el.addEventListener('pointerleave', () => show(pinned));
+			el.addEventListener('focusin', () => show(el.id));
+			el.addEventListener('focusout', () => show(pinned));
+			if (el instanceof HTMLDetailsElement) {
+				el.addEventListener('toggle', () => {
+					if (el.open && el.matches(':hover, :focus-within')) pinned = el.id;
+					else if (!el.open && pinned === el.id) pinned = null;
+					show(el.matches(':hover') ? el.id : pinned);
+				});
+			} else {
+				el.addEventListener('click', () => {
+					pinned = pinned === el.id ? null : el.id;
+					show(pinned ?? el.id);
+				});
+			}
+		});
+
+		// Hovering the parallel icon on a card lights up the cards held in parallel with it, too.
+		document.querySelectorAll<HTMLElement>('[data-parallel]').forEach((icon) => {
+			const card = icon.closest<HTMLElement>('[data-rail-item]');
+			if (!card) return;
+			const others = icon.dataset.parallel!.split(' ').filter(Boolean);
+			icon.addEventListener('pointerenter', () => show(card.id, others));
+			icon.addEventListener('pointerleave', () => show(card.id));
+		});
+
+		// Hovering anywhere on the timeline lights up every card that covers the year under the pointer;
+		// the bar shows the one that started most recently.
+		const track = rail.querySelector<HTMLElement>('.rail-track')!;
+		const cursor = rail.querySelector<HTMLElement>('[data-rail-cursor]')!;
+		const markYears = new Set(years.map((el) => Number(el.dataset.year)));
+		let hoverYear: number | null = null;
+		const showYear = (year: number) => {
+			const covering = Object.entries(spans).filter(([, [s, e]]) => s <= year && year <= e);
+			if (covering.length === 0) return show(pinned);
+			const newest = covering.reduce((a, b) => (b[1][0] > a[1][0] ? b : a));
+			show(newest[0], covering.map(([id]) => id));
+		};
+		track.addEventListener('pointermove', (event) => {
+			const box = track.getBoundingClientRect();
+			const ratio = Math.min(1, Math.max(0, (event.clientY - box.top) / box.height));
+			const year = Math.round(last - ratio * (last - first));
+			if (year === hoverYear) return;
+			hoverYear = year;
+			const unmarked = !markYears.has(year);
+			cursor.classList.toggle('is-shown', unmarked);
+			if (unmarked) {
+				cursor.style.top = `${pos(year)}%`;
+				cursor.querySelector('.rail-label')!.textContent = String(year);
+			}
+			showYear(year);
+		});
+		track.addEventListener('pointerleave', () => {
+			hoverYear = null;
+			cursor.classList.remove('is-shown');
+			show(pinned);
+		});
+
+		years.forEach((el) => {
+			const target = el.dataset.target!;
+			el.addEventListener('click', (event) => {
+				event.preventDefault();
+				const item = document.getElementById(target);
+				if (!item) return;
+				if (item instanceof HTMLDetailsElement) item.open = true;
+				pinned = target;
+				const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+				item.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+				(item.querySelector<HTMLElement>('summary') ?? item).focus({ preventScroll: true });
+				show(target);
+			});
+		});
+	}
+</script>
+
+<script>
+	// A link to a card (/#role-…, as in the PDF's "See details on the website") opens it, with any card it sits
+	// in, and brings it into view.
+	const openLinked = () => {
+		const id = decodeURIComponent(location.hash.slice(1));
+		const target = id ? document.getElementById(id) : null;
+		if (!target) return;
+		for (let d = target.closest('details'); d; d = d.parentElement?.closest('details') ?? null) d.open = true;
+		requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }));
+	};
+	openLinked();
+	addEventListener('hashchange', openLinked);
+</script>
+
+<script>
+	// Cross-checking a card: hovering (or focusing) a skill or tool badge lights the lines that carry it and greys
+	// the rest; one the card carries only at role level leaves the card as it is. Hovering a line lights its badges.
+	document.querySelectorAll<HTMLElement>('[data-rail-item]').forEach((card) => {
+		const lines = [...card.querySelectorAll<HTMLElement>('.highlights > li[data-tags]')];
+		const badges = [...card.querySelectorAll<HTMLElement>('.tools [data-pick]')];
+		if (!lines.length || !badges.length) return;
+		const tagsOf = (li: HTMLElement) => li.dataset.tags!.split(' ');
+		const clear = () => {
+			card.classList.remove('is-cross-checking');
+			card.querySelectorAll('.is-lit').forEach((x) => x.classList.remove('is-lit'));
+		};
+		const fromBadge = (badge: HTMLElement) => {
+			clear();
+			const id = badge.dataset.pick!;
+			const hits = lines.filter((li) => tagsOf(li).includes(id));
+			badges.filter((b) => b.dataset.pick === id).forEach((b) => b.classList.add('is-lit'));
+			if (!hits.length) return;
+			card.classList.add('is-cross-checking');
+			hits.forEach((li) => li.classList.add('is-lit'));
+		};
+		// A line lights its badges and every other line on the card sharing one of them; the rest grey out.
+		const fromLine = (li: HTMLElement) => {
+			clear();
+			const ids = new Set(tagsOf(li).filter((id) => badges.some((b) => b.dataset.pick === id)));
+			badges.filter((b) => ids.has(b.dataset.pick!)).forEach((b) => b.classList.add('is-lit'));
+			card.classList.add('is-cross-checking');
+			li.classList.add('is-lit');
+			lines.filter((x) => tagsOf(x).some((id) => ids.has(id))).forEach((x) => x.classList.add('is-lit'));
+		};
+		for (const b of badges) {
+			b.addEventListener('pointerenter', () => fromBadge(b));
+			b.addEventListener('pointerleave', clear);
+			b.addEventListener('focus', () => fromBadge(b));
+			b.addEventListener('blur', clear);
+		}
+		for (const li of lines) {
+			li.addEventListener('pointerenter', () => fromLine(li));
+			li.addEventListener('pointerleave', clear);
+		}
+	});
+</script>
+
+<style>
+	:global(:root) {
+		--toolbar-h: 4.5rem;
+		--footer-h: 3.5rem;
+	}
+
+	:global(::highlight(cv-search)) {
+		background-color: #f5d66b;
+		color: #1b2230;
+	}
+
+	/* The match reached with previous / next. */
+	:global(::highlight(cv-search-current)) {
+		background-color: #f08c2e;
+		color: #1b2230;
+	}
+
+	:global(.search-current) {
+		outline: 2px solid var(--link);
+		outline-offset: 3px;
+		border-radius: 8px;
+	}
+
+	.visually-hidden {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
+	/* ---------- page grid ----------
+	   wide:   profile card | content | year rail   (card and rail stay put while scrolling)
+	   medium: profile on top, content below, rail on the right
+	   narrow: one column, no rail */
+	.page {
+		--rail-w: 8.5rem;
+		max-width: 64rem;
+		margin: 0 auto;
+		padding: 0 1.5rem;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) var(--rail-w);
+		grid-template-areas:
+			'tools tools'
+			'profile rail'
+			'main rail';
+		/* Extra height goes to the content row, so the toolbar stays put when a search hides most of it. */
+		grid-template-rows: auto auto 1fr;
+		/* At least a full window, so the footer stays at the bottom even when little is shown. */
+		min-height: 100dvh;
+		/* Room for the fixed footer, so the last lines can scroll up out from behind it. */
+		padding-bottom: calc(var(--footer-h) + 4.5rem);
+		box-sizing: border-box;
+		column-gap: 3rem;
+		--page-max: 64rem;
+	}
+
+	.toolbar {
+		grid-area: tools;
+		align-self: start;
+	}
+
+	.profile {
+		grid-area: profile;
+		padding-top: 0.5rem;
+		min-width: 0;
+	}
+
+	main {
+		grid-area: main;
+		padding: 0 0 4rem;
+		min-width: 0;
+	}
+
+	.rail {
+		grid-area: rail;
+	}
+
+	@media (min-width: 75rem) {
+		.page {
+			--rail-w: 7.5rem;
+			/* Its padding sits outside the 86rem, so the profile card starts where the footer line does. */
+			max-width: calc(86rem + 3rem);
+			grid-template-columns: 21rem minmax(0, 1fr) var(--rail-w);
+			grid-template-areas:
+				'profile tools tools'
+				'profile main rail';
+			grid-template-rows: auto 1fr;
+			--page-max: 86rem;
+			column-gap: 2.5rem;
+		}
+
+		.profile {
+			position: sticky;
+			/* Above the toolbar's fade, which runs the width of the window. */
+			z-index: 6;
+			top: 1rem;
+			align-self: start;
+			/* Stops above the Bookmarks card (fixed above the footer, one line high when closed), so nothing at
+			   its end hides behind it; anything longer scrolls inside the card. */
+			max-height: calc(100dvh - var(--footer-h) - 2.75rem - var(--bookmarks-h));
+			overflow-y: auto;
+			box-sizing: border-box;
+			margin-top: 1rem;
+			padding: 1.5rem;
+			background: var(--surface);
+			border: 1px solid var(--line);
+			border-radius: 12px;
+			box-shadow: 0 6px 24px rgba(14, 20, 32, 0.08);
+		}
+
+
+		/* The card sits beside the toolbar and the rail, so the card's top lines up with the toolbar's. */
+		.profile {
+			grid-row: 1 / span 2;
+		}
+
+		.profile h1 {
+			font-size: 2.6rem;
+		}
+
+		.page {
+			/* The closed Bookmarks card's height: its padding and one line. */
+			--bookmarks-h: 3.6rem;
+		}
+
+		.page .bookmarks {
+			display: block;
+			position: fixed;
+			bottom: calc(var(--footer-h) + 1rem);
+			/* Starts where the footer line and the profile card start. */
+			left: max(1.5rem, calc((100% - var(--page-max)) / 2));
+			width: 21rem;
+			box-sizing: border-box;
+			padding: 1rem 1.5rem;
+			background: var(--surface);
+			border: 1px solid var(--line);
+			border-radius: 12px;
+			box-shadow: 0 6px 24px rgba(14, 20, 32, 0.08);
+			z-index: 6;
+		}
+
+		.profile .tagline {
+			font-size: 1.05rem;
+		}
+
+		.profile .lead {
+			font-size: 0.95rem;
+			line-height: 1.55;
+		}
+	}
+
+	/* ---------- toolbar: colour mode, language, search; stays at the top while scrolling ---------- */
+	.toolbar {
+		position: sticky;
+		top: 0;
+		z-index: 5;
+		display: flex;
+		justify-content: flex-end;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 1rem 0 0.75rem;
+	}
+
+	/* Content fades out as it passes behind the toolbar row and behind the footer. Under the footer the fade
+	   is the plain page colour, so the dots fade out too; under the toolbar it carries the dots, so they run
+	   on to the top of the window. */
+	.toolbar::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background: var(--bg);
+		mask-image: linear-gradient(#000 55%, transparent);
+		pointer-events: none;
+	}
+
+	/* Under the toolbar the page is solid all the way down its row, then fades out below it, so content
+	   is fully gone before it reaches the search field. */
+	.toolbar::before {
+		/* Across the whole window, like the footer's fade. */
+		background: var(--bg-pattern) 0 0 / var(--bg-pattern-size) fixed, var(--bg);
+		position: fixed;
+		top: 0;
+		left: 0;
+		right: 0;
+		bottom: auto;
+		height: calc(var(--toolbar-h) + 2.5rem);
+		mask-image: linear-gradient(#000 calc(100% - 3rem), transparent);
+		transition: height 0.2s ease;
+	}
+
+	:global(html[data-at-top]) .toolbar::before {
+		height: var(--toolbar-h);
+		mask-image: linear-gradient(#000 calc(100% - 0.5rem), transparent);
+	}
+
+	/* Content fades out as it scrolls under the toolbar. */
+	.langs {
+		display: flex;
+		border: 1px solid var(--line);
+		border-radius: 999px;
+		padding: 2px;
+		background: var(--surface);
+	}
+
+	.langs a {
+		min-width: 2.25rem;
+		min-height: 2.25rem;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		border-radius: 999px;
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		color: var(--fg);
+		text-decoration: none;
+	}
+
+	.langs a:hover {
+		color: var(--link);
+	}
+
+	.langs a[aria-current='true'] {
+		background: var(--blue);
+		color: var(--on-blue);
+	}
+
+	.theme-toggle {
+		min-height: 2.5rem;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		padding: 0 0.9rem;
+		border-radius: 999px;
+		border: 1px solid var(--line);
+		background: var(--surface);
+		color: var(--fg);
+		font: inherit;
+		font-size: 0.85rem;
+		white-space: nowrap;
+		cursor: pointer;
+	}
+
+	.theme-toggle:hover {
+		border-color: var(--blue);
+	}
+
+	.when-dark {
+		display: none;
+	}
+
+	:global(:root[data-theme='dark']) .when-dark {
+		display: inline;
+	}
+
+	:global(:root[data-theme='dark']) .when-light {
+		display: none;
+	}
+
+	@media (prefers-color-scheme: dark) {
+		:global(:root:not([data-theme='light'])) .when-dark {
+			display: inline;
+		}
+
+		:global(:root:not([data-theme='light'])) .when-light {
+			display: none;
+		}
+	}
+
+	.notice {
+		margin: 0.75rem 0 0;
+		font-size: 0.85rem;
+		color: var(--muted);
+	}
+
+	h1 {
+		font-family: var(--font-display);
+		font-weight: 700;
+		font-size: clamp(2.75rem, 7vw, 4.5rem);
+		line-height: 1;
+		letter-spacing: -0.02em;
+		color: var(--fg);
+		margin: 1rem 0 0;
+	}
+
+	.tagline {
+		font-size: 1.2rem;
+		color: var(--fg);
+		margin: 0.75rem 0 0;
+	}
+
+	.meta {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+		flex-wrap: wrap;
+		color: var(--muted);
+		margin: 0.5rem 0 0;
+	}
+
+	/* ---------- profile card: identity, skill highlight, summary ---------- */
+	.profile-head h1 {
+		margin: 0;
+	}
+
+	/* The site's logo, the favicon's "R" mark, above the name. */
+	.site-logo {
+		display: block;
+		width: 2.5rem;
+		height: 2.5rem;
+		margin-bottom: 0.9rem;
+		border-radius: 10px;
+	}
+
+	.profile-head .meta {
+		gap: 0.5rem;
+	}
+
+	/* The last update, under the location. */
+	.profile-updated {
+		margin: 0.1rem 0 0;
+		color: var(--muted);
+		font-size: 0.85rem;
+		font-style: italic;
+	}
+
+	.card-label {
+		margin: 0;
+		font-family: var(--font-mono);
+		font-weight: 400;
+		font-size: 0.75rem;
+		text-transform: uppercase;
+		letter-spacing: 0.1em;
+		color: var(--muted);
+	}
+
+	.views,
+	.profile .summary {
+		margin-top: 1.25rem;
+	}
+
+	.views-head {
+		display: flex;
+		justify-content: space-between;
+		/* The label and "✕ Clear" share a baseline, so they read as one line. */
+		align-items: baseline;
+		gap: 0.75rem;
+		min-height: 2rem;
+		margin-bottom: 0.5rem;
+	}
+
+	/* One run of text ("✕ Clear"), so its underline on hover is unbroken. */
+	.clear {
+		display: inline-block;
+		padding: 0.5rem 0.25rem;
+		line-height: 1;
+		color: var(--link);
+		font-size: 0.8rem;
+		font-weight: 600;
+		text-decoration: none;
+	}
+
+	.clear:hover {
+		text-decoration: underline;
+	}
+
+	.clear-placeholder {
+		visibility: hidden;
+	}
+
+	/* Positions two to a row, so six of them stay compact. */
+	.pdf-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		min-height: 2.75rem;
+		margin-top: 0.25rem;
+		font-size: 0.9rem;
+		font-weight: 500;
+		text-decoration: none;
+	}
+
+	.pdf-link:hover {
+		text-decoration: underline;
+	}
+
+	.pdf-link :global(.icon) {
+		width: 1.1rem;
+		height: 1.1rem;
+	}
+
+	.view-focus {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0.4rem;
+	}
+
+	.view-focus a {
+		min-height: 2.25rem;
+		box-sizing: border-box;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		text-align: center;
+		line-height: 1.2;
+		padding: 0.3rem 0.6rem;
+		border: 1px solid var(--line);
+		border-radius: 999px;
+		font-size: 0.85rem;
+		text-decoration: none;
+		color: var(--fg);
+	}
+
+	.view-focus a:hover {
+		border-color: var(--blue);
+	}
+
+	.view-focus a :global(.icon) {
+		margin-right: 0.35rem;
+	}
+
+	.view-focus a[aria-current='page'] {
+		background: var(--blue);
+		border-color: var(--blue);
+		color: var(--on-blue);
+		font-weight: 600;
+	}
+
+	/* Bookmarks: a small floating island at the bottom left, under the profile card.
+	   Shown only where the profile card has its own column. */
+	.bookmarks {
+		display: none;
+	}
+
+	.bookmarks ul {
+		list-style: none;
+		margin: 0.5rem 0 0;
+		padding: 0;
+	}
+
+	.bookmarks a {
+		display: flex;
+		align-items: center;
+		min-height: 1.6rem;
+		padding-left: 0.6rem;
+		border-left: 2px solid var(--line);
+		font-size: 0.875rem;
+		color: var(--muted);
+		text-decoration: none;
+	}
+
+	/* A part of the one above it (Earlier, inside Experience). */
+	.bookmarks .is-sub a {
+		padding-left: 1.4rem;
+		font-size: 0.825rem;
+	}
+
+	.bookmarks a:hover {
+		color: var(--fg);
+		border-left-color: var(--granite);
+	}
+
+	.bookmarks-current {
+		margin-left: 0.5rem;
+		text-transform: none;
+		letter-spacing: 0;
+		font-family: var(--font-body);
+		font-size: 0.875rem;
+		color: var(--link);
+		font-weight: 600;
+	}
+
+	.bookmarks:not(.is-compact) .bookmarks-current {
+		display: none;
+	}
+
+	/* Folded: the list is kept for keyboard users but hidden until hover or focus. */
+	.bookmarks.is-compact:not(:hover, :focus-within) ul {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		margin: 0;
+	}
+
+	.bookmarks.is-compact {
+		cursor: default;
+	}
+
+	.bookmarks a[aria-current] {
+		color: var(--link);
+		border-left-color: var(--blue);
+		font-weight: 600;
+	}
+
+	/* ---------- client assignments inside a consulting role ---------- */
+	.assignments {
+		margin-top: 1rem;
+	}
+
+	.assignments h4 {
+		margin: 0 0 0.5rem;
+		font-family: var(--font-mono);
+		font-weight: 400;
+		font-size: 0.75rem;
+		text-transform: uppercase;
+		letter-spacing: 0.1em;
+		color: var(--muted);
+	}
+
+	.assignments ol {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: 0.75rem;
+	}
+
+	.assignment {
+		padding: 0.25rem 0 0.25rem 0.9rem;
+		border-left: 2px solid var(--line);
+	}
+
+	.assignment-head {
+		margin: 0;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.25rem 1rem;
+	}
+
+	.assignment-head strong {
+		font-weight: 600;
+	}
+
+	.assignment-sub {
+		margin: 0.1rem 0 0;
+		font-size: 0.9rem;
+		color: var(--muted);
+	}
+
+	.assignment-summary {
+		margin: 0.4rem 0 0;
+	}
+
+	/* Role description, responsibilities and achievements inside one assignment. */
+	.assignment > .card-label {
+		margin: 0.8rem 0 0.3rem;
+	}
+
+	.assignment > .card-label + .highlights {
+		margin-top: 0;
+	}
+
+	.assignment-role {
+		margin: 0;
+	}
+
+	/* Jumped-to parts land below the toolbar, not behind it. */
+	main [id] {
+		scroll-margin-top: calc(var(--toolbar-h) + 0.5rem);
+	}
+
+	.profile .summary h2 {
+		margin: 0 0 0.75rem;
+	}
+
+	.profile .lead {
+		font-size: 0.95rem;
+		line-height: 1.6;
+	}
+
+	/* ---------- search: an icon until hovered, focused or typed into ---------- */
+	/* The search takes all the room the toolbar has, so it spans the content. */
+	.searchbar {
+		display: flex;
+		justify-content: flex-end;
+		flex: 1;
+		min-width: 0;
+	}
+
+	.search-field {
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+		box-sizing: border-box;
+		width: 2.75rem;
+		min-height: 2.75rem;
+		padding: 0 0.8rem;
+		border: 1px solid var(--line);
+		border-radius: 999px;
+		background: var(--surface);
+		color: var(--fg);
+		cursor: text;
+		overflow: hidden;
+		transition:
+			width 0.25s ease,
+			border-color 0.15s;
+	}
+
+	.search-field:hover,
+	.search-field:focus-within,
+	.search-field.has-query {
+		width: 100%;
+		border-color: var(--blue);
+	}
+
+	.search-nav {
+		display: none;
+		flex: none;
+		align-items: center;
+		justify-content: center;
+		width: 1.9rem;
+		height: 1.9rem;
+		border: 1px solid var(--line);
+		border-radius: 999px;
+		background: transparent;
+		color: var(--fg);
+		cursor: pointer;
+	}
+
+	.search-nav:hover,
+	.search-nav:focus-visible {
+		border-color: var(--link);
+		color: var(--link);
+	}
+
+	.search-field.has-query .search-nav {
+		display: inline-flex;
+	}
+
+	.search-nav + .search-nav {
+		margin-left: -0.35rem;
+	}
+
+	.search-field:focus-within {
+		box-shadow: 0 0 0 3px var(--blue-ring);
+	}
+
+	.search-field svg {
+		flex: none;
+	}
+
+	.search-field input {
+		flex: 1;
+		min-width: 0;
+		border: 0;
+		outline: 0;
+		background: transparent;
+		color: var(--fg);
+		font: inherit;
+		font-size: 0.95rem;
+	}
+
+	.search-field input::placeholder {
+		color: var(--muted);
+	}
+
+	.search-field:not(:hover, :focus-within, .has-query) :is(input, kbd, .search-status) {
+		opacity: 0;
+	}
+
+	kbd {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		border: 1px solid var(--line);
+		border-radius: 4px;
+		padding: 0 0.4rem;
+		color: var(--muted);
+	}
+
+	/* Lines folded away by a #skill search, and the button that brings them back. */
+	/* Folded away by a search until its "N more" link or the search is cleared. */
+	:global(.search-tucked) {
+		display: none !important;
+	}
+
+	:global(.search-more-item) {
+		display: flex;
+		align-items: center;
+		list-style: none;
+	}
+
+	:global(.search-more-item .search-more) {
+		padding: 0.25rem 0.3rem;
+	}
+
+	:global(.search-more) {
+		border: 0;
+		background: none;
+		padding: 0.25rem 0;
+		font: inherit;
+		font-size: 0.9rem;
+		color: var(--link);
+		cursor: pointer;
+	}
+
+	/* "N more categories" under a section: spaced like the one a position view shows. */
+	:global(.expertise + .search-more) {
+		display: block;
+		margin-top: 1.25rem;
+	}
+
+	:global(.card-body > .search-more) {
+		display: block;
+		min-height: 2.75rem;
+		padding: 0;
+	}
+
+	:global(.search-more:hover) {
+		text-decoration: underline;
+	}
+
+	/* Greyed out by the search: still there, still clickable. */
+	:global(.tag-dimmed) {
+		opacity: 0.35;
+		transition: opacity 0.15s;
+	}
+
+	/* While badges are chosen, every badge not chosen gets the same grey, also on the found cards. */
+	:global(body.has-chosen .search-hit [data-pick]:not(.is-chosen, .is-lit)) {
+		opacity: 0.35;
+		transition: opacity 0.15s;
+	}
+
+	:global(body.has-chosen .search-hit [data-pick]:not(.is-chosen):hover),
+	:global(body.has-chosen .search-hit [data-pick]:not(.is-chosen):focus-visible),
+	:global(.tag-dimmed:hover),
+	:global(.tag-dimmed:focus-within) {
+		opacity: 0.7;
+	}
+
+	/* A greyed card keeps its solid background, so the page pattern does not show through: only what is
+	   inside it greys out. It stays greyed while hovered, opened or closed. */
+	:global(.tag-dimmed[data-rail-item]),
+	:global(.tag-dimmed[data-rail-item]:hover),
+	:global(.tag-dimmed[data-rail-item]:focus-within) {
+		opacity: 1;
+	}
+
+	:global(.tag-dimmed[data-rail-item] > *) {
+		opacity: 0.35;
+	}
+
+	/* Chosen skills, as badges before the typed words. Badges and suggestions are made by the script,
+	   so their styles are global (scoped styles only reach markup written here). */
+	.search-badges {
+		display: flex;
+		gap: 0.3rem;
+		flex: none;
+		max-width: 75%;
+		overflow-x: auto;
+		scrollbar-width: none;
+	}
+
+	.search-badges:empty {
+		display: none;
+	}
+
+	.search-badges :global(.search-badge) {
+		cursor: pointer;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.15rem;
+		white-space: nowrap;
+		padding: 0.1rem 0.2rem 0.1rem 0.55rem;
+		border-radius: 999px;
+		background: var(--blue);
+		color: var(--on-blue);
+		font-size: 0.8rem;
+		font-weight: 600;
+	}
+
+	/* A narrowed category: its remaining items together, any of which will do. */
+	.search-badges :global(.search-badge-group) {
+		display: inline-flex;
+		gap: 0.2rem;
+		padding: 0.1rem;
+		border: 1px dashed var(--blue);
+		border-radius: 999px;
+	}
+
+	.search-badges :global(.search-badge button) {
+		border: 0;
+		background: none;
+		color: inherit;
+		font: inherit;
+		padding: 0 0.3rem;
+		cursor: pointer;
+		opacity: 0.8;
+	}
+
+	.search-badges :global(.search-badge button:hover) {
+		opacity: 1;
+	}
+
+	.searchbar {
+		position: relative;
+	}
+
+	/* "#" picker: every skill and tool, by section and group. */
+	.tag-suggest {
+		position: absolute;
+		top: calc(100% + 0.4rem);
+		left: 0;
+		right: 0;
+		max-height: min(32rem, 70vh);
+		overflow-y: auto;
+		/* No top padding: the section titles stick at the very top without moving (their own padding is the gap). */
+		padding: 0 0.9rem 0.9rem;
+		background: var(--surface);
+		border: 1px solid var(--line);
+		border-radius: 12px;
+		box-shadow: 0 6px 24px rgba(14, 20, 32, 0.12);
+		z-index: 10;
+	}
+
+	.suggest-done {
+		display: none;
+		position: fixed;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		z-index: 10;
+		height: 4.5rem;
+		box-sizing: border-box;
+		align-items: center;
+		padding: 0 1rem env(safe-area-inset-bottom);
+		background: var(--surface);
+		border-top: 1px solid var(--line);
+	}
+
+	.suggest-done button {
+		flex: 1;
+		min-height: 2.75rem;
+		border: 0;
+		border-radius: 999px;
+		background: var(--blue);
+		color: var(--on-blue);
+		font: inherit;
+		font-weight: 600;
+		cursor: pointer;
+	}
+
+	/* The filter window's head and footer are for phones only. */
+	.suggest-head,
+	.suggest-foot {
+		display: none;
+	}
+
+	/* Opening and closing groups is for the phone's full-screen list only. */
+	.tag-suggest :global(.group-toggle) {
+		display: none;
+	}
+
+	.tag-suggest :global(.suggest-title) {
+		position: sticky;
+		top: 0;
+		margin: 0;
+		padding: 1.1rem 0 0.4rem;
+		background: var(--surface);
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--muted);
+		z-index: 1;
+	}
+
+	.tag-suggest :global(.suggest-group) {
+		display: grid;
+		grid-template-columns: 11rem minmax(0, 1fr);
+		gap: 0.25rem 0.75rem;
+		align-items: baseline;
+		padding: 0.3rem 0;
+		border-top: 1px solid var(--line);
+	}
+
+	.tag-suggest :global(.suggest-icon) {
+		display: inline-flex;
+		width: 1em;
+		height: 1em;
+		margin-right: 0.4rem;
+		vertical-align: -0.12em;
+		color: var(--muted);
+	}
+
+	.tag-suggest :global(.suggest-icon svg) {
+		width: 100%;
+		height: 100%;
+	}
+
+	.tag-suggest :global(.suggest-group-name) {
+		font-size: 0.85rem;
+		font-weight: 600;
+		color: var(--fg);
+	}
+
+	.tag-suggest :global(.suggest-items) {
+		grid-column: 2;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.3rem;
+	}
+
+	.tag-suggest :global(.suggest-option) {
+		padding: 0.15rem 0.65rem;
+		border: 1px solid var(--line);
+		border-radius: 999px;
+		font-size: 0.85rem;
+		cursor: pointer;
+	}
+
+	.tag-suggest :global(.suggest-option.is-chosen) {
+		border-color: var(--blue);
+		background: var(--blue);
+		color: var(--on-blue);
+	}
+
+	.tag-suggest:global(.show-active) :global(.suggest-option[aria-selected='true']),
+	.tag-suggest :global(.suggest-option:hover) {
+		border-color: var(--link);
+		background: var(--blue-tint);
+		color: var(--link);
+	}
+
+	/* A chosen item stays solid blue under the cursor or the mouse, with a ring to show where you are. */
+	.tag-suggest:global(.show-active) :global(.suggest-option.is-chosen[aria-selected='true']),
+	.tag-suggest :global(.suggest-option.is-chosen:hover) {
+		border-color: var(--blue);
+		background: var(--blue);
+		color: var(--on-blue);
+		box-shadow: 0 0 0 3px var(--blue-ring);
+	}
+
+	/* On a phone the search takes the whole toolbar row while it is in use. */
+	@media (max-width: 40rem) {
+		.toolbar:has(.search-field:focus-within, .search-field.has-query) :is(.langs, .theme-toggle) {
+			display: none;
+		}
+
+		/* With a skill or tool chosen there is no room for the match count beside it; the arrows and ✕ stay. */
+		.search-field.has-badges .search-status {
+			display: none;
+		}
+
+		.search-field.has-badges input::placeholder {
+			color: transparent;
+		}
+
+		/* Chosen badges scroll sideways in the room left over; the arrows and ✕ always stay in view. */
+		.search-field.has-badges .search-badges {
+			flex: 0 1 auto;
+			min-width: 0;
+			max-width: none;
+		}
+
+		.search-field.has-badges input {
+			flex: 0 0 1.5rem;
+		}
+
+		.search-field :is(.search-nav, .search-clear) {
+			flex: none;
+		}
+
+		/* The "#" picker fills the screen under the toolbar, so the search field stays in view above it; "Done" at
+		   the bottom closes it. */
+		.tag-suggest {
+			position: fixed;
+			top: var(--toolbar-h);
+			left: 0;
+			right: 0;
+			bottom: 4.5rem;
+			max-height: none;
+			padding: 0 1rem calc(1rem + env(safe-area-inset-bottom));
+			border: 0;
+			border-top: 1px solid var(--line);
+			border-radius: 0;
+			box-shadow: none;
+			overscroll-behavior: contain;
+		}
+
+		.tag-suggest:not([hidden]) ~ .suggest-done {
+			display: flex;
+		}
+
+		/* From the filter button: a full-screen window, its head (logo, title, close) covering the toolbar, and
+		   the copyright footer at the bottom with "Done" above it. */
+		.suggest-head,
+		.suggest-foot {
+			display: none;
+		}
+
+		.tag-suggest:global(.is-sheet):not([hidden]) ~ .suggest-foot {
+			display: block;
+			position: fixed;
+			left: 0;
+			right: 0;
+			bottom: 0;
+			z-index: 11;
+			height: var(--suggest-foot-h);
+			box-sizing: border-box;
+			margin: 0;
+			padding-left: 1rem;
+			padding-right: 1rem;
+			background: var(--surface);
+			background-clip: padding-box;
+			border-top: 0;
+		}
+
+		/* The line above the copyright, inset like the other windows' footers. */
+		.tag-suggest:global(.is-sheet):not([hidden]) ~ .suggest-foot::before {
+			content: '';
+			position: absolute;
+			top: 0;
+			left: 1rem;
+			right: 1rem;
+			border-top: 1px solid var(--line);
+		}
+
+		.toolbar {
+			--suggest-foot-h: calc(2.9rem + env(safe-area-inset-bottom));
+		}
+
+		/* Its ✓ in the head saves, so no "Done" bar. */
+		.tag-suggest:global(.is-sheet):not([hidden]) {
+			bottom: var(--suggest-foot-h);
+		}
+
+		.tag-suggest:global(.is-sheet):not([hidden]) ~ .suggest-done {
+			display: none;
+		}
+
+		/* The same grey as the other phone windows. */
+		.tag-suggest:global(.is-sheet):not([hidden]),
+		.tag-suggest:global(.is-sheet):not([hidden]) ~ .suggest-head,
+		.tag-suggest:global(.is-sheet):not([hidden]) ~ .suggest-foot,
+		.tag-suggest:global(.is-sheet):not([hidden]) :global(.suggest-title) {
+			background: var(--bg);
+		}
+
+		.suggest-head .suggest-save {
+			color: var(--link);
+		}
+
+		:global(body:not(.has-chosen)) .suggest-head .suggest-clear {
+			display: none;
+		}
+
+		/* Styled like the other phone windows' lists (the menu's bookmarks): no line under the head, labels
+		   like BOOKMARKS, and rows of the same size with blue icons and a line under each. */
+		.tag-suggest:global(.is-sheet):not([hidden]) {
+			border-top: 0;
+			padding-top: 0;
+		}
+
+		.tag-suggest :global(.suggest-hint) {
+			margin: 0.25rem 0 0;
+			color: var(--muted);
+			font-size: 0.95rem;
+		}
+
+		/* A held category name: no text selection or callout, and it dims while held. */
+		.tag-suggest:global(.is-sheet) :global(.cat-name) {
+			-webkit-user-select: none;
+			user-select: none;
+			-webkit-touch-callout: none;
+			-webkit-tap-highlight-color: transparent;
+			transition: opacity 0.45s;
+		}
+
+		.tag-suggest:global(.is-sheet) :global(.cat-name.is-holding) {
+			opacity: 0.5;
+		}
+
+		.tag-suggest:global(.is-sheet) :global(.suggest-title) {
+			padding: 1rem 0 0.4rem;
+			font-size: 0.75rem;
+			letter-spacing: 0.12em;
+		}
+
+		.tag-suggest:global(.is-sheet) :global(.suggest-group) {
+			padding: 0;
+			border-top: 0;
+			border-bottom: 1px solid var(--line);
+		}
+
+		.tag-suggest:global(.is-sheet) :global(.suggest-group-name) {
+			display: flex;
+			align-items: center;
+			min-height: 3rem;
+			font-size: 1.05rem;
+			font-weight: 400;
+		}
+
+		.tag-suggest:global(.is-sheet) :global(.suggest-icon) {
+			width: 18px;
+			height: 18px;
+			margin-right: 0.75rem;
+			flex: none;
+			color: var(--link);
+		}
+
+		.tag-suggest:global(.is-sheet) :global(.group-toggle) {
+			height: 3rem;
+		}
+
+		.tag-suggest:global(.is-sheet) :global(.suggest-items) {
+			padding: 0 0 0.9rem;
+		}
+
+		.tag-suggest:global(.is-sheet):not([hidden]) ~ .suggest-head {
+			display: flex;
+			position: fixed;
+			top: 0;
+			left: 0;
+			right: 0;
+			z-index: 11;
+			height: var(--toolbar-h);
+			box-sizing: border-box;
+		}
+
+		.tag-suggest:global(.is-sheet):not([hidden]),
+		.tag-suggest:global(.is-sheet):not([hidden]) ~ .suggest-head,
+		.tag-suggest:global(.is-sheet):not([hidden]) ~ .suggest-foot,
+		.tag-suggest:global(.is-sheet):not([hidden]) ~ .suggest-done {
+			animation: sheet-in 0.22s ease;
+		}
+
+		.suggest-head {
+			gap: 0.5rem;
+		}
+
+		.suggest-head .sheet-logo {
+			margin-right: 0.25rem;
+		}
+
+		/* While it is open the toolbar is solid (no fade showing the page through) and the page doesn't scroll. */
+		.toolbar:has(.tag-suggest:not([hidden]))::before {
+			mask-image: none;
+		}
+
+		:global(html:has(.tag-suggest:not([hidden]))) {
+			overflow: hidden;
+		}
+
+		/* Each group opens and closes from its row: name (picks the whole group) on the left, count and chevron
+		   on the right. */
+		.tag-suggest :global(.suggest-group) {
+			position: relative;
+		}
+
+		.tag-suggest :global(.group-toggle) {
+			position: absolute;
+			top: 0;
+			right: 0;
+			height: 2.25rem;
+			display: inline-flex;
+			align-items: center;
+			gap: 0.5rem;
+			padding: 0 0.25rem 0 1rem;
+			border: 0;
+			background: none;
+			color: var(--muted);
+			font: inherit;
+			font-size: 0.8rem;
+			cursor: pointer;
+		}
+
+		.tag-suggest :global(.group-toggle)::after {
+			content: '';
+			width: 0.5rem;
+			height: 0.5rem;
+			border-right: 2px solid currentColor;
+			border-bottom: 2px solid currentColor;
+			transform: translateY(-25%) rotate(45deg);
+			transition: transform 0.15s;
+		}
+
+		.tag-suggest :global(.group-toggle[aria-expanded='true'])::after {
+			transform: translateY(25%) rotate(-135deg);
+		}
+
+		.tag-suggest :global(.group-toggle.is-locked)::after {
+			visibility: hidden;
+		}
+
+		.tag-suggest :global(.suggest-group-name) {
+			min-height: 2.25rem;
+			padding-right: 4rem;
+		}
+
+		.tag-suggest :global(.suggest-group.is-collapsed .suggest-items) {
+			display: none;
+		}
+
+		.tag-suggest :global(.suggest-group) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.tag-suggest :global(.suggest-items) {
+			grid-column: 1;
+		}
+	}
+
+	.tag-suggest :global(.none) {
+		margin: 0.4rem 0 0;
+		color: var(--muted);
+	}
+
+	/* Skill and tool badges that add themselves to the search when clicked. */
+	:global(.is-pickable) {
+		cursor: pointer;
+		transition: border-color 0.15s, color 0.15s, background-color 0.15s;
+	}
+
+	:global(.is-pickable:hover),
+	:global(.is-pickable:focus-visible) {
+		border-color: var(--link);
+		color: var(--link);
+	}
+
+	.hobby-summary {
+		margin: 0 0 0.6rem;
+		color: var(--body);
+	}
+
+	.hobby-skills {
+		margin-bottom: 0.5rem;
+	}
+
+	.hobby-summary:last-child {
+		margin-bottom: 0;
+	}
+
+	/* Cross-checking a card: the lines carrying the hovered badge stay, the rest grey out. */
+	.card .highlights > li,
+	.card .role-summary {
+		transition: opacity 0.15s;
+	}
+
+	/* The role description is about the whole role, so it stays as it is. */
+	.is-cross-checking .highlights > li:not(.is-lit) {
+		opacity: 0.35;
+	}
+
+	/* The card's badges grey out too, except those of the hovered badge or line. */
+	:global(.is-cross-checking .tools [data-pick]) {
+		transition: opacity 0.15s;
+	}
+
+	:global(.is-cross-checking .tools [data-pick]:not(.is-lit)) {
+		opacity: 0.35;
+	}
+
+	.is-cross-checking .highlights > li.is-lit {
+		color: var(--fg);
+	}
+
+	/* A badge that is in the search. */
+	:global(.is-pickable.is-chosen) {
+		border-color: var(--link);
+		background: var(--link);
+		color: var(--bg);
+	}
+
+	:global(.is-pickable.is-chosen:hover),
+	:global(.is-pickable.is-chosen:focus-visible) {
+		color: var(--bg);
+	}
+
+	/* A badge lit from its line (or its twin in the other list view). */
+	:global(.tools li.is-lit) {
+		border-color: var(--link);
+		color: var(--link);
+		background: color-mix(in srgb, var(--link) 12%, transparent);
+	}
+
+	/* Expertise: skill groups. */
+	.expertise {
+		display: grid;
+		gap: 1.5rem;
+	}
+
+	/* A category name picks the whole category for the search; it reads as text, not as a button. */
+	:global(.cat-name) {
+		padding: 0;
+		border: 0;
+		background: none;
+		font: inherit;
+		color: inherit;
+		text-align: left;
+		cursor: pointer;
+	}
+
+	:global(.cat-name:hover),
+	:global(.cat-name:focus-visible) {
+		color: var(--link);
+	}
+
+	:global(.cat-name[aria-pressed='true']) {
+		color: var(--link);
+	}
+
+	/* Subsections (expertise groups, tool categories, hobbies, Vocational trainings and certifications, Earlier): black icons. */
+	.xgroup-name :global(.icon) {
+		margin-right: 0.45rem;
+		color: var(--fg);
+	}
+
+	/* Main sections: a bigger blue icon, the same as in the bookmarks. */
+	.section-title {
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+		margin-bottom: 1.5rem;
+		font-family: var(--font-display);
+		font-weight: 600;
+		font-size: 1.6rem;
+		letter-spacing: -0.01em;
+		text-transform: none;
+		color: var(--link);
+	}
+
+	.section-title :global(.icon) {
+		width: 2rem;
+		height: 2rem;
+		color: var(--link);
+	}
+
+	.bookmarks a :global(.icon),
+	.bookmarks-current :global(.icon) {
+		margin-right: 0.45rem;
+		color: var(--link);
+	}
+
+	.xgroup h3 {
+		margin: 0 0 0.6rem;
+		font-family: var(--font-display);
+		font-weight: 500;
+		font-size: 1.05rem;
+		color: var(--fg);
+	}
+
+	.search-status {
+		font-size: 0.8rem;
+		color: var(--muted);
+		white-space: nowrap;
+	}
+
+	.search-status:empty {
+		display: none;
+	}
+
+	.search-field input::-webkit-search-cancel-button {
+		display: none;
+	}
+
+	.search-clear {
+		display: none;
+		flex: none;
+		align-items: center;
+		justify-content: center;
+		width: 2rem;
+		height: 2rem;
+		margin-right: -0.4rem;
+		border: 0;
+		border-radius: 50%;
+		background: transparent;
+		color: var(--muted);
+		cursor: pointer;
+	}
+
+	.search-clear:hover {
+		background: var(--blue-tint);
+		color: var(--fg);
+	}
+
+	.search-field.has-query .search-clear {
+		display: inline-flex;
+	}
+
+	.search-field.has-query kbd {
+		display: none;
+	}
+
+	.search-hidden {
+		display: none !important;
+	}
+
+	.search-empty {
+		margin-top: 2rem;
+		color: var(--muted);
+	}
+
+	/* While searching, matches are shown at full strength regardless of the view. */
+	:global(body.is-searching) .search-hit.dim,
+	:global(body.is-searching) .search-hit .dim {
+		color: inherit;
+	}
+
+	/* ---------- sections ---------- */
+	section {
+		margin-top: 4rem;
+	}
+
+	main > .experience {
+		margin-top: 1rem;
+	}
+
+	h2 {
+		font-family: var(--font-mono);
+		font-weight: 400;
+		font-size: 0.8rem;
+		text-transform: uppercase;
+		letter-spacing: 0.1em;
+		color: var(--muted);
+		margin: 0 0 1.25rem;
+	}
+
+	.lead {
+		font-size: 1.1rem;
+		line-height: 1.65;
+		margin: 0;
+		max-width: 44rem;
+	}
+
+	ol,
+	ul {
+		margin: 0;
+		padding: 0;
+	}
+
+	.muted {
+		color: var(--muted);
+	}
+
+	strong {
+		color: var(--fg);
+	}
+
+
+	/* ---------- experience ---------- */
+	.employers,
+	.cards,
+	.plain {
+		list-style: none;
+	}
+
+	.employer + .employer,
+	.group {
+		margin-top: 2.5rem;
+	}
+
+	.employer > h3,
+	.group > h3 {
+		font-family: var(--font-display);
+		font-weight: 500;
+		font-size: 1.15rem;
+		color: var(--fg);
+		margin: 0;
+	}
+
+	.group > h3 + .tags {
+		margin-top: 1rem;
+	}
+
+
+	.cards {
+		margin-top: 1rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.6rem;
+	}
+
+	/* ---------- cards: collapsed by default, click to open ---------- */
+	.card {
+		--card-edge: var(--line);
+		background: var(--surface);
+		border: 1px solid var(--card-edge);
+		border-left: 4px solid var(--card-edge);
+		border-radius: 8px;
+		/* Where a card lands when jumped to: just below the toolbar's fade. */
+		scroll-margin-top: calc(var(--toolbar-h) + 2.5rem);
+		transition:
+			border-color 0.15s,
+			background 0.15s;
+	}
+
+	/* Cards stay solid (the page pattern never shows through), also greyed out or lit. */
+	.card.dim {
+		background: var(--surface);
+	}
+
+	.card.is-active,
+	.card.is-pinned,
+	.card[open] {
+		--card-edge: var(--blue);
+	}
+
+	.card.is-active {
+		background: color-mix(in srgb, var(--blue) 6%, var(--surface));
+	}
+
+	/* A greyed card (outside the position, or missed by the search) stays grey when hovered or opened. */
+	.card.dim:not(:global(.search-hit)),
+	.card:global(.tag-dimmed) {
+		--card-edge: var(--line);
+		background: var(--surface);
+	}
+
+	.card > summary,
+	.card-head {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		column-gap: 1rem;
+		padding: 0.9rem 1.25rem;
+		cursor: pointer;
+		list-style: none;
+	}
+
+	.card > summary::-webkit-details-marker {
+		display: none;
+	}
+
+	/* Practice done as part of a qualification follows it, in the same list. */
+	.cards.practice {
+		margin: 0.5rem 0 0;
+	}
+
+	.card-static .card-head {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.card > summary > :not(.chevron),
+	.card-head > * {
+		grid-column: 1;
+	}
+
+	.chevron {
+		grid-column: 2;
+		grid-row: 1 / span 3;
+		align-self: center;
+		width: 0.6rem;
+		height: 0.6rem;
+		border-right: 2px solid var(--muted);
+		border-bottom: 2px solid var(--muted);
+		transform: rotate(45deg);
+		transition: transform 0.2s;
+		margin: 0 0.25rem 0.3rem;
+	}
+
+	.card[open] > summary .chevron {
+		transform: rotate(225deg);
+		margin-bottom: -0.2rem;
+	}
+
+	.dates {
+		font-family: var(--font-mono);
+		font-size: 0.8rem;
+		color: var(--link);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.dim .dates {
+		color: var(--muted);
+	}
+
+	.card-title > :global(.icon) {
+		margin-right: 0.45rem;
+		color: var(--link);
+	}
+
+	.card-title {
+		font-family: var(--font-display);
+		font-weight: 500;
+		font-size: 1.25rem;
+		line-height: 1.3;
+		color: var(--fg);
+		margin-top: 0.15rem;
+	}
+
+	/* Parallel-role marker: the tooltip explains it on hover; screen readers get the same text. */
+	.parallel {
+		position: relative;
+		display: inline-flex;
+		vertical-align: middle;
+		margin-left: 0.5rem;
+		padding: 0.15rem;
+		border-radius: 4px;
+		color: var(--link);
+		cursor: help;
+	}
+
+	.parallel::after {
+		content: attr(data-tip);
+		position: absolute;
+		left: 50%;
+		bottom: calc(100% + 6px);
+		transform: translateX(-50%);
+		width: max-content;
+		max-width: 16rem;
+		padding: 0.35rem 0.6rem;
+		border-radius: 6px;
+		background: var(--fg);
+		color: var(--bg);
+		font-family: var(--font-body);
+		font-size: 0.8rem;
+		font-weight: 400;
+		line-height: 1.35;
+		pointer-events: none;
+		z-index: 3;
+		/* Only there while shown: a hidden tip would still stick out past the window on a phone and make the
+		   page scroll sideways. */
+		display: none;
+	}
+
+	summary:focus-visible .parallel::after {
+		display: block;
+	}
+
+	/* Hover tips only where there is a mouse; on a touch screen a tap opens the card. */
+	@media (hover: hover) {
+		.parallel:hover::after {
+			display: block;
+		}
+	}
+
+	.card-sub {
+		color: var(--muted);
+		font-size: 0.9rem;
+		margin-top: 0.1rem;
+	}
+
+	.card-body {
+		padding: 0 1.25rem 1.1rem;
+	}
+
+	.card-body > p {
+		margin: 0;
+	}
+
+
+	.card-body > .role-summary {
+		margin: 0;
+	}
+
+	/* "Role description", "Key responsibilities" and "Key achievements" sections inside an open card. */
+	.card-body > .card-label {
+		margin: 1.1rem 0 0.4rem;
+	}
+
+	.card-body > .card-label:first-child {
+		margin-top: 0.25rem;
+	}
+
+	.card-body > .card-label + .highlights {
+		margin-top: 0;
+	}
+
+	.highlights {
+		padding-left: 1.2rem;
+	}
+
+	.highlights li + li {
+		margin-top: 0.35rem;
+	}
+
+	.more {
+		margin-top: 0.25rem;
+		color: var(--muted);
+	}
+
+	.tags:empty {
+		display: none;
+	}
+
+	/* Categories with nothing relevant to the position: hidden until "N more categories", shown while searching. */
+	:global(body:not(.is-searching)) section:not(.show-all) .cat-tucked {
+		display: none;
+	}
+
+	:global(body.is-searching) .cats-more {
+		display: none;
+	}
+
+	.cats-more {
+		margin-top: 1.25rem;
+		border: 0;
+		background: none;
+		padding: 0;
+		font: inherit;
+		font-size: 0.9rem;
+		color: var(--link);
+		cursor: pointer;
+	}
+
+	.cats-more:hover {
+		text-decoration: underline;
+	}
+
+	/* Not relevant to the position: hidden until "N more", shown while searching. */
+	:global(body:not(.is-searching)) .xgroup:not(.show-all) li.tucked {
+		display: none;
+	}
+
+	.tags li.more-inline {
+		border: 0;
+		padding: 0;
+		background: none;
+		display: flex;
+		align-items: center;
+	}
+
+	:global(body.is-searching) .more-inline {
+		display: none;
+	}
+
+	.more-inline button {
+		border: 0;
+		background: none;
+		padding: 0.25rem 0.3rem;
+		font: inherit;
+		font-size: 0.9rem;
+		color: var(--link);
+		cursor: pointer;
+	}
+
+	.more-inline button:hover {
+		text-decoration: underline;
+	}
+
+	.more summary {
+		cursor: pointer;
+		font-size: 0.9rem;
+		min-height: 2.75rem;
+		display: flex;
+		align-items: center;
+		color: var(--link);
+		width: fit-content;
+	}
+
+	.kind {
+		margin-left: 0.5rem;
+		font-size: 0.75rem;
+		border: 1px solid var(--line);
+		border-radius: 999px;
+		padding: 0.05rem 0.55rem;
+		color: var(--muted);
+	}
+
+	/* ---------- dimming: less relevant to this view, still readable ---------- */
+	.dim,
+	.dim h3,
+	.dim .card-title,
+	.dim strong {
+		color: var(--muted);
+	}
+
+	/* ---------- tags, skills, languages ---------- */
+	.tags {
+		list-style: none;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+
+	.tags li {
+		border: 1px solid var(--line);
+		background: var(--surface);
+		color: var(--fg);
+		border-radius: 999px;
+		padding: 0.25rem 0.8rem;
+		font-size: 0.9rem;
+	}
+
+	.tags li.dim {
+		background: transparent;
+		border-style: dashed;
+		color: var(--muted);
+	}
+
+	/* Chosen in the search: the same solid badge as on the cards, whatever the view. */
+	.tags li.is-chosen,
+	.tags li.is-chosen.dim,
+	.tags li.is-chosen:hover,
+	.tags li.is-chosen:focus-visible {
+		border: 1px solid var(--link);
+		background: var(--link);
+		color: var(--bg);
+	}
+
+	.language :global(.icon) {
+		margin-right: 0.45rem;
+		color: var(--link);
+	}
+
+	.plain li + li {
+		margin-top: 0.5rem;
+	}
+
+	/* ---------- year rail ---------- */
+	/* Fixed to the window so it never moves; it sits in the page's right column,
+	   starts below the toolbar and stops above the footer. */
+	.rail {
+		position: fixed;
+		top: var(--toolbar-h);
+		bottom: var(--footer-h);
+		right: max(1.5rem, calc((100% - var(--page-max)) / 2));
+		width: var(--rail-w);
+		padding: 2rem 0 2.5rem;
+		box-sizing: border-box;
+		z-index: 6;
+		/* The line runs through the centre of the footer's LinkedIn icon (2.25rem wide, flush right). */
+		--rail-x: 1.125rem;
+	}
+
+	.rail-track {
+		position: relative;
+		height: 100%;
+	}
+
+	.rail-line,
+	.rail-span {
+		position: absolute;
+		right: var(--rail-x);
+		width: 2px;
+		transform: translateX(50%);
+		background: var(--line);
+		top: 0;
+		bottom: 0;
+	}
+
+	/* The line starts above the newest year and fades in from the top of the window. */
+	.rail-line {
+		top: -1.5rem;
+		background: linear-gradient(transparent, var(--line) 1.5rem);
+	}
+
+	.rail-span.is-ongoing {
+		background: linear-gradient(transparent, var(--blue) 1.5rem);
+		border-radius: 0 0 3px 3px;
+	}
+
+	.rail-span {
+		width: 6px;
+		border-radius: 3px;
+		background: var(--blue);
+		bottom: auto;
+		height: 0;
+		opacity: 0;
+		transition:
+			top 0.2s,
+			height 0.2s,
+			opacity 0.2s;
+	}
+
+	.rail.has-active .rail-span {
+		opacity: 1;
+	}
+
+	.rail.has-active .rail-span.is-split {
+		opacity: 0;
+	}
+
+	.rail-part {
+		min-height: 6px;
+		transition: none;
+	}
+
+	.rail-year {
+		position: absolute;
+		right: 0;
+		width: 100%;
+		min-height: 1.5rem;
+		transform: translateY(-50%);
+		display: flex;
+		align-items: center;
+		justify-content: flex-end;
+		gap: 0.75rem;
+		text-decoration: none;
+		color: var(--fg);
+	}
+
+	.rail-label {
+		font-family: var(--font-mono);
+		font-size: 0.8rem;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.rail-dot {
+		width: 10px;
+		height: 10px;
+		margin-right: calc(var(--rail-x) - 5px);
+		border-radius: 50%;
+		background: var(--granite);
+		box-shadow: 0 0 0 3px var(--bg);
+		transition:
+			transform 0.15s,
+			background 0.15s,
+			box-shadow 0.15s;
+	}
+
+	.rail-year[hidden] {
+		display: none;
+	}
+
+	/* This year: always bold blue. */
+	.rail-year.is-now .rail-label {
+		color: var(--link);
+		font-weight: 700;
+	}
+
+	.rail-year.is-now .rail-dot {
+		background: var(--blue);
+	}
+
+	.rail.has-active .rail-year.in-span .rail-label {
+		color: var(--link);
+		font-weight: 600;
+	}
+
+	.rail.has-active .rail-year.in-span .rail-dot {
+		background: var(--blue);
+	}
+
+	.rail.has-active .rail-year.is-start .rail-dot {
+		transform: scale(1.6);
+		background: var(--blue);
+		box-shadow: 0 0 0 4px var(--blue-ring);
+	}
+
+	/* The year under the pointer, when it has no mark of its own. */
+	.rail-cursor {
+		pointer-events: none;
+		opacity: 0;
+	}
+
+	.rail-cursor.is-shown {
+		opacity: 1;
+	}
+
+	.rail-cursor .rail-label {
+		color: var(--muted);
+	}
+
+	.rail-tick {
+		width: 12px;
+		height: 2px;
+		margin-right: calc(var(--rail-x) - 6px);
+		background: var(--muted);
+	}
+
+	/* The end year of the highlighted span, when it has no mark of its own. */
+	.rail-end {
+		pointer-events: none;
+		opacity: 0;
+		transition: opacity 0.2s;
+	}
+
+	.rail.has-active .rail-end.is-shown {
+		opacity: 1;
+	}
+
+	.rail-end .rail-label {
+		color: var(--link);
+		font-weight: 600;
+	}
+
+	.rail-end .rail-dot {
+		width: 8px;
+		height: 8px;
+		margin-right: calc(var(--rail-x) - 4px);
+		background: var(--blue);
+	}
+
+	.rail-year:hover .rail-dot {
+		background: var(--blue);
+	}
+
+	/* The rail needs room; on narrower screens the dates on each card carry the timeline. */
+	@media (max-width: 56rem) {
+		.page {
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-areas:
+				'tools'
+				'profile'
+				'main';
+		}
+
+		.rail {
+			display: none;
+		}
+	}
+
+	/* On a phone the footer sits at the end of the page instead of over it (SiteFooter), so the page needs no room
+	   for it. */
+	@media (max-width: 40rem) {
+		.page {
+			padding-bottom: 1.5rem;
+		}
+	}
+
+	@media (max-width: 36rem) {
+		.page {
+			padding-left: 1rem;
+			padding-right: 1rem;
+		}
+
+		kbd {
+			display: none;
+		}
+
+		.card > summary,
+		.card-head {
+			padding: 0.85rem 1rem;
+		}
+
+		.card-body {
+			padding: 0 1rem 1rem;
+		}
+	}
+
+	/* ---------- phone: logo, filter and menu in the toolbar (menus: PhoneMenu) ---------- */
+	.toolbar-logo {
+		display: none;
+	}
+
+	@media (max-width: 40rem) {
+		/* The logo stays at the top left with the toolbar while the page scrolls. */
+		.toolbar-logo {
+			display: inline-flex;
+			flex: none;
+			margin-right: auto;
+		}
+
+		.toolbar-logo img {
+			display: block;
+			width: 2.5rem;
+			height: 2.5rem;
+			border-radius: 10px;
+		}
+
+		/* In the menus instead: the colour mode and last update (menu), the positions (filter). The logo is in the
+		   toolbar. */
+		.theme-toggle,
+		.views,
+		.profile .site-logo,
+		.profile-updated {
+			display: none;
+		}
+
+		/* While searching, the search field takes the row beside the logo. */
+		.toolbar:has(.search-field:focus-within, .search-field.has-query) > .menu-btn {
+			display: none;
+		}
+
+		/* Skills and tools are picked in the filter window, so the search field shows no badges. */
+		.search-badges {
+			display: none;
+		}
+
+		/* Cards stay short: no Expertise & Skills or Tools & Technologies badges inside them. */
+		.card-body :global(details.tools) {
+			display: none;
+		}
+	}
+
+	/* The position window: what it does and the positions (the eraser in its head goes back to the full CV). */
+	.sheet-intro {
+		margin: 0.25rem 0 1rem;
+		color: var(--muted);
+		font-size: 0.95rem;
+	}
+
+	.sheet-erase {
+		margin-right: -0.25rem; /* 0.5rem from the ✕, as in the filter window */
+		text-decoration: none;
+	}
+
+	.sheet-views {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: 0.5rem;
+	}
+
+	.sheet-views a {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		min-height: 3rem;
+		padding: 0 1rem;
+		border: 1px solid var(--line);
+		border-radius: 12px;
+		background: var(--surface);
+		color: var(--fg);
+		font-size: 1.05rem;
+		text-decoration: none;
+	}
+
+	.sheet-views a :global(.icon) {
+		color: var(--link);
+	}
+
+	.sheet-views a[aria-current='page'] {
+		background: var(--blue);
+		border-color: var(--blue);
+		color: var(--on-blue);
+	}
+
+	.sheet-views a[aria-current='page'] :global(.icon) {
+		color: inherit;
+	}
+
+	/* ---------- phone: categories, hobbies and trainings open and close (button added by the script) ---------- */
+	.xgroup-name :global(.fold-toggle) {
+		display: none;
+	}
+
+	@media (max-width: 40rem) {
+		:is(#expertise, #tools, #hobbies) .xgroup-name,
+		#training .xgroup-name {
+			display: flex;
+			align-items: center;
+			min-height: 2.25rem;
+		}
+
+		#hobbies .xgroup-name,
+		#training .xgroup-name {
+			cursor: pointer;
+		}
+
+		/* A category name is held to select it: no text selection or callout, and it dims while held. */
+		.xgroup-name :global(.cat-name) {
+			-webkit-user-select: none;
+			user-select: none;
+			-webkit-touch-callout: none;
+			-webkit-tap-highlight-color: transparent;
+			transition: opacity 0.45s;
+		}
+
+		.xgroup-name :global(.cat-name.is-holding) {
+			opacity: 0.5;
+		}
+
+		.xgroup-name :global(.fold-toggle) {
+			display: inline-flex;
+			align-items: center;
+			gap: 0.5rem;
+			margin-left: auto;
+			min-height: 2.25rem;
+			padding: 0 0.25rem 0 1rem;
+			border: 0;
+			background: none;
+			color: var(--muted);
+			font: inherit;
+			font-size: 0.8rem;
+			font-weight: 400;
+			cursor: pointer;
+		}
+
+		.xgroup-name :global(.fold-toggle)::after {
+			content: '';
+			width: 0.5rem;
+			height: 0.5rem;
+			border-right: 2px solid currentColor;
+			border-bottom: 2px solid currentColor;
+			transform: translateY(-25%) rotate(45deg);
+			transition: transform 0.15s;
+		}
+
+		.xgroup-name :global(.fold-toggle[aria-expanded='true'])::after {
+			transform: translateY(25%) rotate(-135deg);
+		}
+
+		/* Closed: only the heading (everything shows while searching, so matches stay visible). */
+		:global(body:not(.is-searching)) .xgroup:global(.is-folded) > :not(.xgroup-name),
+		:global(body:not(.is-searching)) #training:global(.is-folded) > :not(.xgroup-name) {
+			display: none;
+		}
+
+		:global(body.is-searching) .xgroup-name :global(.fold-toggle) {
+			visibility: hidden;
+		}
+
+		/* Closed, the headings make a compact list. */
+		#expertise .expertise,
+		#tools .expertise,
+		#hobbies .expertise {
+			gap: 0.75rem;
+		}
+	}
+</style>

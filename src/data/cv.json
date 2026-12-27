@@ -1,0 +1,4461 @@
+{
+  "$schema": "./cv.schema.json",
+  "schemaVersion": 2,
+  "meta": {
+    "updated": "2026-12-27",
+    "defaultLanguage": "en",
+    "languages": [
+      "en"
+    ],
+    "doNotTranslate": [
+      "PLM",
+      "CAD",
+      "PDM",
+      "BOM",
+      "MBOM",
+      "ERP",
+      "PIM",
+      "VAVE",
+      "KPI",
+      "OEM",
+      "ISO",
+      "R&D",
+      "Digital Thread",
+      "Teamcenter",
+      "Windchill",
+      "SmarTeam",
+      "SAP",
+      "Azure",
+      "VDI",
+      "BPMN",
+      "AB Electrolux",
+      "Electrolux",
+      "New Core Business AB",
+      "IMEC",
+      "SPEC"
+    ]
+  },
+  "identity": {
+    "name": "Richárd Ládi",
+    "headline": "Digital Transformation & PLM Expert · Process Optimization & People Management",
+    "location": {
+      "city": "Stockholm",
+      "country": "Sweden"
+    },
+    "contacts": [
+      {
+        "kind": "linkedin",
+        "value": "linkedin.com/in/ladiric",
+        "visibility": "public"
+      }
+    ]
+  },
+  "summaries": [
+    {
+      "id": "0f49e41e-7eb3-4f36-8c6d-151c3fb095f7",
+      "text": "Management consultant and former R&D and PLM manager, with more than fifteen years in engineering and product lifecycle management across the home appliances industry and now advising multinationals through their digital transformations. Has owned a global PLM and CAD roadmap, run modularization and cost programs against multi-million-euro targets, and led engineering functions in Sweden, Hungary and China."
+    },
+    {
+      "id": "29c936b7-81b5-43f5-b21b-a50e01da3d7f",
+      "text": "Owned PLM and CAD strategy for a worldwide home appliances group — 500+ engineers across four regions — turning scattered initiatives into a single governed vision and roadmap, and aligning it with the PIM, ERP and master data work to lay a Digital Thread foundation. Now advising multinational clients through the same journey."
+    },
+    {
+      "id": "49b094ab-652e-44c3-b3c4-98738a41f644",
+      "text": "Engineering manager who has built and led R&D functions in three countries: a merged 15–20 person department in Shanghai through a reorganization, 8–10 engineers in Hungary, and a 20–50 person global function held through line managers rather than direct authority. Moved from component development into department management and then global program ownership."
+    },
+    {
+      "id": "0d9b7d5c-7798-4461-8437-0ad82b92e599",
+      "text": "Process and program manager working where engineering practice meets systems: a EUR 5–10m annual direct material savings target owned at business area level, 10–25% part and module reuse through modularization, a monthly cost center consolidation cut from five days to thirty minutes, and production transferred out of a closing factory to OEM."
+    },
+    {
+      "id": "7ad3d7ad-397e-4f4a-bcb8-0e6238d174bf",
+      "text": "Engineering leader who still builds. Fifteen years across PLM, CAD and R&D management, alongside internal digital tools developed to order — one of which took a monthly consolidation of 30–40 cost centers from over five days to thirty minutes — and the integration contract defining how internal tools talk to the PLM system."
+    },
+    {
+      "id": "193817e5-7a08-4ca4-9c1e-31f70a606289",
+      "text": "Transformation leader who has built the organization and delivered the agenda at the same time: a merged 15–20 person function in Shanghai reset and rebuilt through a reorganization, a global function of 20–50 carried through line managers in three countries, and a scattered PLM landscape turned into one governed roadmap. Measurable rather than declarative — EUR 5–10m annual cost targets, 10–25% part reuse, a monthly consolidation cut from five days to thirty minutes."
+    },
+    {
+      "id": "b62d3443-9fc2-431b-8474-9a80c0416436",
+      "text": "Management consultant advising large multinationals through digital transformation, PLM implementation and organizational change, brought to it by fifteen years of doing the work inside industry rather than alongside it: a global PLM and CAD roadmap owned end to end, engineering functions led in three countries, and cost and modularization programs delivered against hard targets."
+    }
+  ],
+  "companies": [
+    {
+      "id": "bf1cc5f9-d500-4a7b-9b7f-9712ac841abf",
+      "name": "New Core Business AB",
+      "website": "https://www.newcore.se",
+      "linkedin": "https://www.linkedin.com/company/newcorebusiness",
+      "logo": "/logos/newcore.svg",
+      "location": "Stockholm, Sweden",
+      "context": "Stockholm management consultancy that helps industrial companies make better product decisions, by aligning leadership, designing decision processes, connecting product information through PLM and driving the change needed to make it stick."
+    },
+    {
+      "id": "8654803b-b3a3-4c97-8d84-79e0d1c4e813",
+      "name": "Electrolux Group",
+      "website": "https://www.electroluxgroup.com",
+      "linkedin": "https://www.linkedin.com/company/electroluxgroup",
+      "logo": "/logos/electrolux.png",
+      "location": "Stockholm, Sweden",
+      "context": "Global home appliance manufacturer headquartered in Stockholm. Large-scale product development and manufacturing across kitchen, laundry and floor care, with products sold worldwide."
+    },
+    {
+      "id": "7b0c86ef-10b9-4321-90fb-997d0ebb3793",
+      "name": "AB Electrolux",
+      "groupId": "8654803b-b3a3-4c97-8d84-79e0d1c4e813",
+      "location": "Stockholm, Sweden",
+      "context": "The Electrolux Group's parent company, headquartered in Stockholm, Sweden."
+    },
+    {
+      "id": "2e134b8b-e150-48f8-af92-eaf44ec809f2",
+      "name": "Electrolux (China) Home Appliances Co., Ltd.",
+      "groupId": "8654803b-b3a3-4c97-8d84-79e0d1c4e813",
+      "location": "Shanghai, China",
+      "context": "Electrolux's operation in Shanghai for floor care and small domestic appliances: product development and a sourcing operation, with manufacturing by OEM suppliers, either to Electrolux's own designs or off the shelf."
+    },
+    {
+      "id": "7b33a089-94b0-4289-bdda-8d9da709e279",
+      "name": "Electrolux Lehel Ltd.",
+      "groupId": "8654803b-b3a3-4c97-8d84-79e0d1c4e813",
+      "location": "Jászberény, Hungary",
+      "context": "Electrolux's vacuum cleaner factory in Jászberény, Hungary (closed in 2020)."
+    },
+    {
+      "id": "f489a7c1-cb79-4314-9814-e1487d15c03f",
+      "name": "IMEC",
+      "website": "https://www.imec-int.com",
+      "linkedin": "https://www.linkedin.com/company/imec",
+      "logo": "/logos/imec.svg",
+      "location": "Leuven, Belgium",
+      "context": "World-leading independent R&D center for nanoelectronics in Leuven, Belgium, working with the global semiconductor industry."
+    },
+    {
+      "id": "52cb5dcd-c099-4971-a262-2ea6c048fb9e",
+      "name": "SPEC",
+      "website": "https://youth.rcdow.org.uk/retreat-centre/",
+      "logo": "/logos/spec.png",
+      "location": "London Colney, United Kingdom",
+      "context": "Residential youth retreat center of the Catholic Diocese of Westminster, where volunteer teams lead retreats for young people (at All Saints Pastoral Center, London Colney, until it moved to Pinner in 2014)."
+    },
+    {
+      "id": "709f5c2e-136b-4502-bf13-1f8499c87ab2",
+      "kind": "client",
+      "context": "Division of Atlas Copco's Industrial Technique business area, providing automated joining and dispensing solutions for car body production, such as self-pierce riveting, flow drill fastening and adhesive application.",
+      "name": "Atlas Copco Industrial Assembly Solutions",
+      "website": "https://www.atlascopco.com",
+      "linkedin": "https://www.linkedin.com/company/atlas-copco",
+      "logo": "/logos/atlascopco.svg",
+      "industry": "Industrial assembly tools and solutions"
+    },
+    {
+      "id": "681a6999-6078-444b-a159-ead0d5876f11",
+      "kind": "client",
+      "context": "Business area of Atlas Copco, the Swedish global industrial group, providing industrial power tools, assembly solutions and quality assurance mainly to automotive and aerospace manufacturers worldwide.",
+      "name": "Atlas Copco Industrial Technique Business Area",
+      "website": "https://www.atlascopco.com",
+      "linkedin": "https://www.linkedin.com/company/atlas-copco",
+      "logo": "/logos/atlascopco.svg",
+      "industry": "Industrial tools and assembly solutions"
+    }
+  ],
+  "roles": [
+    {
+      "id": "53f632c7-e417-4817-b018-7510f7cbfcc3",
+      "companyId": "bf1cc5f9-d500-4a7b-9b7f-9712ac841abf",
+      "title": "Key Account Manager",
+      "location": "Stockholm, Sweden",
+      "start": "2025-06",
+      "end": "present",
+      "tools": [
+        "Microsoft Office (Excel, Word, PowerPoint, Outlook, Teams)",
+        "Windows"
+      ],
+      "parallelWith": [
+        "f1dd747f-0b7d-489e-8a3a-04a0ef8544db"
+      ],
+      "summary": "Responsible for managing and developing a key client account, with ownership of its commercial and administrative follow-up. Acts as the link between the client's stakeholders and the internal team to secure clear agreements, client satisfaction and sound financial control.",
+      "responsibilities": [
+        {
+          "id": "deeb6885-03f0-4e5e-a04f-496a4dadf516",
+          "text": "Manage a key client account of six consultants, meeting the client's stakeholders regularly to align on priorities, progress, risks and upcoming needs",
+          "priority": 1,
+          "tags": [
+            "c198c8f4-8226-4ad7-9bb0-651216871d61",
+            "9e5ecbd5-3b20-4836-8170-25ae1cf72a52",
+            "7d64e84f-0e3b-4618-b55d-354b920d4f68",
+            "ed3a48d2-16d9-4fc2-a543-aea93ede4639",
+            "045ac357-cef7-45a1-b772-6d2525329ec2"
+          ]
+        },
+        {
+          "id": "ec949009-0415-4654-a04e-3d6d325a972b",
+          "text": "Manage the account's 3–4 running Statements of Work (SOWs), including drafting, review, approval, changes and renewals",
+          "priority": 2,
+          "tags": [
+            "8d768f02-0fd2-40c9-aa62-ba1b952a655b",
+            "c198c8f4-8226-4ad7-9bb0-651216871d61",
+            "25c0b873-f18f-45bb-bda4-a7a5eb797d47"
+          ]
+        },
+        {
+          "id": "1dd31e13-243f-4808-9425-a0e0d707753e",
+          "text": "Lead rate negotiations for the account's consultants, balancing client expectations and business profitability",
+          "priority": 3,
+          "tags": [
+            "e2f3f0f7-fc83-4a12-b699-b1b0630fc8f0",
+            "8d768f02-0fd2-40c9-aa62-ba1b952a655b",
+            "0f50f130-ae13-4a44-a3af-a4bd6acac16d"
+          ]
+        },
+        {
+          "id": "e511c1f7-50fc-42e2-8f25-13ebb8e7fb39",
+          "text": "Gather and follow up on client feedback, and turn it into clear actions",
+          "priority": 4,
+          "tags": [
+            "c198c8f4-8226-4ad7-9bb0-651216871d61",
+            "32b34a18-3ab6-439c-b66f-df3e9bd1c1ff"
+          ]
+        },
+        {
+          "id": "b3ab9440-4cfb-4ea2-b8c9-5dd70fcf839c",
+          "text": "Drive internal improvement activities to strengthen delivery quality and ways of working",
+          "priority": 5,
+          "tags": [
+            "e019a08c-3d6b-4879-8a66-ef3be406c009",
+            "79ddc939-8180-43ac-a1f2-51ebf92b306b",
+            "c0a733a9-6760-4d0a-be62-eef5966b3c8f"
+          ]
+        },
+        {
+          "id": "870057dc-37fb-4ee5-8969-bd632a359464",
+          "text": "Follow up budgets against actuals and address deviations early",
+          "priority": 6,
+          "tags": [
+            "f8ba2157-b910-497e-b128-8ba99602f34d",
+            "0f50f130-ae13-4a44-a3af-a4bd6acac16d",
+            "f6ca9d4e-f31e-4f6f-8ce9-bfafec21fd6f"
+          ]
+        },
+        {
+          "id": "a58f6205-afdf-4611-9eaf-d99269b15a76",
+          "text": "Review and approve invoicing to ensure it is accurate, timely and in line with the agreed SOWs",
+          "priority": 7,
+          "tags": [
+            "0f50f130-ae13-4a44-a3af-a4bd6acac16d",
+            "8d768f02-0fd2-40c9-aa62-ba1b952a655b",
+            "1a4ba532-6fca-4ec1-bade-4b7ac279375c"
+          ]
+        }
+      ],
+      "tags": [
+        "045ac357-cef7-45a1-b772-6d2525329ec2",
+        "9e5ecbd5-3b20-4836-8170-25ae1cf72a52",
+        "c198c8f4-8226-4ad7-9bb0-651216871d61",
+        "ed3a48d2-16d9-4fc2-a543-aea93ede4639"
+      ],
+      "achievements": [
+        {
+          "id": "62e4c9b9-8861-431f-bc1c-a89661f9813e",
+          "text": "Set up and facilitated regular pulse meetings with the client, a structured forum that surfaces upcoming requests and feedback early and drives continuous improvement of the support",
+          "tags": [
+            "c198c8f4-8226-4ad7-9bb0-651216871d61",
+            "9e5ecbd5-3b20-4836-8170-25ae1cf72a52"
+          ],
+          "priority": 1
+        },
+        {
+          "id": "415e1141-14ee-446a-8a14-d6095a27647a",
+          "text": "Standardized the SOW format and process across the account, bringing greater consistency and clarity to how work is scoped, agreed and followed up",
+          "tags": [
+            "c198c8f4-8226-4ad7-9bb0-651216871d61",
+            "e019a08c-3d6b-4879-8a66-ef3be406c009",
+            "8d768f02-0fd2-40c9-aa62-ba1b952a655b",
+            "da7666ce-80cc-4085-a4f0-84b773abefc6"
+          ],
+          "priority": 2
+        }
+      ]
+    },
+    {
+      "id": "f1dd747f-0b7d-489e-8a3a-04a0ef8544db",
+      "companyId": "bf1cc5f9-d500-4a7b-9b7f-9712ac841abf",
+      "title": "Senior Management Consultant",
+      "summary": "Responsible for leading consulting engagements that help clients solve complex business challenges and deliver lasting change. Acts as a trusted advisor to senior stakeholders, while guiding project teams and contributing to business development.",
+      "responsibilities": [
+        {
+          "id": "af3e6834-0e43-4076-befd-a3c98cbe9df8",
+          "text": "Lead engagements or workstreams from scoping through to delivery and handover",
+          "priority": 1,
+          "tags": [
+            "29dd5e4e-9634-4a64-a53b-d3bc846d6a25",
+            "25c0b873-f18f-45bb-bda4-a7a5eb797d47",
+            "6ab25606-c35b-4144-8aea-69edb88672ed",
+            "e2f9b4b7-ece7-48b1-bc2b-10253dea7fd3"
+          ]
+        },
+        {
+          "id": "b4d25590-9326-4232-8284-0e6655dc662a",
+          "text": "Build trusted relationships with senior client stakeholders and facilitate decision-making",
+          "priority": 2,
+          "tags": [
+            "9e5ecbd5-3b20-4836-8170-25ae1cf72a52",
+            "c198c8f4-8226-4ad7-9bb0-651216871d61",
+            "235b8726-578a-4798-bac4-f5beb8728805",
+            "28f3a0ae-a3c6-4fd4-b207-48bd828bdd93",
+            "5bcf9c11-2a7b-4f0f-afe2-7cfc272329c8"
+          ]
+        },
+        {
+          "id": "376d86be-fadf-4472-9f12-658630e47e0d",
+          "text": "Analyze business processes, organization and performance to identify improvement opportunities",
+          "priority": 3,
+          "tags": [
+            "e019a08c-3d6b-4879-8a66-ef3be406c009",
+            "fe693334-5067-41a9-b6de-f0efe66187ee",
+            "235b8726-578a-4798-bac4-f5beb8728805",
+            "6b67c890-4aeb-4deb-abc5-ff1427c46628"
+          ]
+        },
+        {
+          "id": "d24d9621-f5d2-4660-9cc8-dd39187469e9",
+          "text": "Develop recommendations, business cases and implementation roadmaps",
+          "priority": 4,
+          "tags": [
+            "2382cd06-0bfe-425d-8ee9-cee5ee9e8e40",
+            "7d956cc2-d8d7-4549-b442-f8bab2282dd6",
+            "235b8726-578a-4798-bac4-f5beb8728805"
+          ]
+        },
+        {
+          "id": "ebcc08cf-bf21-4791-b008-dbcc5865fa86",
+          "text": "Plan and facilitate workshops, interviews and steering group meetings",
+          "priority": 5,
+          "tags": [
+            "7d64e84f-0e3b-4618-b55d-354b920d4f68",
+            "1a4ba532-6fca-4ec1-bade-4b7ac279375c",
+            "9e5ecbd5-3b20-4836-8170-25ae1cf72a52",
+            "39a15cd9-94d5-49cf-80a5-e52bc0019182"
+          ]
+        },
+        {
+          "id": "63c0b9b6-8ba8-4866-a860-b93aea756077",
+          "text": "Manage project scope, timeline, budget, risks and deliverables",
+          "priority": 6,
+          "tags": [
+            "29dd5e4e-9634-4a64-a53b-d3bc846d6a25",
+            "731f28d7-0069-453e-87c5-9805a99af0aa",
+            "f8ba2157-b910-497e-b128-8ba99602f34d",
+            "25c0b873-f18f-45bb-bda4-a7a5eb797d47",
+            "ed3a48d2-16d9-4fc2-a543-aea93ede4639"
+          ]
+        },
+        {
+          "id": "40ccdd9c-0e73-4eb0-ab92-e50ee3a5c38e",
+          "text": "Coach and support consultants, and review the quality of their work",
+          "priority": 7,
+          "tags": [
+            "f524c416-9c65-48c8-bc7f-471453cabe09",
+            "8a0512de-160e-4ab1-a870-33777bdc783a",
+            "79ddc939-8180-43ac-a1f2-51ebf92b306b"
+          ]
+        },
+        {
+          "id": "36438ccb-527d-4c9a-8a9b-0dcb64e22e55",
+          "text": "Run the firm's internal PLM workgroup of five consultants, building the material the practice sells from and coaching consultants internally",
+          "priority": 8,
+          "tags": [
+            "09435984-c4e0-4fc8-9406-1b96b8395a5f",
+            "9270bd68-d7ee-4b15-8596-da12a83d191a",
+            "f524c416-9c65-48c8-bc7f-471453cabe09",
+            "90e53165-0fb2-4e9e-bf44-0e29c9355355",
+            "e8899c25-3dda-4f7a-b072-2e219c196abf"
+          ]
+        },
+        {
+          "id": "0d3df779-0f29-4df2-9254-6a7b08efca6b",
+          "text": "Contribute to proposals, client pitches and the expansion of existing accounts",
+          "priority": 9,
+          "tags": [
+            "045ac357-cef7-45a1-b772-6d2525329ec2",
+            "e2f3f0f7-fc83-4a12-b699-b1b0630fc8f0",
+            "c198c8f4-8226-4ad7-9bb0-651216871d61"
+          ]
+        },
+        {
+          "id": "eaa99ef3-7df1-4799-b4a1-f25bebe0b948",
+          "text": "Develop proof-of-concept solutions to test and demonstrate proposed approaches with clients",
+          "priority": 10,
+          "tags": [
+            "8ef3dd9d-5ec2-4de4-b354-cf58303b1dd5",
+            "fe182940-8e93-4e68-bf90-3105a4ae7848"
+          ],
+          "tools": [
+            "Python"
+          ]
+        }
+      ],
+      "location": "Stockholm, Sweden",
+      "start": "2025-01",
+      "end": "present",
+      "tools": [
+        "PTC Windchill",
+        "PTC Windchill Workgroup Manager",
+        "PTC Creo",
+        "SolidWorks",
+        "EPLAN",
+        "Lucidchart",
+        "Microsoft Office (Excel, Word, PowerPoint, Outlook, Teams)",
+        "Microsoft Azure",
+        "Windows"
+      ],
+      "parallelWith": [
+        "53f632c7-e417-4817-b018-7510f7cbfcc3"
+      ],
+      "situation": "growth",
+      "achievements": [
+        {
+          "id": "c6b26898-0948-4b49-b3b0-1f77884c1d2d",
+          "text": "Managed 5–10 parallel projects at a time in the PLM support assignment, aligning key stakeholders in the US, Brazil, Sweden, Germany, India and China on priorities and expectations",
+          "tags": [
+            "29dd5e4e-9634-4a64-a53b-d3bc846d6a25",
+            "9e5ecbd5-3b20-4836-8170-25ae1cf72a52",
+            "f19e5deb-295d-4461-a783-a3087ea9d013"
+          ],
+          "priority": 1
+        },
+        {
+          "id": "17609027-6faf-46bb-8229-f2ed37cdac27",
+          "text": "Created the governance and reporting framework used to govern and prioritize these projects, improving visibility of progress, risks and decisions",
+          "tags": [
+            "1a4ba532-6fca-4ec1-bade-4b7ac279375c",
+            "f6ca9d4e-f31e-4f6f-8ce9-bfafec21fd6f",
+            "29dd5e4e-9634-4a64-a53b-d3bc846d6a25"
+          ],
+          "priority": 2
+        },
+        {
+          "id": "dda26f50-54cf-4deb-aab2-1edb79602b68",
+          "text": "Prioritized a backlog of about 25 projects against business needs, working closely with IT counterparts to find suitable solutions",
+          "tags": [
+            "f19e5deb-295d-4461-a783-a3087ea9d013",
+            "fe182940-8e93-4e68-bf90-3105a4ae7848",
+            "9e5ecbd5-3b20-4836-8170-25ae1cf72a52"
+          ],
+          "priority": 3
+        },
+        {
+          "id": "39831055-558c-4354-b511-1d7f3509185c",
+          "text": "Defined a business requirements pipeline between business and IT that made communication structured and gave a clear path from request to solution, sharpening overall prioritization and focus",
+          "tags": [
+            "39a15cd9-94d5-49cf-80a5-e52bc0019182",
+            "e019a08c-3d6b-4879-8a66-ef3be406c009"
+          ],
+          "priority": 4
+        }
+      ],
+      "assignments": [
+        {
+          "id": "75233642-9c91-47e5-b692-cf0f987ea734",
+          "clientId": "681a6999-6078-444b-a159-ead0d5876f11",
+          "project": "PLM support project",
+          "role": "Senior Project Manager",
+          "start": "2025-01",
+          "end": "present",
+          "tags": [
+            "09435984-c4e0-4fc8-9406-1b96b8395a5f",
+            "29dd5e4e-9634-4a64-a53b-d3bc846d6a25",
+            "6ab25606-c35b-4144-8aea-69edb88672ed",
+            "cd417bb6-0b85-4b15-b54e-8a651046102a"
+          ]
+        },
+        {
+          "id": "c7dd9cf5-4a52-4d47-a196-952fd1d06b32",
+          "clientId": "709f5c2e-136b-4502-bf13-1f8499c87ab2",
+          "project": "PLM harmonization project definition",
+          "role": "Senior Project Manager",
+          "start": "2025-08",
+          "end": "2025-11",
+          "tags": [
+            "09435984-c4e0-4fc8-9406-1b96b8395a5f",
+            "29dd5e4e-9634-4a64-a53b-d3bc846d6a25",
+            "1ba217df-befd-48a3-af43-8c7e6f359c07",
+            "25c0b873-f18f-45bb-bda4-a7a5eb797d47",
+            "9270bd68-d7ee-4b15-8596-da12a83d191a",
+            "cd417bb6-0b85-4b15-b54e-8a651046102a"
+          ]
+        },
+        {
+          "id": "90e16980-b1ef-4b4e-b30b-b8026390af09",
+          "clientId": "709f5c2e-136b-4502-bf13-1f8499c87ab2",
+          "project": "PLM harmonization project assessment",
+          "role": "Senior Project Manager",
+          "start": "2025-01",
+          "end": "2025-05",
+          "tags": [
+            "09435984-c4e0-4fc8-9406-1b96b8395a5f",
+            "29dd5e4e-9634-4a64-a53b-d3bc846d6a25",
+            "1ba217df-befd-48a3-af43-8c7e6f359c07",
+            "39a15cd9-94d5-49cf-80a5-e52bc0019182",
+            "9270bd68-d7ee-4b15-8596-da12a83d191a",
+            "cd417bb6-0b85-4b15-b54e-8a651046102a",
+            "6b67c890-4aeb-4deb-abc5-ff1427c46628"
+          ]
+        }
+      ],
+      "tags": [
+        "09435984-c4e0-4fc8-9406-1b96b8395a5f",
+        "29dd5e4e-9634-4a64-a53b-d3bc846d6a25",
+        "5bcf9c11-2a7b-4f0f-afe2-7cfc272329c8",
+        "5f6bbd64-61cb-400f-9fb3-6259ff1828fa",
+        "6b67c890-4aeb-4deb-abc5-ff1427c46628",
+        "9270bd68-d7ee-4b15-8596-da12a83d191a",
+        "cd417bb6-0b85-4b15-b54e-8a651046102a",
+        "ed3a48d2-16d9-4fc2-a543-aea93ede4639"
+      ]
+    },
+    {
+      "id": "46ffd605-4510-4b50-a184-39468c917ad7",
+      "companyId": "7b0c86ef-10b9-4321-90fb-997d0ebb3793",
+      "title": "PLM & CAD Solutions Lead",
+      "location": "Stockholm, Sweden",
+      "start": "2024-03",
+      "end": "2024-12",
+      "summary": "Owned the Electrolux group's PLM and CAD strategy for more than 500 engineers across Europe, Asia, North America and South America, as technical lead of the digital transformation.",
+      "responsibilities": [
+        {
+          "id": "eae88f40-29e3-4084-b3dd-cab3e138d0f7",
+          "text": "Led the PLM and CAD transformation without line authority over the engineering teams involved, through technical credibility and stakeholder alignment",
+          "priority": 1,
+          "tags": [
+            "9e29bc67-edb1-4571-9caa-36d0460aa118",
+            "68f593ed-e8df-4075-8421-09298772df32",
+            "9e5ecbd5-3b20-4836-8170-25ae1cf72a52",
+            "5bcf9c11-2a7b-4f0f-afe2-7cfc272329c8",
+            "09435984-c4e0-4fc8-9406-1b96b8395a5f",
+            "950001c2-c197-4311-accc-77528ab16e35",
+            "f9d32f08-5f08-4ac6-8736-a63b9a89f511"
+          ]
+        },
+        {
+          "id": "390c29ee-a513-4dd0-af6c-9fc4c9d9c626",
+          "text": "Created and maintained the group PLM and CAD roadmap",
+          "tags": [
+            "09435984-c4e0-4fc8-9406-1b96b8395a5f",
+            "950001c2-c197-4311-accc-77528ab16e35",
+            "2382cd06-0bfe-425d-8ee9-cee5ee9e8e40",
+            "7d956cc2-d8d7-4549-b442-f8bab2282dd6"
+          ],
+          "priority": 2
+        },
+        {
+          "id": "a71e2d3e-c707-4333-9de2-7a98c0e91cb8",
+          "text": "Led 5–10 global projects across the PLM and CAD domains, extending system capability and reshaping the business processes behind it",
+          "priority": 3,
+          "tags": [
+            "09435984-c4e0-4fc8-9406-1b96b8395a5f",
+            "950001c2-c197-4311-accc-77528ab16e35",
+            "29dd5e4e-9634-4a64-a53b-d3bc846d6a25",
+            "e019a08c-3d6b-4879-8a66-ef3be406c009"
+          ]
+        },
+        {
+          "id": "1c50e985-44e8-4474-8ddd-b9f1f8a30826",
+          "text": "Evaluated alternative PLM and CAD tools and solutions against the business needs and the group's roadmap",
+          "priority": 4,
+          "tags": [
+            "6b67c890-4aeb-4deb-abc5-ff1427c46628",
+            "09435984-c4e0-4fc8-9406-1b96b8395a5f",
+            "950001c2-c197-4311-accc-77528ab16e35",
+            "39a15cd9-94d5-49cf-80a5-e52bc0019182",
+            "5f6bbd64-61cb-400f-9fb3-6259ff1828fa"
+          ]
+        },
+        {
+          "id": "9c4514ff-7553-4d49-8133-7f31abc3622e",
+          "text": "Coordinated global PLM activity across 3 product lines and 5 business areas, so that execution and integration stayed consistent",
+          "priority": 5,
+          "tags": [
+            "7a9a80d6-806b-4209-8fb3-1a1b8ebec746",
+            "1a4ba532-6fca-4ec1-bade-4b7ac279375c",
+            "09435984-c4e0-4fc8-9406-1b96b8395a5f",
+            "ad9c2883-ae13-410a-ba65-df1e9efdef76"
+          ]
+        },
+        {
+          "id": "b7c9c0e3-24a7-461d-845b-395a3ea83269",
+          "text": "Drove standardization and harmonization of CAD methodology across the engineering sites",
+          "priority": 6,
+          "tags": [
+            "950001c2-c197-4311-accc-77528ab16e35",
+            "275fe303-9f1e-44f5-85c7-3168e9cb5441",
+            "c0a733a9-6760-4d0a-be62-eef5966b3c8f",
+            "9270bd68-d7ee-4b15-8596-da12a83d191a",
+            "da7666ce-80cc-4085-a4f0-84b773abefc6",
+            "1ba217df-befd-48a3-af43-8c7e6f359c07"
+          ]
+        },
+        {
+          "id": "845681a0-d57e-48a1-9581-e2fb51566ed0",
+          "text": "Planned the extension of the PLM and CAD platforms to further organizations",
+          "priority": 7,
+          "tags": [
+            "2382cd06-0bfe-425d-8ee9-cee5ee9e8e40",
+            "09435984-c4e0-4fc8-9406-1b96b8395a5f",
+            "950001c2-c197-4311-accc-77528ab16e35",
+            "731f28d7-0069-453e-87c5-9805a99af0aa",
+            "7d956cc2-d8d7-4549-b442-f8bab2282dd6"
+          ]
+        }
+      ],
+      "achievements": [
+        {
+          "id": "8587f7d2-7d30-410b-b7cf-3cc812a47541",
+          "text": "Replaced 3–5 scattered, opportunistically chosen PLM initiatives with one governed vision and roadmap for the whole Electrolux group",
+          "variants": {
+            "pl_focus": "Set the group PLM and CAD roadmap that the digitalization investment was sequenced against"
+          },
+          "tags": [
+            "09435984-c4e0-4fc8-9406-1b96b8395a5f",
+            "2382cd06-0bfe-425d-8ee9-cee5ee9e8e40",
+            "7d956cc2-d8d7-4549-b442-f8bab2282dd6",
+            "1a4ba532-6fca-4ec1-bade-4b7ac279375c",
+            "9e29bc67-edb1-4571-9caa-36d0460aa118",
+            "1ba217df-befd-48a3-af43-8c7e6f359c07"
+          ],
+          "priority": 1
+        },
+        {
+          "id": "dd2049e5-6a1c-4f08-90bd-be4e6b287b81",
+          "text": "Laid a common foundation for a digital thread across the product lifecycle by connecting the PLM roadmap with the group's PIM, ERP and master data initiatives, aligned with business, IT and the master data team in one framework",
+          "tags": [
+            "056da4a5-37a7-4ed4-a60a-cc22c25ab345",
+            "194cb2a3-94af-4ec6-9c6c-0c6e06a898fb",
+            "ef8b5295-aa0e-48f3-b815-875f0d891ec7",
+            "836c6281-ebfd-4767-81ca-6605a1fb60f1",
+            "b89a898d-cac8-4ceb-853d-9ac86e2bb544",
+            "ad9c2883-ae13-410a-ba65-df1e9efdef76",
+            "2382cd06-0bfe-425d-8ee9-cee5ee9e8e40"
+          ],
+          "priority": 2
+        }
+      ],
+      "tools": [
+        "Siemens Teamcenter",
+        "Dassault Systèmes CATIA V5",
+        "Cadence OrCAD",
+        "REST",
+        "GraphQL",
+        "Microsoft Power BI",
+        "Microsoft Office (Excel, Word, PowerPoint, Outlook, Teams)",
+        "Microsoft Visio",
+        "Miro",
+        "Windows"
+      ],
+      "situation": "transformation",
+      "scope": {
+        "geography": "Global — Europe, Asia, North America, South America"
+      },
+      "tags": [
+        "056da4a5-37a7-4ed4-a60a-cc22c25ab345",
+        "09435984-c4e0-4fc8-9406-1b96b8395a5f",
+        "194cb2a3-94af-4ec6-9c6c-0c6e06a898fb",
+        "1a4ba532-6fca-4ec1-bade-4b7ac279375c",
+        "2382cd06-0bfe-425d-8ee9-cee5ee9e8e40",
+        "275fe303-9f1e-44f5-85c7-3168e9cb5441",
+        "29dd5e4e-9634-4a64-a53b-d3bc846d6a25",
+        "5bcf9c11-2a7b-4f0f-afe2-7cfc272329c8",
+        "68f593ed-e8df-4075-8421-09298772df32",
+        "7a9a80d6-806b-4209-8fb3-1a1b8ebec746",
+        "7d956cc2-d8d7-4549-b442-f8bab2282dd6",
+        "836c6281-ebfd-4767-81ca-6605a1fb60f1",
+        "9270bd68-d7ee-4b15-8596-da12a83d191a",
+        "950001c2-c197-4311-accc-77528ab16e35",
+        "9e29bc67-edb1-4571-9caa-36d0460aa118",
+        "9e5ecbd5-3b20-4836-8170-25ae1cf72a52",
+        "ad9c2883-ae13-410a-ba65-df1e9efdef76",
+        "b89a898d-cac8-4ceb-853d-9ac86e2bb544",
+        "c0a733a9-6760-4d0a-be62-eef5966b3c8f",
+        "e019a08c-3d6b-4879-8a66-ef3be406c009",
+        "ef8b5295-aa0e-48f3-b815-875f0d891ec7",
+        "6b67c890-4aeb-4deb-abc5-ff1427c46628",
+        "5f6bbd64-61cb-400f-9fb3-6259ff1828fa"
+      ]
+    },
+    {
+      "id": "46c9abc5-b9e4-4b33-a6b8-3f28c9464d18",
+      "companyId": "7b0c86ef-10b9-4321-90fb-997d0ebb3793",
+      "title": "Senior Tools & Solutions Product Owner",
+      "location": "Stockholm, Sweden",
+      "start": "2023-01",
+      "end": "2024-02",
+      "summary": "Product owner for engineering tools and solutions in the group digitalization program, serving the Taste, Care and Wellbeing product lines, and technical project leader on the global PLM program.",
+      "responsibilities": [
+        {
+          "id": "bd2ea956-76ef-4d48-8bf9-ede8da25f6eb",
+          "text": "Owned the engineering tools and solutions in the group digitalization program across the Taste, Care and Wellbeing product lines, including managing the cloud-based tools",
+          "priority": 1,
+          "tags": [
+            "3b3bf35c-c82e-4361-bd83-a85cce504891",
+            "51bad676-de3f-48ca-ae2c-944edaf7c32a",
+            "9e29bc67-edb1-4571-9caa-36d0460aa118",
+            "5f6bbd64-61cb-400f-9fb3-6259ff1828fa",
+            "33ebfd16-e269-4dcb-9fea-e8782ea70c33"
+          ]
+        },
+        {
+          "id": "4b59f816-0471-4f13-b1e7-affce6d687ec",
+          "text": "Led the technical workstreams of the global PLM program and supported the program manager on phase scoping",
+          "priority": 2,
+          "tags": [
+            "09435984-c4e0-4fc8-9406-1b96b8395a5f",
+            "68f593ed-e8df-4075-8421-09298772df32",
+            "33ebfd16-e269-4dcb-9fea-e8782ea70c33",
+            "25c0b873-f18f-45bb-bda4-a7a5eb797d47"
+          ]
+        },
+        {
+          "id": "f566e4b3-97fb-402e-90e2-f1fe29b46846",
+          "text": "Aligned business requirements across a core team of 15 and an extended team of 50 spanning three product lines",
+          "priority": 3,
+          "tags": [
+            "39a15cd9-94d5-49cf-80a5-e52bc0019182",
+            "9e5ecbd5-3b20-4836-8170-25ae1cf72a52",
+            "7a9a80d6-806b-4209-8fb3-1a1b8ebec746"
+          ]
+        },
+        {
+          "id": "22f1bc27-da43-4198-b3f0-ce68921c6e5a",
+          "text": "Validated and verified technical solutions against business objectives before the business implementation phase",
+          "priority": 4,
+          "tags": [
+            "7a3847aa-3d79-4755-94fa-5b76b6075870",
+            "79ddc939-8180-43ac-a1f2-51ebf92b306b",
+            "a9e56632-5d2d-47ba-88eb-b4a320a3c4ef"
+          ]
+        },
+        {
+          "id": "525f68b4-6139-45d2-ae48-f5cbce05ca37",
+          "text": "Supported the program team in running townhall sessions for audiences of 300–600 people",
+          "priority": 5,
+          "tags": [
+            "7d64e84f-0e3b-4618-b55d-354b920d4f68",
+            "9e5ecbd5-3b20-4836-8170-25ae1cf72a52",
+            "f9d32f08-5f08-4ac6-8736-a63b9a89f511"
+          ]
+        }
+      ],
+      "achievements": [
+        {
+          "id": "a3138a13-65a8-4d24-8c5b-75cf9430b58b",
+          "text": "Delivered phase one of the group digitalization program, modularization in the PLM system and the CAD methodologies connected to it, across the Taste, Care and Wellbeing product lines",
+          "metric": {
+            "value": 3,
+            "unit": "product lines in scope",
+            "delta": "phase one delivered into implementation",
+            "timeframe": "2023–2024"
+          },
+          "tags": [
+            "9e29bc67-edb1-4571-9caa-36d0460aa118",
+            "c6b472ed-93c0-473f-83ce-3213c385213d",
+            "09435984-c4e0-4fc8-9406-1b96b8395a5f",
+            "950001c2-c197-4311-accc-77528ab16e35",
+            "e019a08c-3d6b-4879-8a66-ef3be406c009",
+            "2382cd06-0bfe-425d-8ee9-cee5ee9e8e40",
+            "9270bd68-d7ee-4b15-8596-da12a83d191a",
+            "33ebfd16-e269-4dcb-9fea-e8782ea70c33"
+          ],
+          "priority": 1
+        },
+        {
+          "id": "66fb0dbb-15ec-4281-877b-aa6857ea8a37",
+          "text": "Settled the target solution against the business requirements and finalized the blueprint with the business and IT functions, keeping the design to what the business had asked for",
+          "tags": [
+            "fe182940-8e93-4e68-bf90-3105a4ae7848",
+            "056da4a5-37a7-4ed4-a60a-cc22c25ab345",
+            "39a15cd9-94d5-49cf-80a5-e52bc0019182",
+            "7a3847aa-3d79-4755-94fa-5b76b6075870",
+            "9e5ecbd5-3b20-4836-8170-25ae1cf72a52",
+            "6b67c890-4aeb-4deb-abc5-ff1427c46628"
+          ],
+          "priority": 2
+        },
+        {
+          "id": "683e68f8-eb2c-4d53-97e1-f08b891e7109",
+          "text": "Defined how internal tools exchange data with Teamcenter under Electrolux's integration standards, giving later tooling one contract to build against",
+          "tags": [
+            "50412acf-beae-4449-aaa8-f33de8fb4f0b",
+            "ad9c2883-ae13-410a-ba65-df1e9efdef76",
+            "056da4a5-37a7-4ed4-a60a-cc22c25ab345",
+            "da7666ce-80cc-4085-a4f0-84b773abefc6",
+            "708e08eb-dc4c-4d9a-8584-58154f3bdc2e"
+          ],
+          "priority": 3
+        }
+      ],
+      "tools": [
+        "Siemens Teamcenter",
+        "Dassault Systèmes CATIA V5",
+        "Cadence OrCAD",
+        "REST",
+        "GraphQL",
+        "Microsoft Power BI",
+        "Microsoft Office (Excel, Word, PowerPoint, Outlook, Teams)",
+        "Microsoft Visio",
+        "Miro",
+        "Windows"
+      ],
+      "situation": "transformation",
+      "scope": {
+        "geography": "Global — Taste, Care and Wellbeing product lines"
+      },
+      "tags": [
+        "056da4a5-37a7-4ed4-a60a-cc22c25ab345",
+        "09435984-c4e0-4fc8-9406-1b96b8395a5f",
+        "2382cd06-0bfe-425d-8ee9-cee5ee9e8e40",
+        "39a15cd9-94d5-49cf-80a5-e52bc0019182",
+        "3b3bf35c-c82e-4361-bd83-a85cce504891",
+        "50412acf-beae-4449-aaa8-f33de8fb4f0b",
+        "51bad676-de3f-48ca-ae2c-944edaf7c32a",
+        "68f593ed-e8df-4075-8421-09298772df32",
+        "79ddc939-8180-43ac-a1f2-51ebf92b306b",
+        "7a3847aa-3d79-4755-94fa-5b76b6075870",
+        "7a9a80d6-806b-4209-8fb3-1a1b8ebec746",
+        "7d64e84f-0e3b-4618-b55d-354b920d4f68",
+        "9270bd68-d7ee-4b15-8596-da12a83d191a",
+        "950001c2-c197-4311-accc-77528ab16e35",
+        "9e29bc67-edb1-4571-9caa-36d0460aa118",
+        "9e5ecbd5-3b20-4836-8170-25ae1cf72a52",
+        "a9e56632-5d2d-47ba-88eb-b4a320a3c4ef",
+        "ad9c2883-ae13-410a-ba65-df1e9efdef76",
+        "c6b472ed-93c0-473f-83ce-3213c385213d",
+        "da7666ce-80cc-4085-a4f0-84b773abefc6",
+        "e019a08c-3d6b-4879-8a66-ef3be406c009",
+        "fe182940-8e93-4e68-bf90-3105a4ae7848",
+        "6b67c890-4aeb-4deb-abc5-ff1427c46628",
+        "5f6bbd64-61cb-400f-9fb3-6259ff1828fa"
+      ]
+    },
+    {
+      "id": "edfd7e09-f5e3-46e5-8488-1c809b6da183",
+      "companyId": "7b0c86ef-10b9-4321-90fb-997d0ebb3793",
+      "title": "Global R&D Manager",
+      "location": "Stockholm, Sweden",
+      "start": "2019-05",
+      "end": "2022-03",
+      "summary": "Global functional manager of Product Care R&D for the Wellbeing business area, bringing the teams in Sweden, Hungary and China, including those previously led directly, together under one functional lead. The focus was cross-site collaboration and synergies, a common way of working and guidance for the site teams.",
+      "responsibilities": [
+        {
+          "id": "0eb05504-6db4-4d32-b20f-ba96512010f6",
+          "text": "Led the Product Care R&D teams in Sweden, Hungary and China, 20–50 engineers, as their global functional manager, working through their line managers rather than by direct authority",
+          "priority": 1,
+          "tags": [
+            "68f593ed-e8df-4075-8421-09298772df32",
+            "9e5ecbd5-3b20-4836-8170-25ae1cf72a52",
+            "56a329f5-70b9-4761-b4b0-8047d2899b17",
+            "5bcf9c11-2a7b-4f0f-afe2-7cfc272329c8",
+            "ed3a48d2-16d9-4fc2-a543-aea93ede4639",
+            "4d787472-aabc-4f59-b765-124b920a0c59",
+            "7079032c-09dd-4670-a9f7-4cb6293421a9"
+          ]
+        },
+        {
+          "id": "8b3e1702-e3bb-4daf-a321-b9a3961a4cb2",
+          "text": "Drove collaboration across the sites to find and use synergies in development, components and knowledge",
+          "priority": 2,
+          "tags": [
+            "7a9a80d6-806b-4209-8fb3-1a1b8ebec746",
+            "90e53165-0fb2-4e9e-bf44-0e29c9355355",
+            "eab21284-40d5-4009-8554-93c3e25bc18d"
+          ]
+        },
+        {
+          "id": "08d0de31-d589-47d0-b102-011002ff5834",
+          "text": "Set a common way of working and shared engineering standards across the sites, the in-house factory and the OEM partners",
+          "priority": 3,
+          "tags": [
+            "c0a733a9-6760-4d0a-be62-eef5966b3c8f",
+            "275fe303-9f1e-44f5-85c7-3168e9cb5441",
+            "e019a08c-3d6b-4879-8a66-ef3be406c009",
+            "aee5ab05-96ed-42f1-990e-4daabbf81b1a",
+            "da7666ce-80cc-4085-a4f0-84b773abefc6",
+            "1ba217df-befd-48a3-af43-8c7e6f359c07"
+          ]
+        },
+        {
+          "id": "690290a5-8a59-4de6-b870-a1b5301103f1",
+          "text": "Gave technical and process guidance to the site teams and their managers",
+          "priority": 4,
+          "tags": [
+            "f524c416-9c65-48c8-bc7f-471453cabe09",
+            "68f593ed-e8df-4075-8421-09298772df32"
+          ]
+        },
+        {
+          "id": "a147b111-9c93-44bf-b29d-56b0a5310990",
+          "text": "Ran the Wellbeing Cost Excellence Program across floor care and small domestic appliances, reporting monthly to the product line management (P/L)",
+          "priority": 5,
+          "tags": [
+            "7b2b91ff-c3ff-47e5-800f-b082046c05e0",
+            "f6ca9d4e-f31e-4f6f-8ce9-bfafec21fd6f",
+            "0f50f130-ae13-4a44-a3af-a4bd6acac16d",
+            "33ebfd16-e269-4dcb-9fea-e8782ea70c33",
+            "792d3f63-2b0c-4c1c-a13f-39ea10f1f18e",
+            "a06c50d5-b16b-4b78-a39f-4f7079e5a030"
+          ],
+          "tools": [
+            "Microsoft Power BI"
+          ]
+        },
+        {
+          "id": "34123dd8-d1e2-4d70-9b50-82ebcc606beb",
+          "text": "Harmonized global R&D processes, standardizing practice across departments",
+          "priority": 6,
+          "tags": [
+            "e019a08c-3d6b-4879-8a66-ef3be406c009",
+            "275fe303-9f1e-44f5-85c7-3168e9cb5441",
+            "1ba217df-befd-48a3-af43-8c7e6f359c07",
+            "da7666ce-80cc-4085-a4f0-84b773abefc6",
+            "7079032c-09dd-4670-a9f7-4cb6293421a9"
+          ]
+        }
+      ],
+      "achievements": [
+        {
+          "id": "9a20a68c-243a-4644-922a-7c070beb92a2",
+          "text": "Drove the annual EUR 5–10m direct material savings target, a 5% engineering-led reduction, through value engineering (VAVE), teardowns, competitor analysis and redesign",
+          "variants": {
+            "pl_focus": "Owned a EUR 5–10m annual direct material savings target across the Wellbeing business area, delivered through VAVE, teardowns, competitor analysis and redesign"
+          },
+          "metric": {
+            "value": "5–10",
+            "unit": "EUR m annual direct material savings target",
+            "delta": "5% engineering-led reduction",
+            "timeframe": "2019–2022"
+          },
+          "tags": [
+            "7b2b91ff-c3ff-47e5-800f-b082046c05e0",
+            "2dd8a89e-7b03-410f-a229-37bfb0c8c7e9",
+            "cd103315-ef4f-484d-ac13-e51974fff92e",
+            "a06c50d5-b16b-4b78-a39f-4f7079e5a030",
+            "fe693334-5067-41a9-b6de-f0efe66187ee",
+            "0f50f130-ae13-4a44-a3af-a4bd6acac16d",
+            "33ebfd16-e269-4dcb-9fea-e8782ea70c33",
+            "313a8bc5-1a59-4fa9-a567-de22b937d493",
+            "792d3f63-2b0c-4c1c-a13f-39ea10f1f18e"
+          ],
+          "priority": 1
+        },
+        {
+          "id": "849c89b9-dc25-4d33-a1f7-dcf477d55d88",
+          "text": "Brought the in-house factory and the OEM partners onto one common quality standard",
+          "tags": [
+            "aee5ab05-96ed-42f1-990e-4daabbf81b1a",
+            "c0a733a9-6760-4d0a-be62-eef5966b3c8f",
+            "79ddc939-8180-43ac-a1f2-51ebf92b306b",
+            "da7666ce-80cc-4085-a4f0-84b773abefc6",
+            "90e53165-0fb2-4e9e-bf44-0e29c9355355",
+            "24cdd368-cb76-48bb-bdf2-bd889195d69c"
+          ],
+          "priority": 2
+        },
+        {
+          "id": "d8fdf87a-f0f0-4722-a484-133471fba167",
+          "text": "Supported the engineering side of the production transfer from the in-house factory to OEM after the closure decision",
+          "tags": [
+            "0d437afe-cf43-4ef3-9d01-f88e03c2505f",
+            "aee5ab05-96ed-42f1-990e-4daabbf81b1a",
+            "24cdd368-cb76-48bb-bdf2-bd889195d69c",
+            "3ee75540-7117-46d0-87ff-066347c5c040",
+            "79c90faf-be07-44cc-aa5c-0f0fae28f20e"
+          ],
+          "priority": 3
+        }
+      ],
+      "tools": [
+        "Siemens Teamcenter",
+        "Dassault Systèmes CATIA V5",
+        "Cadence OrCAD",
+        "Microsoft Office (Excel, Word, PowerPoint, Outlook, Teams)",
+        "Windows"
+      ],
+      "parallelWith": [
+        "55fa61cc-23af-4489-8441-a234350fc226"
+      ],
+      "situation": "integration",
+      "scope": {
+        "geography": "Global — Sweden, Hungary, China"
+      },
+      "tags": [
+        "0d437afe-cf43-4ef3-9d01-f88e03c2505f",
+        "0f50f130-ae13-4a44-a3af-a4bd6acac16d",
+        "24cdd368-cb76-48bb-bdf2-bd889195d69c",
+        "275fe303-9f1e-44f5-85c7-3168e9cb5441",
+        "2dd8a89e-7b03-410f-a229-37bfb0c8c7e9",
+        "313a8bc5-1a59-4fa9-a567-de22b937d493",
+        "33ebfd16-e269-4dcb-9fea-e8782ea70c33",
+        "3ee75540-7117-46d0-87ff-066347c5c040",
+        "56a329f5-70b9-4761-b4b0-8047d2899b17",
+        "5bcf9c11-2a7b-4f0f-afe2-7cfc272329c8",
+        "68f593ed-e8df-4075-8421-09298772df32",
+        "79c90faf-be07-44cc-aa5c-0f0fae28f20e",
+        "79ddc939-8180-43ac-a1f2-51ebf92b306b",
+        "7a9a80d6-806b-4209-8fb3-1a1b8ebec746",
+        "7b2b91ff-c3ff-47e5-800f-b082046c05e0",
+        "90e53165-0fb2-4e9e-bf44-0e29c9355355",
+        "9e5ecbd5-3b20-4836-8170-25ae1cf72a52",
+        "a06c50d5-b16b-4b78-a39f-4f7079e5a030",
+        "aee5ab05-96ed-42f1-990e-4daabbf81b1a",
+        "c0a733a9-6760-4d0a-be62-eef5966b3c8f",
+        "cd103315-ef4f-484d-ac13-e51974fff92e",
+        "da7666ce-80cc-4085-a4f0-84b773abefc6",
+        "e019a08c-3d6b-4879-8a66-ef3be406c009",
+        "ed3a48d2-16d9-4fc2-a543-aea93ede4639",
+        "f524c416-9c65-48c8-bc7f-471453cabe09",
+        "f6ca9d4e-f31e-4f6f-8ce9-bfafec21fd6f",
+        "fe693334-5067-41a9-b6de-f0efe66187ee"
+      ]
+    },
+    {
+      "id": "55fa61cc-23af-4489-8441-a234350fc226",
+      "companyId": "7b0c86ef-10b9-4321-90fb-997d0ebb3793",
+      "title": "R&D Process Excellence Manager",
+      "location": "Stockholm, Sweden",
+      "start": "2017-09",
+      "end": "2022-12",
+      "summary": "Process excellence lead for the Wellbeing business area's global R&D organization, running its PLM initiatives and building the digital tools its engineers and project managers work with.",
+      "responsibilities": [
+        {
+          "id": "e43ba7b1-0f73-4ce6-94d9-583760c19ca2",
+          "text": "Owned Wellbeing's R&D tools and processes, serving more than 100 engineers and project managers worldwide",
+          "priority": 1,
+          "tags": [
+            "e019a08c-3d6b-4879-8a66-ef3be406c009",
+            "51bad676-de3f-48ca-ae2c-944edaf7c32a",
+            "1a4ba532-6fca-4ec1-bade-4b7ac279375c",
+            "9270bd68-d7ee-4b15-8596-da12a83d191a"
+          ]
+        },
+        {
+          "id": "44ac820a-0311-4952-9c8a-a9d5132fabc8",
+          "text": "Led a team of three running Wellbeing's PLM initiatives, prioritizing continuously against the organization's needs rather than a fixed backlog",
+          "priority": 2,
+          "tags": [
+            "09435984-c4e0-4fc8-9406-1b96b8395a5f",
+            "68f593ed-e8df-4075-8421-09298772df32",
+            "f19e5deb-295d-4461-a783-a3087ea9d013",
+            "ccb01ff8-cf3f-4b5d-8ae5-84ae1a2a6185"
+          ]
+        },
+        {
+          "id": "039d24a8-bf59-4f6b-97ca-75c25b60438a",
+          "text": "Created and maintained the Wellbeing PLM roadmap",
+          "tags": [
+            "09435984-c4e0-4fc8-9406-1b96b8395a5f",
+            "2382cd06-0bfe-425d-8ee9-cee5ee9e8e40",
+            "7d956cc2-d8d7-4549-b442-f8bab2282dd6"
+          ],
+          "priority": 3
+        },
+        {
+          "id": "a1aba731-1ea4-45bb-a5c8-ab66db97510b",
+          "text": "Defined a SharePoint solution for receiving requests and for managing and prioritizing the team's activities",
+          "tags": [
+            "f19e5deb-295d-4461-a783-a3087ea9d013",
+            "51bad676-de3f-48ca-ae2c-944edaf7c32a",
+            "e019a08c-3d6b-4879-8a66-ef3be406c009"
+          ],
+          "tools": [
+            "Microsoft SharePoint"
+          ],
+          "priority": 4
+        },
+        {
+          "id": "54f6db19-803e-42ac-9015-c3ba085fe68e",
+          "text": "Aligned global R&D and PLM initiatives with the other product lines through regular discussion and coordination",
+          "tags": [
+            "9e5ecbd5-3b20-4836-8170-25ae1cf72a52",
+            "7a9a80d6-806b-4209-8fb3-1a1b8ebec746",
+            "09435984-c4e0-4fc8-9406-1b96b8395a5f",
+            "5bcf9c11-2a7b-4f0f-afe2-7cfc272329c8"
+          ],
+          "priority": 5
+        },
+        {
+          "id": "6a77965b-008e-42d8-ac9c-a33777423777",
+          "text": "Drove modularization and part reuse in the development process",
+          "priority": 6,
+          "tags": [
+            "c6b472ed-93c0-473f-83ce-3213c385213d",
+            "e019a08c-3d6b-4879-8a66-ef3be406c009",
+            "9270bd68-d7ee-4b15-8596-da12a83d191a",
+            "eab21284-40d5-4009-8554-93c3e25bc18d"
+          ]
+        },
+        {
+          "id": "efe78f96-bf96-4ee1-9c26-632a3bd93de1",
+          "text": "Shaped the PLM system's structure and classification so that reusable parts could be found",
+          "priority": 7,
+          "tags": [
+            "09435984-c4e0-4fc8-9406-1b96b8395a5f",
+            "da54dd64-c351-4890-8411-f30e43469c15",
+            "eab21284-40d5-4009-8554-93c3e25bc18d",
+            "4e808733-be0d-41e1-a82c-76421c95bcff"
+          ]
+        },
+        {
+          "id": "f32f50f6-1c11-4fc3-8951-4699003dfa4a",
+          "text": "Developed internal digital tools for the R&D and project organizations",
+          "priority": 8,
+          "tags": [
+            "8ef3dd9d-5ec2-4de4-b354-cf58303b1dd5",
+            "2d4454fc-003f-46f0-ac49-66632e487e40",
+            "b38c5df2-51b2-4c39-8ed6-b8e1488b5e21",
+            "51bad676-de3f-48ca-ae2c-944edaf7c32a",
+            "423b5fa1-c81b-4148-9b21-2b79c62e45d3"
+          ],
+          "tools": [
+            "Java",
+            "Gradle",
+            "Git",
+            "IntelliJ IDEA",
+            "Hibernate",
+            "SQLite"
+          ]
+        },
+        {
+          "id": "bf83a4a1-88c7-4c96-864d-0afe1c2f3488",
+          "text": "Ran knowledge transfer and training programs that lifted the skill level across the team",
+          "priority": 9,
+          "tags": [
+            "d2d67312-d85e-46d3-bb0a-93e67ea1a1dd",
+            "90e53165-0fb2-4e9e-bf44-0e29c9355355",
+            "e8899c25-3dda-4f7a-b072-2e219c196abf",
+            "8a0512de-160e-4ab1-a870-33777bdc783a"
+          ]
+        }
+      ],
+      "achievements": [
+        {
+          "id": "2f76214e-13ae-46e8-8274-54f02ebd4d8f",
+          "text": "Raised part and module reuse to 10–25% per project by reworking the development process around modularization and the PLM classification",
+          "variants": {
+            "pl_focus": "Established 10–25% reuse of parts and modules per project, taking duplicated engineering and tooling cost out of the development cycle"
+          },
+          "metric": {
+            "value": "10–25%",
+            "unit": "parts and modules reused per project",
+            "timeframe": "2017–2022"
+          },
+          "tags": [
+            "c6b472ed-93c0-473f-83ce-3213c385213d",
+            "da7666ce-80cc-4085-a4f0-84b773abefc6",
+            "9717003a-a1f9-472e-82e5-369c3c437db2",
+            "eab21284-40d5-4009-8554-93c3e25bc18d",
+            "09435984-c4e0-4fc8-9406-1b96b8395a5f",
+            "da54dd64-c351-4890-8411-f30e43469c15",
+            "9270bd68-d7ee-4b15-8596-da12a83d191a"
+          ],
+          "priority": 1
+        },
+        {
+          "id": "80261ceb-e45f-486f-8085-68c9dec0d2fb",
+          "text": "Cut the monthly consolidation of 30–40 R&D and project cost centers from over five days to 30 minutes with an internal digital tool, making budget iterations practical for the business controllers",
+          "variants": {
+            "pl_focus": "Automated the monthly consolidation of 30–40 R&D and project cost centers, cutting it from five days to thirty minutes and making budget iterations viable within a reporting cycle"
+          },
+          "metric": {
+            "value": 30,
+            "unit": "minutes for the monthly consolidation",
+            "delta": "from 5+ days",
+            "timeframe": "monthly, 30–40 cost centers"
+          },
+          "tags": [
+            "8ef3dd9d-5ec2-4de4-b354-cf58303b1dd5",
+            "51bad676-de3f-48ca-ae2c-944edaf7c32a",
+            "423b5fa1-c81b-4148-9b21-2b79c62e45d3",
+            "f8ba2157-b910-497e-b128-8ba99602f34d",
+            "f6ca9d4e-f31e-4f6f-8ce9-bfafec21fd6f",
+            "568de3af-8269-45bb-b302-e0b46434d8a4",
+            "e019a08c-3d6b-4879-8a66-ef3be406c009"
+          ],
+          "tools": [
+            "Java",
+            "Gradle",
+            "Git",
+            "IntelliJ IDEA",
+            "Hibernate",
+            "SQLite"
+          ],
+          "priority": 2
+        }
+      ],
+      "tools": [
+        "Siemens Teamcenter",
+        "Dassault Systèmes CATIA V5",
+        "Cadence OrCAD",
+        "PTC Creo",
+        "PTC Windchill",
+        "Java",
+        "Gradle",
+        "Git",
+        "IntelliJ IDEA",
+        "Hibernate",
+        "SQLite",
+        "Microsoft Power BI",
+        "Microsoft Office (Excel, Word, PowerPoint, Outlook, Teams)",
+        "Windows"
+      ],
+      "parallelWith": [
+        "edfd7e09-f5e3-46e5-8488-1c809b6da183"
+      ],
+      "situation": "transformation",
+      "scope": {
+        "geography": "Global"
+      },
+      "tags": [
+        "09435984-c4e0-4fc8-9406-1b96b8395a5f",
+        "1a4ba532-6fca-4ec1-bade-4b7ac279375c",
+        "2382cd06-0bfe-425d-8ee9-cee5ee9e8e40",
+        "2d4454fc-003f-46f0-ac49-66632e487e40",
+        "423b5fa1-c81b-4148-9b21-2b79c62e45d3",
+        "51bad676-de3f-48ca-ae2c-944edaf7c32a",
+        "568de3af-8269-45bb-b302-e0b46434d8a4",
+        "e019a08c-3d6b-4879-8a66-ef3be406c009",
+        "5bcf9c11-2a7b-4f0f-afe2-7cfc272329c8",
+        "68f593ed-e8df-4075-8421-09298772df32",
+        "7a9a80d6-806b-4209-8fb3-1a1b8ebec746",
+        "8ef3dd9d-5ec2-4de4-b354-cf58303b1dd5",
+        "9270bd68-d7ee-4b15-8596-da12a83d191a",
+        "9717003a-a1f9-472e-82e5-369c3c437db2",
+        "9e5ecbd5-3b20-4836-8170-25ae1cf72a52",
+        "b38c5df2-51b2-4c39-8ed6-b8e1488b5e21",
+        "c6b472ed-93c0-473f-83ce-3213c385213d",
+        "d2d67312-d85e-46d3-bb0a-93e67ea1a1dd",
+        "da54dd64-c351-4890-8411-f30e43469c15",
+        "da7666ce-80cc-4085-a4f0-84b773abefc6",
+        "eab21284-40d5-4009-8554-93c3e25bc18d",
+        "f19e5deb-295d-4461-a783-a3087ea9d013",
+        "f6ca9d4e-f31e-4f6f-8ce9-bfafec21fd6f",
+        "f8ba2157-b910-497e-b128-8ba99602f34d"
+      ]
+    },
+    {
+      "id": "d2d50b22-f980-41b5-a647-4756e7e14b04",
+      "companyId": "2e134b8b-e150-48f8-af92-eaf44ec809f2",
+      "title": "R&D Manager",
+      "location": "Shanghai, China",
+      "start": "2015-09",
+      "end": "2017-08",
+      "summary": "On a two-year expatriate assignment from Hungary, led the merged R&D function in Shanghai of 15–20 people. Held global ownership across multiple product areas and, for a period, was the PLM owner for the Wellbeing business area on the group PLM platform.",
+      "responsibilities": [
+        {
+          "id": "2c7829cd-bd2a-4a56-955e-98d90f30338b",
+          "text": "Ran the merged Product Care R&D function, with a portfolio well beyond vacuum cleaners that included small domestic appliances and consumables and accessories (C&A)",
+          "priority": 1,
+          "tags": [
+            "c535c624-e943-4039-92a9-9fb6cd0be131",
+            "68f593ed-e8df-4075-8421-09298772df32",
+            "aff537c8-fc32-4e74-929a-80ae5b45ffbe",
+            "ed3a48d2-16d9-4fc2-a543-aea93ede4639",
+            "7079032c-09dd-4670-a9f7-4cb6293421a9"
+          ]
+        },
+        {
+          "id": "4e0506c9-9478-4ced-97df-7995dfeafad7",
+          "text": "Held global product ownership across multiple product areas, 30–50 platforms and 150–200 running SKUs, shipping 5–10 million units a year",
+          "priority": 2,
+          "tags": [
+            "3b3bf35c-c82e-4361-bd83-a85cce504891",
+            "aff537c8-fc32-4e74-929a-80ae5b45ffbe",
+            "d3673e3d-76cf-4ae5-8d01-a999b06bf418"
+          ]
+        },
+        {
+          "id": "c724fdc1-2af2-4481-8008-00e9b2b0ef4d",
+          "text": "Kept the range compliant with safety and regulatory standards",
+          "priority": 3,
+          "tags": [
+            "49552953-d407-47ea-a91c-1403049cda80",
+            "9990928c-ea5a-4a72-bd16-64aaaa678447",
+            "7f6969e5-a0eb-4b21-aa68-f9c32bc3fa24"
+          ]
+        },
+        {
+          "id": "c08c1801-90e4-4fc2-bf97-cf6bdccdf76e",
+          "text": "Supported the Hungarian operations on time-sensitive matters such as supplier visits and discussions",
+          "priority": 4,
+          "tags": [
+            "4094c0d9-f17f-4cff-9fec-58447ddc0f48",
+            "7a9a80d6-806b-4209-8fb3-1a1b8ebec746",
+            "9e5ecbd5-3b20-4836-8170-25ae1cf72a52"
+          ]
+        },
+        {
+          "id": "e2f3e1ec-23e6-4cf3-95ab-7196df354adf",
+          "text": "Worked with the quality organization to improve internal collaboration and efficiency, raising product quality",
+          "priority": 5,
+          "tags": [
+            "79ddc939-8180-43ac-a1f2-51ebf92b306b",
+            "32b34a18-3ab6-439c-b66f-df3e9bd1c1ff",
+            "9e5ecbd5-3b20-4836-8170-25ae1cf72a52"
+          ]
+        },
+        {
+          "id": "44639101-7823-4920-b3e0-1bcffe4667d7",
+          "text": "Worked with the service organization to support the products in the market",
+          "priority": 6,
+          "tags": [
+            "9e5ecbd5-3b20-4836-8170-25ae1cf72a52",
+            "79ddc939-8180-43ac-a1f2-51ebf92b306b"
+          ]
+        },
+        {
+          "id": "908fd3cf-db0b-401e-9615-a7b23f6ecc51",
+          "text": "Worked with the C&A product line organization to support its products",
+          "priority": 7,
+          "tags": [
+            "9717003a-a1f9-472e-82e5-369c3c437db2",
+            "9e5ecbd5-3b20-4836-8170-25ae1cf72a52"
+          ]
+        }
+      ],
+      "achievements": [
+        {
+          "id": "672ecafb-2b0f-4816-b28b-3fd431f86a6d",
+          "text": "Led the merger of the Product Care functions into one R&D function in Shanghai, carrying it through a 10% reduction",
+          "variants": {
+            "people_focus": "Merged two engineering teams after the Floor Care manager left, and carried the 10% reduction the reorganization required while holding the combined function together"
+          },
+          "metric": {
+            "value": "15–20",
+            "unit": "engineers in the merged department",
+            "delta": "two teams merged, 10% reduction",
+            "timeframe": "2015–2017"
+          },
+          "tags": [
+            "68f593ed-e8df-4075-8421-09298772df32",
+            "7079032c-09dd-4670-a9f7-4cb6293421a9",
+            "c535c624-e943-4039-92a9-9fb6cd0be131",
+            "79c90faf-be07-44cc-aa5c-0f0fae28f20e",
+            "56a329f5-70b9-4761-b4b0-8047d2899b17",
+            "f9d32f08-5f08-4ac6-8736-a63b9a89f511"
+          ],
+          "priority": 1
+        },
+        {
+          "id": "40aef2d1-b1de-4099-a93a-cd94900e020f",
+          "text": "Reset the team's ways of working on arrival and built capability from there through recruitment and people development",
+          "variants": {
+            "people_focus": "Recruited into and developed an R&D team in a market where the engineering skills were scarce, and built the team structure around what the product range needed"
+          },
+          "tags": [
+            "56a329f5-70b9-4761-b4b0-8047d2899b17",
+            "4b27d0ff-e31c-4631-a40c-6d283ed2d55f",
+            "dfb97a09-5c15-42e2-adb4-530a04cc312f",
+            "68f593ed-e8df-4075-8421-09298772df32",
+            "c0a733a9-6760-4d0a-be62-eef5966b3c8f",
+            "e8899c25-3dda-4f7a-b072-2e219c196abf",
+            "8a0512de-160e-4ab1-a870-33777bdc783a"
+          ],
+          "priority": 2
+        },
+        {
+          "id": "10a9f18a-5b1e-4e00-839b-b127e7a61740",
+          "text": "Held a EUR 2–5m yearly cost-out target across the product range while running the Shanghai department on a EUR 450–500k operating budget",
+          "metric": {
+            "value": "2–5",
+            "unit": "EUR m annual cost excellence target",
+            "delta": "EUR 450–500k department budget",
+            "timeframe": "2015–2017"
+          },
+          "tags": [
+            "7b2b91ff-c3ff-47e5-800f-b082046c05e0",
+            "313a8bc5-1a59-4fa9-a567-de22b937d493",
+            "0f50f130-ae13-4a44-a3af-a4bd6acac16d",
+            "f8ba2157-b910-497e-b128-8ba99602f34d",
+            "a06c50d5-b16b-4b78-a39f-4f7079e5a030"
+          ],
+          "priority": 3
+        },
+        {
+          "id": "c6b6633e-048c-4014-846c-8eaa2f840c1c",
+          "text": "Established the PLM mindset in the Shanghai organization and structured how the group PLM platform was used for the sourcing setup, and as Wellbeing PLM owner handled its processes, tool requests and representation at group level",
+          "tags": [
+            "09435984-c4e0-4fc8-9406-1b96b8395a5f",
+            "d2d67312-d85e-46d3-bb0a-93e67ea1a1dd",
+            "0e1dd1d3-253d-4474-82b2-9e9d144a78d4",
+            "1a4ba532-6fca-4ec1-bade-4b7ac279375c",
+            "e019a08c-3d6b-4879-8a66-ef3be406c009"
+          ],
+          "priority": 4
+        },
+        {
+          "id": "f057ad8e-f6d1-4983-b720-c98057ca5d34",
+          "text": "Improved the OEM supply base with the team across two years of supplier visits and development work, giving technical guidance and optimizing the partners' processes as part of the sourcing setup",
+          "tags": [
+            "aee5ab05-96ed-42f1-990e-4daabbf81b1a",
+            "24cdd368-cb76-48bb-bdf2-bd889195d69c",
+            "e019a08c-3d6b-4879-8a66-ef3be406c009",
+            "0e1dd1d3-253d-4474-82b2-9e9d144a78d4",
+            "cb39a3ff-4026-4f82-a83c-f34228f26a1d",
+            "4094c0d9-f17f-4cff-9fec-58447ddc0f48"
+          ],
+          "priority": 5
+        },
+        {
+          "id": "454cf626-6d32-4639-8464-aeee6f9965b1",
+          "text": "Developed internal tools for daily operations, including one that built the weekly status presentation from SharePoint lists using Java and SharePoint SOAP services",
+          "tags": [
+            "2d4454fc-003f-46f0-ac49-66632e487e40",
+            "423b5fa1-c81b-4148-9b21-2b79c62e45d3",
+            "51bad676-de3f-48ca-ae2c-944edaf7c32a",
+            "8ef3dd9d-5ec2-4de4-b354-cf58303b1dd5",
+            "f6ca9d4e-f31e-4f6f-8ce9-bfafec21fd6f"
+          ],
+          "tools": [
+            "Java",
+            "Gradle",
+            "Git",
+            "Eclipse",
+            "SOAP",
+            "Microsoft SharePoint"
+          ],
+          "priority": 6
+        }
+      ],
+      "tools": [
+        "Siemens Teamcenter",
+        "Java",
+        "Gradle",
+        "Git",
+        "SOAP",
+        "Eclipse",
+        "Oracle JD Edwards",
+        "Microsoft Office (Excel, Word, PowerPoint)",
+        "IBM Lotus Notes",
+        "Windows"
+      ],
+      "situation": "integration",
+      "scope": {
+        "headcount": "15–20",
+        "geography": "China, with global product ownership and the PLM owner role for the Wellbeing business area"
+      },
+      "tags": [
+        "09435984-c4e0-4fc8-9406-1b96b8395a5f",
+        "0e1dd1d3-253d-4474-82b2-9e9d144a78d4",
+        "0f50f130-ae13-4a44-a3af-a4bd6acac16d",
+        "1a4ba532-6fca-4ec1-bade-4b7ac279375c",
+        "24cdd368-cb76-48bb-bdf2-bd889195d69c",
+        "2d4454fc-003f-46f0-ac49-66632e487e40",
+        "313a8bc5-1a59-4fa9-a567-de22b937d493",
+        "32b34a18-3ab6-439c-b66f-df3e9bd1c1ff",
+        "3b3bf35c-c82e-4361-bd83-a85cce504891",
+        "4094c0d9-f17f-4cff-9fec-58447ddc0f48",
+        "423b5fa1-c81b-4148-9b21-2b79c62e45d3",
+        "49552953-d407-47ea-a91c-1403049cda80",
+        "4b27d0ff-e31c-4631-a40c-6d283ed2d55f",
+        "51bad676-de3f-48ca-ae2c-944edaf7c32a",
+        "56a329f5-70b9-4761-b4b0-8047d2899b17",
+        "68f593ed-e8df-4075-8421-09298772df32",
+        "7079032c-09dd-4670-a9f7-4cb6293421a9",
+        "79c90faf-be07-44cc-aa5c-0f0fae28f20e",
+        "79ddc939-8180-43ac-a1f2-51ebf92b306b",
+        "7a9a80d6-806b-4209-8fb3-1a1b8ebec746",
+        "7b2b91ff-c3ff-47e5-800f-b082046c05e0",
+        "7f6969e5-a0eb-4b21-aa68-f9c32bc3fa24",
+        "8ef3dd9d-5ec2-4de4-b354-cf58303b1dd5",
+        "9717003a-a1f9-472e-82e5-369c3c437db2",
+        "9990928c-ea5a-4a72-bd16-64aaaa678447",
+        "9e5ecbd5-3b20-4836-8170-25ae1cf72a52",
+        "a06c50d5-b16b-4b78-a39f-4f7079e5a030",
+        "aee5ab05-96ed-42f1-990e-4daabbf81b1a",
+        "aff537c8-fc32-4e74-929a-80ae5b45ffbe",
+        "c0a733a9-6760-4d0a-be62-eef5966b3c8f",
+        "c535c624-e943-4039-92a9-9fb6cd0be131",
+        "cb39a3ff-4026-4f82-a83c-f34228f26a1d",
+        "d2d67312-d85e-46d3-bb0a-93e67ea1a1dd",
+        "d3673e3d-76cf-4ae5-8d01-a999b06bf418",
+        "dfb97a09-5c15-42e2-adb4-530a04cc312f",
+        "e019a08c-3d6b-4879-8a66-ef3be406c009",
+        "ed3a48d2-16d9-4fc2-a543-aea93ede4639",
+        "f6ca9d4e-f31e-4f6f-8ce9-bfafec21fd6f",
+        "f8ba2157-b910-497e-b128-8ba99602f34d"
+      ]
+    },
+    {
+      "id": "2e233295-8a9d-4754-bcda-1ff6b617bf82",
+      "companyId": "7b33a089-94b0-4289-bdda-8d9da709e279",
+      "title": "Engineering Manager",
+      "location": "Jászberény, Hungary",
+      "start": "2013-04",
+      "end": "2015-08",
+      "tools": [
+        "Siemens Teamcenter",
+        "ENOVIA SmarTeam",
+        "SAP",
+        "Citrix",
+        "Dassault Systèmes CATIA V5",
+        "Microsoft Office (Excel, Word, PowerPoint)",
+        "IBM Lotus Notes",
+        "BPMN",
+        "yEd",
+        "Windows"
+      ],
+      "summary": "Managed the Product Care team of 8–10 people at the Jászberény vacuum cleaner factory, covering engineering, MBOM management and service documentation, with a seat on the Factory Board. Brought the factory onto Teamcenter.",
+      "responsibilities": [
+        {
+          "id": "fd94cd4a-0787-4b4c-bebf-d9ac6b6a07bf",
+          "text": "Covered new variant development, regulatory follow-up, cost excellence and product quality, and balanced that remit against the team's capacity",
+          "priority": 1,
+          "tags": [
+            "56a329f5-70b9-4761-b4b0-8047d2899b17",
+            "68f593ed-e8df-4075-8421-09298772df32",
+            "9717003a-a1f9-472e-82e5-369c3c437db2",
+            "7f6969e5-a0eb-4b21-aa68-f9c32bc3fa24",
+            "79ddc939-8180-43ac-a1f2-51ebf92b306b",
+            "ed3a48d2-16d9-4fc2-a543-aea93ede4639",
+            "c535c624-e943-4039-92a9-9fb6cd0be131"
+          ]
+        },
+        {
+          "id": "f0f48784-36b6-4c41-8809-46f0d649002d",
+          "text": "Oversaw MBOM management for the factory's product range, keeping the manufacturing BOMs in step with engineering changes",
+          "priority": 2,
+          "tags": [
+            "94a3e556-e7f8-43c8-9e89-159ca7ccb172",
+            "4e808733-be0d-41e1-a82c-76421c95bcff",
+            "24cdd368-cb76-48bb-bdf2-bd889195d69c"
+          ]
+        },
+        {
+          "id": "2dff6edd-6895-4d4d-9d68-50932c1991a6",
+          "text": "Sat on the Factory Board, reporting engineering matters and the PLM implementation every month",
+          "priority": 3,
+          "tags": [
+            "f261a443-7d7b-430a-bd07-23963b4a6254",
+            "f6ca9d4e-f31e-4f6f-8ce9-bfafec21fd6f",
+            "1a4ba532-6fca-4ec1-bade-4b7ac279375c",
+            "09435984-c4e0-4fc8-9406-1b96b8395a5f"
+          ]
+        },
+        {
+          "id": "390d268f-661a-4833-b20d-10e2da803d24",
+          "text": "Collaborated with the business area headquarters and the sourcing operation on new product introductions and sourcing decisions",
+          "priority": 4,
+          "tags": [
+            "9e5ecbd5-3b20-4836-8170-25ae1cf72a52",
+            "0e1dd1d3-253d-4474-82b2-9e9d144a78d4",
+            "9717003a-a1f9-472e-82e5-369c3c437db2"
+          ]
+        },
+        {
+          "id": "aab7a511-5d17-4ddf-b781-b175d1a8a87d",
+          "text": "Defined and monitored department KPIs against strategic goals and performance standards",
+          "priority": 5,
+          "tags": [
+            "a06c50d5-b16b-4b78-a39f-4f7079e5a030",
+            "1a4ba532-6fca-4ec1-bade-4b7ac279375c"
+          ]
+        },
+        {
+          "id": "466bc8c6-6cf5-4fc6-ae75-c13cf8043551",
+          "text": "Planned and followed up a departmental budget of EUR 250–300k a year",
+          "priority": 6,
+          "tags": [
+            "f8ba2157-b910-497e-b128-8ba99602f34d",
+            "0f50f130-ae13-4a44-a3af-a4bd6acac16d"
+          ]
+        },
+        {
+          "id": "2d9546c4-3df7-4f48-b79f-3c45ddd7b706",
+          "text": "Recruited and developed high-potential engineers, building a culture of continuous improvement",
+          "priority": 7,
+          "tags": [
+            "4b27d0ff-e31c-4631-a40c-6d283ed2d55f",
+            "2426c93d-1243-4e5f-b689-346ce600deb4",
+            "8a0512de-160e-4ab1-a870-33777bdc783a",
+            "32b34a18-3ab6-439c-b66f-df3e9bd1c1ff",
+            "373cc0a5-c910-437c-8d4a-d98473aed27d"
+          ]
+        },
+        {
+          "id": "d619568f-d045-4dae-a561-605ed28a07b8",
+          "text": "Acted as the team's electrical motor expert, guiding motor decisions",
+          "priority": 8,
+          "tags": [
+            "c3ecdf55-db43-4b36-80fc-05bdf9449e0a",
+            "f3790fca-5473-480d-88da-3733b5595828"
+          ]
+        }
+      ],
+      "achievements": [
+        {
+          "id": "a8672592-6103-45d6-92bd-6f842b7d689e",
+          "text": "Moved the factory from ENOVIA SmarTeam, used only within the product line, to Teamcenter, the group-wide PLM system",
+          "tags": [
+            "09435984-c4e0-4fc8-9406-1b96b8395a5f",
+            "708e08eb-dc4c-4d9a-8584-58154f3bdc2e",
+            "a926d5ce-a5b9-41bc-b1b8-f9477b625c17",
+            "24cdd368-cb76-48bb-bdf2-bd889195d69c",
+            "b0a2735e-1ef7-48d1-bdfa-9f162c9c4dfb",
+            "f9d32f08-5f08-4ac6-8736-a63b9a89f511",
+            "4e808733-be0d-41e1-a82c-76421c95bcff"
+          ],
+          "tools": [
+            "ENOVIA SmarTeam",
+            "Siemens Teamcenter"
+          ],
+          "priority": 1
+        },
+        {
+          "id": "79084dce-543c-4992-8eab-a25eb0180b38",
+          "text": "Improved the service call rate (SCR) year on year to 1.76% against a 5% ceiling, bringing the time from issue recognition to a fix in production under 50 days",
+          "metric": {
+            "value": 1.76,
+            "unit": "% service call rate",
+            "delta": "against a 5% ceiling; under 50 days from issue to production fix",
+            "timeframe": "2013–2015, year on year"
+          },
+          "tags": [
+            "79ddc939-8180-43ac-a1f2-51ebf92b306b",
+            "8af57ae0-40fe-46ed-bc19-034f0edf226f",
+            "32b34a18-3ab6-439c-b66f-df3e9bd1c1ff",
+            "a06c50d5-b16b-4b78-a39f-4f7079e5a030"
+          ],
+          "priority": 2
+        },
+        {
+          "id": "6b61129f-2bf8-4392-8ae1-f8ea2bfef7ab",
+          "text": "Delivered the annual EUR 2–5m cost excellence target on the vacuum cleaner range through redesign and value engineering rather than supplier price pressure",
+          "metric": {
+            "value": "2–5",
+            "unit": "EUR m annual cost excellence target",
+            "timeframe": "2013–2015"
+          },
+          "tags": [
+            "7b2b91ff-c3ff-47e5-800f-b082046c05e0",
+            "313a8bc5-1a59-4fa9-a567-de22b937d493",
+            "0f50f130-ae13-4a44-a3af-a4bd6acac16d",
+            "a06c50d5-b16b-4b78-a39f-4f7079e5a030",
+            "2dd8a89e-7b03-410f-a229-37bfb0c8c7e9"
+          ],
+          "priority": 3
+        }
+      ],
+      "tags": [
+        "09435984-c4e0-4fc8-9406-1b96b8395a5f",
+        "0e1dd1d3-253d-4474-82b2-9e9d144a78d4",
+        "0f50f130-ae13-4a44-a3af-a4bd6acac16d",
+        "1a4ba532-6fca-4ec1-bade-4b7ac279375c",
+        "2426c93d-1243-4e5f-b689-346ce600deb4",
+        "24cdd368-cb76-48bb-bdf2-bd889195d69c",
+        "2dd8a89e-7b03-410f-a229-37bfb0c8c7e9",
+        "313a8bc5-1a59-4fa9-a567-de22b937d493",
+        "32b34a18-3ab6-439c-b66f-df3e9bd1c1ff",
+        "373cc0a5-c910-437c-8d4a-d98473aed27d",
+        "4b27d0ff-e31c-4631-a40c-6d283ed2d55f",
+        "4e808733-be0d-41e1-a82c-76421c95bcff",
+        "56a329f5-70b9-4761-b4b0-8047d2899b17",
+        "68f593ed-e8df-4075-8421-09298772df32",
+        "708e08eb-dc4c-4d9a-8584-58154f3bdc2e",
+        "79ddc939-8180-43ac-a1f2-51ebf92b306b",
+        "7b2b91ff-c3ff-47e5-800f-b082046c05e0",
+        "7f6969e5-a0eb-4b21-aa68-f9c32bc3fa24",
+        "8a0512de-160e-4ab1-a870-33777bdc783a",
+        "8af57ae0-40fe-46ed-bc19-034f0edf226f",
+        "94a3e556-e7f8-43c8-9e89-159ca7ccb172",
+        "9717003a-a1f9-472e-82e5-369c3c437db2",
+        "9e5ecbd5-3b20-4836-8170-25ae1cf72a52",
+        "a06c50d5-b16b-4b78-a39f-4f7079e5a030",
+        "a926d5ce-a5b9-41bc-b1b8-f9477b625c17",
+        "b0a2735e-1ef7-48d1-bdfa-9f162c9c4dfb",
+        "c3ecdf55-db43-4b36-80fc-05bdf9449e0a",
+        "ed3a48d2-16d9-4fc2-a543-aea93ede4639",
+        "f261a443-7d7b-430a-bd07-23963b4a6254",
+        "f3790fca-5473-480d-88da-3733b5595828",
+        "f6ca9d4e-f31e-4f6f-8ce9-bfafec21fd6f",
+        "f8ba2157-b910-497e-b128-8ba99602f34d",
+        "f9d32f08-5f08-4ac6-8736-a63b9a89f511"
+      ],
+      "situation": "transformation",
+      "scope": {
+        "directReports": "8–10",
+        "geography": "Hungary"
+      }
+    },
+    {
+      "id": "d494dc9f-f55a-446b-8bdb-f82e6f54ceb5",
+      "companyId": "7b33a089-94b0-4289-bdda-8d9da709e279",
+      "title": "Engineering Team Leader",
+      "location": "Jászberény, Hungary",
+      "start": "2009-12",
+      "end": "2013-03",
+      "tools": [
+        "Dassault Systèmes CATIA V5",
+        "ENOVIA SmarTeam",
+        "Infor Fourth Shift",
+        "SAP",
+        "Citrix",
+        "Java",
+        "Gradle",
+        "Git",
+        "Eclipse",
+        "Visual Studio",
+        "C#",
+        "SQLite",
+        "SQL",
+        "Python",
+        "R",
+        "Microsoft Office (Excel, Word, PowerPoint)",
+        "IBM Lotus Notes",
+        "BPMN",
+        "yEd",
+        "Windows"
+      ],
+      "summary": "Led the Product Care engineering team of 5–8 at the Jászberény factory while keeping the development engineer's component and platform responsibilities. Took on third-party certification, cost excellence and supplier development in addition.",
+      "responsibilities": [
+        {
+          "id": "621b92a9-497c-43f4-8940-c99a82250b44",
+          "text": "Planned the team's weekly work and set its priorities",
+          "priority": 1,
+          "tags": [
+            "ccb01ff8-cf3f-4b5d-8ae5-84ae1a2a6185",
+            "68f593ed-e8df-4075-8421-09298772df32",
+            "731f28d7-0069-453e-87c5-9805a99af0aa",
+            "f19e5deb-295d-4461-a783-a3087ea9d013",
+            "ed3a48d2-16d9-4fc2-a543-aea93ede4639"
+          ]
+        },
+        {
+          "id": "b84c8691-888f-43e7-a8aa-34f9689a4804",
+          "text": "Kept the key component and platform responsibilities from the development engineer role",
+          "priority": 2,
+          "tags": [
+            "c7923c22-4a7f-46bc-9ec7-1e88e53717d6",
+            "9717003a-a1f9-472e-82e5-369c3c437db2"
+          ]
+        },
+        {
+          "id": "3f4a5561-2e4d-40e5-96e7-ce1eda6ea7b6",
+          "text": "Took part in recruitment and built ramp-up plans for new engineers",
+          "priority": 3,
+          "tags": [
+            "4b27d0ff-e31c-4631-a40c-6d283ed2d55f",
+            "8a0512de-160e-4ab1-a870-33777bdc783a"
+          ]
+        },
+        {
+          "id": "7096ae81-a719-4214-a15d-c10bb79863b1",
+          "text": "Led third-party certifications and audits with bodies such as SEMKO, VDE and UL",
+          "priority": 4,
+          "tags": [
+            "90414032-f33d-48bd-8e33-9d9a97aa43e7",
+            "49552953-d407-47ea-a91c-1403049cda80",
+            "9990928c-ea5a-4a72-bd16-64aaaa678447",
+            "7f6969e5-a0eb-4b21-aa68-f9c32bc3fa24"
+          ]
+        },
+        {
+          "id": "9c9f7ceb-b81b-4495-b2d7-379a73621332",
+          "text": "Worked with the cost excellence program to set and deliver the team's yearly cost goals",
+          "priority": 5,
+          "tags": [
+            "7b2b91ff-c3ff-47e5-800f-b082046c05e0",
+            "792d3f63-2b0c-4c1c-a13f-39ea10f1f18e"
+          ]
+        },
+        {
+          "id": "1c1f8036-3b0e-48d7-9fc6-ab6cb4b6c156",
+          "text": "Drove supplier development in component manufacturing with local and global suppliers",
+          "priority": 6,
+          "tags": [
+            "cb39a3ff-4026-4f82-a83c-f34228f26a1d",
+            "c7923c22-4a7f-46bc-9ec7-1e88e53717d6"
+          ]
+        },
+        {
+          "id": "c8fe057f-eb61-4065-82bf-81a656ddfe80",
+          "text": "Supported the move of the team's documentation and MBOMs from the local file shares to ENOVIA SmarTeam, the product line's PLM tool",
+          "priority": 7,
+          "tags": [
+            "09435984-c4e0-4fc8-9406-1b96b8395a5f",
+            "4e808733-be0d-41e1-a82c-76421c95bcff",
+            "94a3e556-e7f8-43c8-9e89-159ca7ccb172",
+            "cd417bb6-0b85-4b15-b54e-8a651046102a"
+          ],
+          "tools": [
+            "ENOVIA SmarTeam"
+          ]
+        },
+        {
+          "id": "8431262d-4cae-487a-a8ca-1d302975061a",
+          "text": "Kept engineering workflows and ISO documentation compliant and current",
+          "priority": 8,
+          "tags": [
+            "e4c55078-4274-4d9b-b648-1d90f64cbce6",
+            "49552953-d407-47ea-a91c-1403049cda80",
+            "c0a733a9-6760-4d0a-be62-eef5966b3c8f"
+          ]
+        }
+      ],
+      "achievements": [
+        {
+          "id": "67862075-8ce7-4043-85d9-a167656b8f1c",
+          "text": "Delivered the first products in the category to reach A++ energy labeling once the European scheme took effect",
+          "metric": {
+            "value": "A++",
+            "unit": "energy label, first in the category to achieve it",
+            "delta": "efficiency raised, noise reduced",
+            "timeframe": "after the EU labeling scheme took effect"
+          },
+          "tags": [
+            "eccac4e7-1611-46d2-b83d-47157a7a9093",
+            "9717003a-a1f9-472e-82e5-369c3c437db2",
+            "7f6969e5-a0eb-4b21-aa68-f9c32bc3fa24"
+          ],
+          "priority": 1
+        },
+        {
+          "id": "aa35f639-4c95-4e3a-ab4c-06541555334a",
+          "text": "Applied the findings of fluid dynamics research with a local university to raise efficiency and cut noise, and used them in supplier improvement activities with the key motor suppliers",
+          "tags": [
+            "a131c6e4-c9a9-4d3e-a932-23f08415557d",
+            "83e477b1-acef-4b25-9d93-83f01378dc69",
+            "c3ecdf55-db43-4b36-80fc-05bdf9449e0a",
+            "cb39a3ff-4026-4f82-a83c-f34228f26a1d",
+            "eccac4e7-1611-46d2-b83d-47157a7a9093"
+          ],
+          "priority": 2
+        },
+        {
+          "id": "5f7ec36a-e9fd-402e-b3d1-c5e2e6a214dd",
+          "text": "Took roughly EUR 1–2m of cost out of the factory's product range through technical cost reduction, without compromising quality",
+          "metric": {
+            "value": "1–2",
+            "unit": "EUR m cost taken out",
+            "timeframe": "2009–2013"
+          },
+          "tags": [
+            "7b2b91ff-c3ff-47e5-800f-b082046c05e0",
+            "792d3f63-2b0c-4c1c-a13f-39ea10f1f18e",
+            "79ddc939-8180-43ac-a1f2-51ebf92b306b",
+            "313a8bc5-1a59-4fa9-a567-de22b937d493"
+          ],
+          "priority": 3
+        },
+        {
+          "id": "3e51abad-f1d4-4be5-b640-da7ce8c384f5",
+          "text": "Built up the team's own CATIA V5 capability, having made the case for it, where design work had previously been done only by other teams or external partners",
+          "tags": [
+            "e8899c25-3dda-4f7a-b072-2e219c196abf",
+            "950001c2-c197-4311-accc-77528ab16e35"
+          ],
+          "priority": 4
+        },
+        {
+          "id": "30dae8b1-ea43-45f2-8645-7b3cf56218b4",
+          "text": "Developed a local tool that gave the team an engineering-focused view of live SAP data, improving its efficiency, and maintained it until 2020",
+          "tags": [
+            "8ef3dd9d-5ec2-4de4-b354-cf58303b1dd5",
+            "51bad676-de3f-48ca-ae2c-944edaf7c32a",
+            "e019a08c-3d6b-4879-8a66-ef3be406c009",
+            "836c6281-ebfd-4767-81ca-6605a1fb60f1",
+            "20977bc2-b2b6-46ad-96f7-b3fb21d6b206"
+          ],
+          "tools": [
+            "Java",
+            "Gradle",
+            "Git",
+            "Eclipse",
+            "SAP",
+            "C#",
+            "Visual Studio"
+          ],
+          "priority": 5
+        },
+        {
+          "id": "e9770c1c-bf62-4a79-ba70-f3be18e24612",
+          "text": "Grew MSP (Material Saving Program), an in-house cost reduction system, out of the team's process and Excel tooling, specified it with external developers and remained its product owner until 2022",
+          "tags": [
+            "7b2b91ff-c3ff-47e5-800f-b082046c05e0",
+            "3b3bf35c-c82e-4361-bd83-a85cce504891",
+            "f6ca9d4e-f31e-4f6f-8ce9-bfafec21fd6f",
+            "51bad676-de3f-48ca-ae2c-944edaf7c32a",
+            "39a15cd9-94d5-49cf-80a5-e52bc0019182",
+            "8ef3dd9d-5ec2-4de4-b354-cf58303b1dd5",
+            "792d3f63-2b0c-4c1c-a13f-39ea10f1f18e"
+          ],
+          "priority": 6,
+          "tools": [
+            "Visual Basic (VBA)"
+          ]
+        }
+      ],
+      "tags": [
+        "09435984-c4e0-4fc8-9406-1b96b8395a5f",
+        "313a8bc5-1a59-4fa9-a567-de22b937d493",
+        "39a15cd9-94d5-49cf-80a5-e52bc0019182",
+        "49552953-d407-47ea-a91c-1403049cda80",
+        "4b27d0ff-e31c-4631-a40c-6d283ed2d55f",
+        "4e808733-be0d-41e1-a82c-76421c95bcff",
+        "51bad676-de3f-48ca-ae2c-944edaf7c32a",
+        "68f593ed-e8df-4075-8421-09298772df32",
+        "731f28d7-0069-453e-87c5-9805a99af0aa",
+        "792d3f63-2b0c-4c1c-a13f-39ea10f1f18e",
+        "79ddc939-8180-43ac-a1f2-51ebf92b306b",
+        "7b2b91ff-c3ff-47e5-800f-b082046c05e0",
+        "3b3bf35c-c82e-4361-bd83-a85cce504891",
+        "7f6969e5-a0eb-4b21-aa68-f9c32bc3fa24",
+        "83e477b1-acef-4b25-9d93-83f01378dc69",
+        "8a0512de-160e-4ab1-a870-33777bdc783a",
+        "8ef3dd9d-5ec2-4de4-b354-cf58303b1dd5",
+        "90414032-f33d-48bd-8e33-9d9a97aa43e7",
+        "94a3e556-e7f8-43c8-9e89-159ca7ccb172",
+        "950001c2-c197-4311-accc-77528ab16e35",
+        "9717003a-a1f9-472e-82e5-369c3c437db2",
+        "9990928c-ea5a-4a72-bd16-64aaaa678447",
+        "a131c6e4-c9a9-4d3e-a932-23f08415557d",
+        "c0a733a9-6760-4d0a-be62-eef5966b3c8f",
+        "c3ecdf55-db43-4b36-80fc-05bdf9449e0a",
+        "c7923c22-4a7f-46bc-9ec7-1e88e53717d6",
+        "cb39a3ff-4026-4f82-a83c-f34228f26a1d",
+        "ccb01ff8-cf3f-4b5d-8ae5-84ae1a2a6185",
+        "cd417bb6-0b85-4b15-b54e-8a651046102a",
+        "e019a08c-3d6b-4879-8a66-ef3be406c009",
+        "e4c55078-4274-4d9b-b648-1d90f64cbce6",
+        "e8899c25-3dda-4f7a-b072-2e219c196abf",
+        "eccac4e7-1611-46d2-b83d-47157a7a9093",
+        "ed3a48d2-16d9-4fc2-a543-aea93ede4639",
+        "f19e5deb-295d-4461-a783-a3087ea9d013",
+        "f6ca9d4e-f31e-4f6f-8ce9-bfafec21fd6f"
+      ],
+      "situation": "steady-state",
+      "scope": {
+        "directReports": "5–8",
+        "geography": "Hungary"
+      }
+    },
+    {
+      "id": "1c474c0d-613c-4b74-8ef6-5e93567db91d",
+      "companyId": "7b33a089-94b0-4289-bdda-8d9da709e279",
+      "title": "Development Engineer",
+      "location": "Jászberény, Hungary",
+      "start": "2008-06",
+      "end": "2009-11",
+      "tools": [
+        "Adobe Illustrator",
+        "Infor Fourth Shift",
+        "AutoCAD",
+        "Microsoft Office (Excel, Word, PowerPoint)",
+        "IBM Lotus Notes",
+        "Windows"
+      ],
+      "summary": "Development engineer for floor care products at the Jászberény factory, owning the key component groups used across every vacuum cleaner produced there, as well as 4–6 vacuum cleaner platforms.",
+      "responsibilities": [
+        {
+          "id": "298bfe81-5f57-4412-94de-0d92d5f47703",
+          "text": "Owned the key component groups used across all vacuum cleaners produced at the site: wires and cables, cord winders, electronics and motors",
+          "priority": 1,
+          "tags": [
+            "c7923c22-4a7f-46bc-9ec7-1e88e53717d6",
+            "f3790fca-5473-480d-88da-3733b5595828",
+            "4bfacb86-5465-4e74-9a00-d0061ab94b2a",
+            "c3ecdf55-db43-4b36-80fc-05bdf9449e0a"
+          ]
+        },
+        {
+          "id": "5210cdb4-04b7-439c-bc74-061aa9a730b8",
+          "text": "Designed new component variants whenever a new product variant required them",
+          "priority": 2,
+          "tags": [
+            "9717003a-a1f9-472e-82e5-369c3c437db2",
+            "c7923c22-4a7f-46bc-9ec7-1e88e53717d6",
+            "950001c2-c197-4311-accc-77528ab16e35"
+          ]
+        },
+        {
+          "id": "d83711cf-3458-4b62-83e1-669c07cba1b8",
+          "text": "Approved golden samples against product specifications and quality standards",
+          "priority": 3,
+          "tags": [
+            "455ad7e3-b082-406d-8546-e79231effb23",
+            "45b78737-5b53-4cda-8e6d-074423af9e06",
+            "79ddc939-8180-43ac-a1f2-51ebf92b306b"
+          ]
+        },
+        {
+          "id": "42139440-8e80-4553-8bf3-c1dd8ad02866",
+          "text": "Requested product and component tests and analyzed the results, carrying the resulting changes into the product",
+          "priority": 4,
+          "tags": [
+            "07b27989-f5c6-4a6a-b5d0-035529183c5b",
+            "fe693334-5067-41a9-b6de-f0efe66187ee",
+            "79ddc939-8180-43ac-a1f2-51ebf92b306b"
+          ],
+          "tools": [
+            "Python",
+            "R"
+          ]
+        },
+        {
+          "id": "13faf76f-f619-4f2f-a074-946c18516894",
+          "text": "Managed 4–6 vacuum cleaner platforms, with new variant development and quality improvements as the key focus",
+          "priority": 5,
+          "tags": [
+            "9717003a-a1f9-472e-82e5-369c3c437db2",
+            "79ddc939-8180-43ac-a1f2-51ebf92b306b"
+          ]
+        },
+        {
+          "id": "a1c594e5-c898-4957-baed-85bf22d56ce6",
+          "text": "Worked with suppliers on the development of the key components",
+          "priority": 6,
+          "tags": [
+            "cb39a3ff-4026-4f82-a83c-f34228f26a1d",
+            "c7923c22-4a7f-46bc-9ec7-1e88e53717d6"
+          ]
+        },
+        {
+          "id": "90630a77-c6b6-4f02-b52b-559ef4230a99",
+          "text": "Maintained product and component documentation and the manufacturing BOMs (MBOM) on the local file shares",
+          "priority": 7,
+          "tags": [
+            "4e808733-be0d-41e1-a82c-76421c95bcff",
+            "94a3e556-e7f8-43c8-9e89-159ca7ccb172"
+          ]
+        }
+      ],
+      "achievements": [
+        {
+          "id": "5f3c2129-8286-4ea2-944f-9c6cc025182e",
+          "text": "Modernized the key component register and its local database",
+          "tags": [
+            "20977bc2-b2b6-46ad-96f7-b3fb21d6b206",
+            "c7923c22-4a7f-46bc-9ec7-1e88e53717d6",
+            "4e808733-be0d-41e1-a82c-76421c95bcff",
+            "cd417bb6-0b85-4b15-b54e-8a651046102a"
+          ],
+          "priority": 1,
+          "tools": [
+            "Visual Basic (VBA)"
+          ]
+        },
+        {
+          "id": "f561115a-e118-46e7-a765-f7267abdd0fc",
+          "text": "Achieved the quality goals for the owned components and platforms, keeping the lead time from issue discovery to the solution in mass production under the 60-day target",
+          "tags": [
+            "79ddc939-8180-43ac-a1f2-51ebf92b306b",
+            "32b34a18-3ab6-439c-b66f-df3e9bd1c1ff"
+          ],
+          "priority": 2
+        }
+      ],
+      "tags": [
+        "07b27989-f5c6-4a6a-b5d0-035529183c5b",
+        "20977bc2-b2b6-46ad-96f7-b3fb21d6b206",
+        "32b34a18-3ab6-439c-b66f-df3e9bd1c1ff",
+        "455ad7e3-b082-406d-8546-e79231effb23",
+        "45b78737-5b53-4cda-8e6d-074423af9e06",
+        "4bfacb86-5465-4e74-9a00-d0061ab94b2a",
+        "4e808733-be0d-41e1-a82c-76421c95bcff",
+        "79ddc939-8180-43ac-a1f2-51ebf92b306b",
+        "94a3e556-e7f8-43c8-9e89-159ca7ccb172",
+        "950001c2-c197-4311-accc-77528ab16e35",
+        "9717003a-a1f9-472e-82e5-369c3c437db2",
+        "c3ecdf55-db43-4b36-80fc-05bdf9449e0a",
+        "c7923c22-4a7f-46bc-9ec7-1e88e53717d6",
+        "cb39a3ff-4026-4f82-a83c-f34228f26a1d",
+        "f3790fca-5473-480d-88da-3733b5595828",
+        "fe693334-5067-41a9-b6de-f0efe66187ee",
+        "cd417bb6-0b85-4b15-b54e-8a651046102a"
+      ],
+      "situation": "steady-state"
+    },
+    {
+      "id": "3e376324-af06-41ac-9730-2ec3f717dd75",
+      "companyId": "f489a7c1-cb79-4314-9814-e1487d15c03f",
+      "kind": "internship",
+      "educationId": "91a78e07-93ff-41c2-b62a-0147e7705443",
+      "detail": "brief",
+      "title": "Intern",
+      "location": "Leuven, Belgium",
+      "start": "2007-07",
+      "end": "2007-09",
+      "tools": [
+        "Igor Pro",
+        "Microsoft Office (Excel, Word, PowerPoint)",
+        "C",
+        "C++",
+        "Windows",
+        "Unix"
+      ],
+      "summary": "Industry practice at IMEC, contributing to research on a new generation of semiconductor process technology, released to the market shortly after. Ran reliability tests in the lab and analyzed the results, focusing on time-dependent dielectric breakdown (TDDB).",
+      "responsibilities": [
+        {
+          "id": "ee8cefd8-ff8b-4450-8f13-d38bd288beaa",
+          "text": "Ran time-dependent dielectric breakdown (TDDB) reliability tests in the lab",
+          "priority": 1,
+          "tags": [
+            "07b27989-f5c6-4a6a-b5d0-035529183c5b",
+            "8af57ae0-40fe-46ed-bc19-034f0edf226f",
+            "4bfacb86-5465-4e74-9a00-d0061ab94b2a"
+          ]
+        },
+        {
+          "id": "ab399f86-b704-40a9-8882-e12cce5abfd2",
+          "text": "Analyzed test data to evaluate dielectric reliability for the new technology",
+          "priority": 2,
+          "tags": [
+            "fe693334-5067-41a9-b6de-f0efe66187ee",
+            "8af57ae0-40fe-46ed-bc19-034f0edf226f"
+          ]
+        },
+        {
+          "id": "9c2cb1e1-4015-4a6f-9314-17a5f5560772",
+          "text": "Occasionally reported results and presented findings to department management",
+          "priority": 3,
+          "tags": [
+            "f6ca9d4e-f31e-4f6f-8ce9-bfafec21fd6f",
+            "7d64e84f-0e3b-4618-b55d-354b920d4f68"
+          ]
+        }
+      ],
+      "achievements": [
+        {
+          "id": "2deefc1e-a180-4ebe-a1e2-f4b99001a5dd",
+          "text": "Automated the test and measurement system, making reliability test runs faster and more repeatable",
+          "tags": [
+            "423b5fa1-c81b-4148-9b21-2b79c62e45d3",
+            "07b27989-f5c6-4a6a-b5d0-035529183c5b",
+            "8ef3dd9d-5ec2-4de4-b354-cf58303b1dd5"
+          ],
+          "priority": 1
+        },
+        {
+          "id": "b5b5983b-4fd2-4b5e-8893-51e9bf2043d5",
+          "text": "Developed an automated analysis tool that turned raw test results into evaluated reliability data",
+          "tags": [
+            "423b5fa1-c81b-4148-9b21-2b79c62e45d3",
+            "fe693334-5067-41a9-b6de-f0efe66187ee",
+            "8ef3dd9d-5ec2-4de4-b354-cf58303b1dd5",
+            "51bad676-de3f-48ca-ae2c-944edaf7c32a"
+          ],
+          "priority": 2,
+          "tools": [
+            "Wolfram Mathematica"
+          ]
+        }
+      ],
+      "tags": [
+        "07b27989-f5c6-4a6a-b5d0-035529183c5b",
+        "423b5fa1-c81b-4148-9b21-2b79c62e45d3",
+        "4bfacb86-5465-4e74-9a00-d0061ab94b2a",
+        "51bad676-de3f-48ca-ae2c-944edaf7c32a",
+        "7d64e84f-0e3b-4618-b55d-354b920d4f68",
+        "8af57ae0-40fe-46ed-bc19-034f0edf226f",
+        "8ef3dd9d-5ec2-4de4-b354-cf58303b1dd5",
+        "f6ca9d4e-f31e-4f6f-8ce9-bfafec21fd6f",
+        "fe693334-5067-41a9-b6de-f0efe66187ee"
+      ]
+    },
+    {
+      "id": "78eac1d8-0cc1-410a-baa8-3924b06ad0a8",
+      "companyId": "52cb5dcd-c099-4971-a262-2ea6c048fb9e",
+      "kind": "volunteering",
+      "detail": "brief",
+      "title": "Volunteer",
+      "location": "London Colney, United Kingdom",
+      "start": "2004-09",
+      "end": "2006-07",
+      "periods": [
+        {
+          "start": "2004-09",
+          "end": "2005-02"
+        },
+        {
+          "start": "2005-06",
+          "end": "2005-07"
+        },
+        {
+          "start": "2006-06",
+          "end": "2006-07"
+        }
+      ],
+      "summary": "Volunteer at the Diocese of Westminster's residential youth retreat center. Spent six months supporting retreats for young people and, in parallel, the center's catering operations, then returned for two summers to lead maintenance and renovation work in the facilities with groups of volunteers.",
+      "responsibilities": [
+        {
+          "id": "3304986d-5e24-4bc8-b5eb-7cd1550c074e",
+          "text": "Supported the delivery of residential and day retreats for young people",
+          "priority": 1,
+          "tags": [
+            "7d64e84f-0e3b-4618-b55d-354b920d4f68",
+            "7a9a80d6-806b-4209-8fb3-1a1b8ebec746"
+          ]
+        },
+        {
+          "id": "cf246437-785c-4998-ae4a-5cc5163d24f1",
+          "text": "Supported the center's catering operations alongside the retreat program, including meal preparation and planning and ordering of supplies",
+          "priority": 2,
+          "tags": [
+            "7a9a80d6-806b-4209-8fb3-1a1b8ebec746",
+            "731f28d7-0069-453e-87c5-9805a99af0aa"
+          ]
+        },
+        {
+          "id": "a0addd32-57d4-4d9e-a7d8-58954d711deb",
+          "text": "Supported the management of the center's yearly outdoor conferences",
+          "priority": 3,
+          "tags": [
+            "7a9a80d6-806b-4209-8fb3-1a1b8ebec746",
+            "731f28d7-0069-453e-87c5-9805a99af0aa"
+          ]
+        },
+        {
+          "id": "dddf734e-5d8e-42b1-b872-742d0408f16f",
+          "text": "Led general maintenance and renovation work in the facilities during the summers of 2005 and 2006",
+          "priority": 4,
+          "tags": [
+            "68f593ed-e8df-4075-8421-09298772df32",
+            "731f28d7-0069-453e-87c5-9805a99af0aa"
+          ]
+        },
+        {
+          "id": "1612ea1b-27b3-4c5a-b6fa-699573190896",
+          "text": "Organized and led volunteer groups, planning and coordinating their work",
+          "priority": 5,
+          "tags": [
+            "68f593ed-e8df-4075-8421-09298772df32",
+            "ccb01ff8-cf3f-4b5d-8ae5-84ae1a2a6185",
+            "7a9a80d6-806b-4209-8fb3-1a1b8ebec746",
+            "731f28d7-0069-453e-87c5-9805a99af0aa"
+          ]
+        }
+      ],
+      "tags": [
+        "68f593ed-e8df-4075-8421-09298772df32",
+        "731f28d7-0069-453e-87c5-9805a99af0aa",
+        "7a9a80d6-806b-4209-8fb3-1a1b8ebec746",
+        "7d64e84f-0e3b-4618-b55d-354b920d4f68",
+        "ccb01ff8-cf3f-4b5d-8ae5-84ae1a2a6185"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "id": "91a78e07-93ff-41c2-b62a-0147e7705443",
+      "institution": "University of Debrecen",
+      "website": "https://unideb.hu",
+      "linkedin": "https://www.linkedin.com/company/university-of-debrecen-official",
+      "logo": "/logos/unideb.png",
+      "context": "One of Hungary's largest universities. Its Faculty of Engineering teaches engineering from bachelor's to PhD level and works closely with industry through dual training programs.",
+      "qualification": "BSc, Electrical Engineering (Automation)",
+      "start": "2005-09",
+      "year": "2008-05",
+      "location": "Debrecen, Hungary",
+      "note": "Bachelor's degree in electrical engineering, building a broad base in electronics, digital technology, measurement and programming. The automation orientation focused on designing and controlling automated systems: control engineering, PLCs, computer-based measurement and process control, sensors and actuators, electrical drives and power electronics, with embedded systems included.",
+      "thesis": "Design and realization of a thermal feedback-controlled tube furnace for growing nanowires.",
+      "subjects": [
+        "Automation and control",
+        "Digital electronics",
+        "Electrical engineering theory",
+        "Electrical machines and drives",
+        "Electronics",
+        "Embedded systems",
+        "Mathematics",
+        "Measurement technology",
+        "Microelectronics",
+        "Physics",
+        "PLC programming",
+        "Power electronics",
+        "Process control",
+        "Programming",
+        "Sensors and actuators"
+      ],
+      "tools": [
+        "C",
+        "C++",
+        "Pascal",
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "MATLAB",
+        "Simulink",
+        "Altium (Protel)",
+        "EAGLE",
+        "AutoCAD",
+        "Autodesk Inventor"
+      ],
+      "tags": [
+        "313a8bc5-1a59-4fa9-a567-de22b937d493",
+        "f3790fca-5473-480d-88da-3733b5595828",
+        "4bfacb86-5465-4e74-9a00-d0061ab94b2a"
+      ]
+    }
+  ],
+  "languages": [
+    {
+      "language": "Hungarian",
+      "level": "Native",
+      "levels": [
+        {
+          "scale": "CEFR",
+          "code": "C2"
+        },
+        {
+          "scale": "ILR",
+          "code": "5"
+        }
+      ]
+    },
+    {
+      "language": "English",
+      "level": "Professional working proficiency",
+      "levels": [
+        {
+          "scale": "CEFR",
+          "code": "C1"
+        },
+        {
+          "scale": "ILR",
+          "code": "3"
+        }
+      ]
+    },
+    {
+      "language": "Swedish",
+      "level": "Basic (entry level)",
+      "levels": [
+        {
+          "scale": "CEFR",
+          "code": "A1"
+        },
+        {
+          "scale": "ILR",
+          "code": "0+"
+        }
+      ]
+    },
+    {
+      "language": "Chinese (Mandarin)",
+      "level": "Basic (entry level)",
+      "levels": [
+        {
+          "scale": "CEFR",
+          "code": "A1"
+        },
+        {
+          "scale": "ILR",
+          "code": "0+"
+        }
+      ]
+    },
+    {
+      "language": "Italian",
+      "level": "Basic (entry level)",
+      "levels": [
+        {
+          "scale": "CEFR",
+          "code": "A1"
+        },
+        {
+          "scale": "ILR",
+          "code": "0+"
+        }
+      ]
+    }
+  ],
+  "expertiseGroups": [
+    {
+      "id": "575292ef-a97e-4320-a5cc-c1b4a208401f",
+      "name": "PLM and product data",
+      "icon": "layers",
+      "skills": [
+        "09435984-c4e0-4fc8-9406-1b96b8395a5f",
+        "950001c2-c197-4311-accc-77528ab16e35",
+        "708e08eb-dc4c-4d9a-8584-58154f3bdc2e",
+        "cd417bb6-0b85-4b15-b54e-8a651046102a",
+        "194cb2a3-94af-4ec6-9c6c-0c6e06a898fb",
+        "b89a898d-cac8-4ceb-853d-9ac86e2bb544",
+        "20977bc2-b2b6-46ad-96f7-b3fb21d6b206",
+        "ef8b5295-aa0e-48f3-b815-875f0d891ec7",
+        "836c6281-ebfd-4767-81ca-6605a1fb60f1",
+        "4e808733-be0d-41e1-a82c-76421c95bcff",
+        "94a3e556-e7f8-43c8-9e89-159ca7ccb172",
+        "c6b472ed-93c0-473f-83ce-3213c385213d",
+        "da7666ce-80cc-4085-a4f0-84b773abefc6",
+        "da54dd64-c351-4890-8411-f30e43469c15",
+        "eab21284-40d5-4009-8554-93c3e25bc18d",
+        "1ba217df-befd-48a3-af43-8c7e6f359c07",
+        "9270bd68-d7ee-4b15-8596-da12a83d191a",
+        "ad9c2883-ae13-410a-ba65-df1e9efdef76",
+        "b0a2735e-1ef7-48d1-bdfa-9f162c9c4dfb"
+      ]
+    },
+    {
+      "id": "ed0a9fb7-eca2-484a-a018-9712e5698e5f",
+      "name": "Digital transformation and solution design",
+      "icon": "workflow",
+      "skills": [
+        "9e29bc67-edb1-4571-9caa-36d0460aa118",
+        "056da4a5-37a7-4ed4-a60a-cc22c25ab345",
+        "7d956cc2-d8d7-4549-b442-f8bab2282dd6",
+        "2382cd06-0bfe-425d-8ee9-cee5ee9e8e40",
+        "fe182940-8e93-4e68-bf90-3105a4ae7848",
+        "39a15cd9-94d5-49cf-80a5-e52bc0019182",
+        "6b67c890-4aeb-4deb-abc5-ff1427c46628",
+        "a926d5ce-a5b9-41bc-b1b8-f9477b625c17",
+        "7a3847aa-3d79-4755-94fa-5b76b6075870",
+        "a9e56632-5d2d-47ba-88eb-b4a320a3c4ef",
+        "5f6bbd64-61cb-400f-9fb3-6259ff1828fa",
+        "8ef3dd9d-5ec2-4de4-b354-cf58303b1dd5",
+        "50412acf-beae-4449-aaa8-f33de8fb4f0b",
+        "51bad676-de3f-48ca-ae2c-944edaf7c32a",
+        "423b5fa1-c81b-4148-9b21-2b79c62e45d3",
+        "fe693334-5067-41a9-b6de-f0efe66187ee"
+      ]
+    },
+    {
+      "id": "341b7dc5-65f4-4ffb-ad11-b75d0d6001bd",
+      "name": "Leadership and people",
+      "icon": "users",
+      "skills": [
+        "68f593ed-e8df-4075-8421-09298772df32",
+        "28f3a0ae-a3c6-4fd4-b207-48bd828bdd93",
+        "56a329f5-70b9-4761-b4b0-8047d2899b17",
+        "ccb01ff8-cf3f-4b5d-8ae5-84ae1a2a6185",
+        "c535c624-e943-4039-92a9-9fb6cd0be131",
+        "4d787472-aabc-4f59-b765-124b920a0c59",
+        "dfb97a09-5c15-42e2-adb4-530a04cc312f",
+        "8a0512de-160e-4ab1-a870-33777bdc783a",
+        "f524c416-9c65-48c8-bc7f-471453cabe09",
+        "4b27d0ff-e31c-4631-a40c-6d283ed2d55f",
+        "e8899c25-3dda-4f7a-b072-2e219c196abf",
+        "2426c93d-1243-4e5f-b689-346ce600deb4",
+        "373cc0a5-c910-437c-8d4a-d98473aed27d",
+        "f9d32f08-5f08-4ac6-8736-a63b9a89f511",
+        "79c90faf-be07-44cc-aa5c-0f0fae28f20e",
+        "90e53165-0fb2-4e9e-bf44-0e29c9355355",
+        "d2d67312-d85e-46d3-bb0a-93e67ea1a1dd"
+      ]
+    },
+    {
+      "id": "6400712a-91a4-43f8-bb5e-c169eecbfd37",
+      "name": "Program and project management",
+      "icon": "chart-gantt",
+      "skills": [
+        "29dd5e4e-9634-4a64-a53b-d3bc846d6a25",
+        "33ebfd16-e269-4dcb-9fea-e8782ea70c33",
+        "d3673e3d-76cf-4ae5-8d01-a999b06bf418",
+        "3b3bf35c-c82e-4361-bd83-a85cce504891",
+        "aff537c8-fc32-4e74-929a-80ae5b45ffbe",
+        "731f28d7-0069-453e-87c5-9805a99af0aa",
+        "25c0b873-f18f-45bb-bda4-a7a5eb797d47",
+        "7a9a80d6-806b-4209-8fb3-1a1b8ebec746",
+        "f19e5deb-295d-4461-a783-a3087ea9d013",
+        "ed3a48d2-16d9-4fc2-a543-aea93ede4639",
+        "1a4ba532-6fca-4ec1-bade-4b7ac279375c",
+        "f6ca9d4e-f31e-4f6f-8ce9-bfafec21fd6f",
+        "f261a443-7d7b-430a-bd07-23963b4a6254",
+        "a06c50d5-b16b-4b78-a39f-4f7079e5a030",
+        "9e5ecbd5-3b20-4836-8170-25ae1cf72a52",
+        "7d64e84f-0e3b-4618-b55d-354b920d4f68",
+        "5bcf9c11-2a7b-4f0f-afe2-7cfc272329c8"
+      ]
+    },
+    {
+      "id": "75a12ff7-b137-4845-b02f-0f0b27a01498",
+      "name": "Consulting and commercial",
+      "icon": "handshake",
+      "skills": [
+        "e2f9b4b7-ece7-48b1-bc2b-10253dea7fd3",
+        "235b8726-578a-4798-bac4-f5beb8728805",
+        "c198c8f4-8226-4ad7-9bb0-651216871d61",
+        "6ab25606-c35b-4144-8aea-69edb88672ed",
+        "045ac357-cef7-45a1-b772-6d2525329ec2",
+        "e2f3f0f7-fc83-4a12-b699-b1b0630fc8f0",
+        "8d768f02-0fd2-40c9-aa62-ba1b952a655b",
+        "f8ba2157-b910-497e-b128-8ba99602f34d",
+        "0f50f130-ae13-4a44-a3af-a4bd6acac16d",
+        "568de3af-8269-45bb-b302-e0b46434d8a4"
+      ]
+    },
+    {
+      "id": "9c1210ff-7261-411d-915e-aef6e9ebefe3",
+      "name": "Engineering and product development",
+      "icon": "cog",
+      "skills": [
+        "313a8bc5-1a59-4fa9-a567-de22b937d493",
+        "7079032c-09dd-4670-a9f7-4cb6293421a9",
+        "9717003a-a1f9-472e-82e5-369c3c437db2",
+        "f3790fca-5473-480d-88da-3733b5595828",
+        "4bfacb86-5465-4e74-9a00-d0061ab94b2a",
+        "c3ecdf55-db43-4b36-80fc-05bdf9449e0a",
+        "c7923c22-4a7f-46bc-9ec7-1e88e53717d6",
+        "45b78737-5b53-4cda-8e6d-074423af9e06",
+        "07b27989-f5c6-4a6a-b5d0-035529183c5b",
+        "8af57ae0-40fe-46ed-bc19-034f0edf226f",
+        "455ad7e3-b082-406d-8546-e79231effb23",
+        "90414032-f33d-48bd-8e33-9d9a97aa43e7",
+        "7f6969e5-a0eb-4b21-aa68-f9c32bc3fa24",
+        "9990928c-ea5a-4a72-bd16-64aaaa678447",
+        "eccac4e7-1611-46d2-b83d-47157a7a9093",
+        "83e477b1-acef-4b25-9d93-83f01378dc69",
+        "a131c6e4-c9a9-4d3e-a932-23f08415557d",
+        "f3736ca5-4c47-42e8-8564-f8f3297c48cd"
+      ]
+    },
+    {
+      "id": "317d34bf-c383-43f5-974d-f26cb433ad05",
+      "name": "Cost, quality and operations",
+      "icon": "factory",
+      "skills": [
+        "7b2b91ff-c3ff-47e5-800f-b082046c05e0",
+        "2dd8a89e-7b03-410f-a229-37bfb0c8c7e9",
+        "cd103315-ef4f-484d-ac13-e51974fff92e",
+        "792d3f63-2b0c-4c1c-a13f-39ea10f1f18e",
+        "79ddc939-8180-43ac-a1f2-51ebf92b306b",
+        "32b34a18-3ab6-439c-b66f-df3e9bd1c1ff",
+        "e019a08c-3d6b-4879-8a66-ef3be406c009",
+        "18134ca2-c034-4da3-bd94-b4332e101db2",
+        "e4c55078-4274-4d9b-b648-1d90f64cbce6",
+        "275fe303-9f1e-44f5-85c7-3168e9cb5441",
+        "49552953-d407-47ea-a91c-1403049cda80",
+        "4094c0d9-f17f-4cff-9fec-58447ddc0f48",
+        "cb39a3ff-4026-4f82-a83c-f34228f26a1d",
+        "0e1dd1d3-253d-4474-82b2-9e9d144a78d4",
+        "3ee75540-7117-46d0-87ff-066347c5c040",
+        "aee5ab05-96ed-42f1-990e-4daabbf81b1a",
+        "0d437afe-cf43-4ef3-9d01-f88e03c2505f",
+        "24cdd368-cb76-48bb-bdf2-bd889195d69c",
+        "c0a733a9-6760-4d0a-be62-eef5966b3c8f"
+      ]
+    },
+    {
+      "id": "25a90071-6191-4950-9d93-624c359842fb",
+      "name": "Soft skills",
+      "skills": [
+        "68f593ed-e8df-4075-8421-09298772df32",
+        "29dd5e4e-9634-4a64-a53b-d3bc846d6a25",
+        "f9d32f08-5f08-4ac6-8736-a63b9a89f511",
+        "9e29bc67-edb1-4571-9caa-36d0460aa118",
+        "2382cd06-0bfe-425d-8ee9-cee5ee9e8e40",
+        "83e477b1-acef-4b25-9d93-83f01378dc69",
+        "fe693334-5067-41a9-b6de-f0efe66187ee",
+        "313a8bc5-1a59-4fa9-a567-de22b937d493",
+        "79ddc939-8180-43ac-a1f2-51ebf92b306b",
+        "e019a08c-3d6b-4879-8a66-ef3be406c009",
+        "8a0512de-160e-4ab1-a870-33777bdc783a",
+        "731f28d7-0069-453e-87c5-9805a99af0aa",
+        "ed3a48d2-16d9-4fc2-a543-aea93ede4639",
+        "045ac357-cef7-45a1-b772-6d2525329ec2",
+        "9e5ecbd5-3b20-4836-8170-25ae1cf72a52",
+        "5bcf9c11-2a7b-4f0f-afe2-7cfc272329c8"
+      ],
+      "visibility": "private"
+    }
+  ],
+  "skillGroups": [
+    {
+      "id": "7248bab9-a76d-4049-af43-abf1a6624615",
+      "name": "CAD and PLM",
+      "icon": "box",
+      "tags": [
+        "950001c2-c197-4311-accc-77528ab16e35",
+        "09435984-c4e0-4fc8-9406-1b96b8395a5f"
+      ],
+      "items": [
+        {
+          "name": "Siemens Teamcenter"
+        },
+        {
+          "name": "PTC Windchill"
+        },
+        {
+          "name": "PTC Windchill Workgroup Manager"
+        },
+        {
+          "name": "PTC Creo (Pro/ENGINEER)"
+        },
+        {
+          "name": "Dassault Systèmes CATIA V5"
+        },
+        {
+          "name": "SolidWorks (EPDM)"
+        },
+        {
+          "name": "ENOVIA SmarTeam"
+        },
+        {
+          "name": "Autodesk Inventor"
+        },
+        {
+          "name": "AutoCAD"
+        },
+        {
+          "name": "Autodesk Fusion 360"
+        },
+        {
+          "name": "Cadence OrCAD",
+          "tags": [
+            "4bfacb86-5465-4e74-9a00-d0061ab94b2a"
+          ]
+        },
+        {
+          "name": "Altium",
+          "tags": [
+            "4bfacb86-5465-4e74-9a00-d0061ab94b2a"
+          ]
+        },
+        {
+          "name": "EAGLE"
+        },
+        {
+          "name": "EPLAN"
+        }
+      ]
+    },
+    {
+      "id": "bcbf1f48-b74b-4d7d-a19d-93977f6a6445",
+      "name": "Process and diagram modeling",
+      "icon": "network",
+      "tags": [
+        "e019a08c-3d6b-4879-8a66-ef3be406c009"
+      ],
+      "items": [
+        {
+          "name": "BPMN"
+        },
+        {
+          "name": "yEd"
+        },
+        {
+          "name": "Microsoft Visio"
+        },
+        {
+          "name": "Miro"
+        },
+        {
+          "name": "Lucidchart"
+        }
+      ]
+    },
+    {
+      "id": "a5bb2753-f73c-407f-a7b1-0dbf38d6f13c",
+      "name": "Enterprise systems",
+      "icon": "building-2",
+      "tags": [
+        "836c6281-ebfd-4767-81ca-6605a1fb60f1"
+      ],
+      "items": [
+        {
+          "name": "SAP"
+        },
+        {
+          "name": "Oracle JD Edwards"
+        },
+        {
+          "name": "Infor Fourth Shift"
+        }
+      ]
+    },
+    {
+      "id": "5ab5a58f-2bbb-4f74-9a88-949eada66d11",
+      "name": "Programming languages",
+      "icon": "code",
+      "tags": [
+        "8ef3dd9d-5ec2-4de4-b354-cf58303b1dd5"
+      ],
+      "items": [
+        {
+          "name": "C"
+        },
+        {
+          "name": "C++"
+        },
+        {
+          "name": "C#"
+        },
+        {
+          "name": "Java"
+        },
+        {
+          "name": "Python"
+        },
+        {
+          "name": "R"
+        },
+        {
+          "name": "SQL"
+        },
+        {
+          "name": "Visual Basic"
+        },
+        {
+          "name": "JavaScript"
+        },
+        {
+          "name": "TypeScript"
+        },
+        {
+          "name": "Bash"
+        },
+        {
+          "name": "Pascal"
+        }
+      ]
+    },
+    {
+      "id": "1774ebc2-ce62-4d33-9915-ef7f9eb5df4b",
+      "name": "Cloud, infrastructure and delivery",
+      "icon": "cloud",
+      "tags": [
+        "5f6bbd64-61cb-400f-9fb3-6259ff1828fa"
+      ],
+      "items": [
+        {
+          "name": "Microsoft Azure"
+        },
+        {
+          "name": "AWS"
+        },
+        {
+          "name": "Red Hat OpenShift (OCP)"
+        },
+        {
+          "name": "Virtualization",
+          "tags": []
+        },
+        {
+          "name": "Citrix",
+          "tags": []
+        },
+        {
+          "name": "Docker"
+        },
+        {
+          "name": "GitLab CI"
+        }
+      ]
+    },
+    {
+      "id": "7e78e380-bcda-4ae3-88dd-b81c81c167c0",
+      "name": "Technologies and frameworks",
+      "icon": "blocks",
+      "tags": [
+        "8ef3dd9d-5ec2-4de4-b354-cf58303b1dd5"
+      ],
+      "items": [
+        {
+          "name": "Spring"
+        },
+        {
+          "name": "Hibernate"
+        },
+        {
+          "name": "REST"
+        },
+        {
+          "name": "SOAP"
+        },
+        {
+          "name": "GraphQL"
+        },
+        {
+          "name": "Gradle"
+        },
+        {
+          "name": "Git"
+        },
+        {
+          "name": "Arduino",
+          "tags": [
+            "4bfacb86-5465-4e74-9a00-d0061ab94b2a"
+          ]
+        },
+        {
+          "name": "HTML"
+        },
+        {
+          "name": "CSS"
+        },
+        {
+          "name": "SQLite"
+        }
+      ]
+    },
+    {
+      "id": "c94483ef-838c-4241-94ff-dbefdfdddf13",
+      "name": "Development environments",
+      "icon": "square-terminal",
+      "tags": [
+        "8ef3dd9d-5ec2-4de4-b354-cf58303b1dd5",
+        "51bad676-de3f-48ca-ae2c-944edaf7c32a"
+      ],
+      "items": [
+        {
+          "name": "Eclipse"
+        },
+        {
+          "name": "Visual Studio"
+        },
+        {
+          "name": "IntelliJ IDEA"
+        }
+      ]
+    },
+    {
+      "id": "1c04e7a3-fd6a-4b69-9a54-cf95dc0c1e00",
+      "name": "Data analysis",
+      "icon": "chart-line",
+      "tags": [
+        "fe693334-5067-41a9-b6de-f0efe66187ee"
+      ],
+      "items": [
+        {
+          "name": "Python"
+        },
+        {
+          "name": "R"
+        },
+        {
+          "name": "MATLAB"
+        },
+        {
+          "name": "Simulink"
+        },
+        {
+          "name": "Microsoft Power BI"
+        },
+        {
+          "name": "Igor Pro"
+        },
+        {
+          "name": "Wolfram Mathematica"
+        }
+      ]
+    },
+    {
+      "id": "c419e093-55c9-4b3f-b8e3-7276e3ac475d",
+      "name": "Office and collaboration",
+      "icon": "briefcase",
+      "tags": [
+        "51bad676-de3f-48ca-ae2c-944edaf7c32a"
+      ],
+      "items": [
+        {
+          "name": "Microsoft Office (Word, Excel, PowerPoint, Outlook, Access, Project, Visio, Teams)"
+        },
+        {
+          "name": "Microsoft SharePoint"
+        },
+        {
+          "name": "Adobe Illustrator"
+        },
+        {
+          "name": "IBM Lotus Notes"
+        }
+      ]
+    },
+    {
+      "id": "1288b77e-00b5-4168-babf-41012adee1c6",
+      "name": "Operating systems",
+      "icon": "monitor",
+      "tags": [],
+      "items": [
+        {
+          "name": "Windows"
+        },
+        {
+          "name": "macOS"
+        },
+        {
+          "name": "Linux"
+        },
+        {
+          "name": "Unix"
+        }
+      ]
+    }
+  ],
+  "trainings": [
+    {
+      "id": "33c5a545-c13f-482a-a458-e10a51834f3a",
+      "name": "Leadership and Management Principles",
+      "tags": [
+        "68f593ed-e8df-4075-8421-09298772df32"
+      ]
+    },
+    {
+      "id": "5b06c3de-80bc-4393-a563-4ca729d1661b",
+      "name": "Advanced Project Management",
+      "tags": [
+        "29dd5e4e-9634-4a64-a53b-d3bc846d6a25"
+      ]
+    },
+    {
+      "id": "13d538b4-45ac-4cf8-b639-becdc53532f4",
+      "name": "Budget and Financial Management",
+      "tags": [
+        "f8ba2157-b910-497e-b128-8ba99602f34d",
+        "0f50f130-ae13-4a44-a3af-a4bd6acac16d"
+      ]
+    },
+    {
+      "id": "86046415-5302-4cba-aa3b-df2a421929ee",
+      "name": "Lean Manufacturing and Six Sigma Principles",
+      "tags": [
+        "18134ca2-c034-4da3-bd94-b4332e101db2",
+        "24cdd368-cb76-48bb-bdf2-bd889195d69c",
+        "79ddc939-8180-43ac-a1f2-51ebf92b306b"
+      ]
+    },
+    {
+      "id": "fb3e81cd-03f0-456f-8460-9d284201e312",
+      "name": "Modular Architectures",
+      "tags": [
+        "c6b472ed-93c0-473f-83ce-3213c385213d"
+      ]
+    },
+    {
+      "id": "5218c432-ec6c-492b-993e-3cda87818469",
+      "name": "Digital Transformation",
+      "tags": [
+        "9e29bc67-edb1-4571-9caa-36d0460aa118"
+      ]
+    },
+    {
+      "id": "de4cb741-0a11-4010-988f-bb07d9a13310",
+      "name": "Digital Thread",
+      "tags": [
+        "194cb2a3-94af-4ec6-9c6c-0c6e06a898fb"
+      ]
+    },
+    {
+      "id": "49dce707-bcb1-4ead-bad8-51c549174f2b",
+      "name": "PLM Systems: SmarTeam, Teamcenter and PTC Windchill",
+      "tags": [
+        "09435984-c4e0-4fc8-9406-1b96b8395a5f",
+        "708e08eb-dc4c-4d9a-8584-58154f3bdc2e"
+      ]
+    },
+    {
+      "id": "67290dec-1714-458b-9ada-1363c0a1163e",
+      "name": "CATIA V5",
+      "tags": [
+        "950001c2-c197-4311-accc-77528ab16e35"
+      ]
+    },
+    {
+      "id": "2df7ef08-b52c-4bf6-a3fe-c6ef07b3dac4",
+      "name": "OrCAD Design Software",
+      "tags": [
+        "4bfacb86-5465-4e74-9a00-d0061ab94b2a"
+      ]
+    },
+    {
+      "id": "76b3b66c-6634-4947-8de9-3cf29531851d",
+      "name": "Comprehensive SAP Coursework",
+      "tags": [
+        "836c6281-ebfd-4767-81ca-6605a1fb60f1"
+      ]
+    },
+    {
+      "id": "585f8d0f-d15f-477c-9f51-2e2047014feb",
+      "name": "Value Analysis / Value Engineering (VAVE)",
+      "tags": [
+        "2dd8a89e-7b03-410f-a229-37bfb0c8c7e9"
+      ]
+    },
+    {
+      "id": "296b84df-6a5c-408e-88de-0c7014f7b254",
+      "name": "FMEA and DFMA Techniques",
+      "tags": [
+        "79ddc939-8180-43ac-a1f2-51ebf92b306b",
+        "313a8bc5-1a59-4fa9-a567-de22b937d493"
+      ]
+    },
+    {
+      "id": "5abf8071-855f-4b75-afb2-36b33ecc0062",
+      "name": "Techniques in Plastic Molding and Injection",
+      "tags": [
+        "24cdd368-cb76-48bb-bdf2-bd889195d69c",
+        "313a8bc5-1a59-4fa9-a567-de22b937d493"
+      ]
+    },
+    {
+      "id": "7a393267-cdd9-40a7-ba70-d19089061fb4",
+      "name": "Effective Time Management Strategies",
+      "tags": [
+        "731f28d7-0069-453e-87c5-9805a99af0aa"
+      ]
+    },
+    {
+      "id": "3d90b171-131c-4fb8-a6a2-c4ff9e7af2a2",
+      "name": "Effective Communication Techniques",
+      "tags": [
+        "7d64e84f-0e3b-4618-b55d-354b920d4f68"
+      ]
+    },
+    {
+      "id": "e568fbc7-3af4-43af-ac30-c322fbb5b4b6",
+      "name": "Advanced Presentation Skills",
+      "tags": [
+        "7d64e84f-0e3b-4618-b55d-354b920d4f68"
+      ]
+    },
+    {
+      "id": "efeac538-3dab-417f-b9da-fc0492759266",
+      "name": "ECDL Exam",
+      "tags": [
+        "51bad676-de3f-48ca-ae2c-944edaf7c32a"
+      ]
+    }
+  ],
+  "interests": [
+    {
+      "name": "Home IoT and electronics projects",
+      "icon": "circuit-board",
+      "summary": "Tinkering at home with connected devices, electronics and the software that runs them.",
+      "tags": [
+        "4bfacb86-5465-4e74-9a00-d0061ab94b2a",
+        "8ef3dd9d-5ec2-4de4-b354-cf58303b1dd5",
+        "423b5fa1-c81b-4148-9b21-2b79c62e45d3",
+        "5f6bbd64-61cb-400f-9fb3-6259ff1828fa"
+      ],
+      "tools": [
+        "Arduino",
+        "Autodesk Fusion 360",
+        "Python",
+        "TypeScript",
+        "Bash",
+        "Spring",
+        "Docker",
+        "GitLab CI",
+        "AWS",
+        "Red Hat OpenShift (OCP)",
+        "Virtualization",
+        "Linux",
+        "macOS"
+      ],
+      "visibility": "public"
+    },
+    {
+      "name": "Research & Development",
+      "summary": "Innovative and exploratory engineering projects.",
+      "visibility": "private"
+    },
+    {
+      "name": "People Management",
+      "summary": "Leading and developing teams.",
+      "visibility": "private"
+    },
+    {
+      "name": "Process Improvements",
+      "summary": "Increasing efficiency and automating daily operations.",
+      "visibility": "private"
+    },
+    {
+      "name": "PLM (Product Lifecycle Management)",
+      "summary": "Product development from conception to retirement.",
+      "visibility": "private"
+    },
+    {
+      "name": "Computer Programming and New Technologies",
+      "summary": "Applying current technology in practical settings.",
+      "visibility": "private"
+    },
+    {
+      "name": "System and Tools Development",
+      "summary": "Building tools that improve business and operational efficiency.",
+      "visibility": "private"
+    },
+    {
+      "name": "Embedded Systems and IoT",
+      "summary": "Integrated systems and connected technologies.",
+      "visibility": "private"
+    },
+    {
+      "name": "Aviation",
+      "icon": "plane",
+      "summary": "Aircraft and flight technology.",
+      "visibility": "public"
+    },
+    {
+      "name": "Cycling and Hiking",
+      "icon": "bike",
+      "summary": "Outdoor activities for fitness and recreation.",
+      "visibility": "public"
+    }
+  ],
+  "tags": [
+    {
+      "id": "5e6949e6-9e80-49fe-983b-67c157160c0c",
+      "label": "Access"
+    },
+    {
+      "id": "235b8726-578a-4798-bac4-f5beb8728805",
+      "label": "Advisory"
+    },
+    {
+      "id": "fe693334-5067-41a9-b6de-f0efe66187ee",
+      "label": "Analytics"
+    },
+    {
+      "id": "50412acf-beae-4449-aaa8-f33de8fb4f0b",
+      "label": "API"
+    },
+    {
+      "id": "423b5fa1-c81b-4148-9b21-2b79c62e45d3",
+      "label": "Automation"
+    },
+    {
+      "id": "f261a443-7d7b-430a-bd07-23963b4a6254",
+      "label": "Board"
+    },
+    {
+      "id": "f8ba2157-b910-497e-b128-8ba99602f34d",
+      "label": "Budgeting"
+    },
+    {
+      "id": "045ac357-cef7-45a1-b772-6d2525329ec2",
+      "label": "Business development"
+    },
+    {
+      "id": "30e9381c-c476-4a54-afaf-6a0efedb4e62",
+      "label": "Business units"
+    },
+    {
+      "id": "950001c2-c197-4311-accc-77528ab16e35",
+      "label": "CAD"
+    },
+    {
+      "id": "e8899c25-3dda-4f7a-b072-2e219c196abf",
+      "label": "Capability building"
+    },
+    {
+      "id": "90414032-f33d-48bd-8e33-9d9a97aa43e7",
+      "label": "Certification"
+    },
+    {
+      "id": "f9d32f08-5f08-4ac6-8736-a63b9a89f511",
+      "label": "Organizational change management"
+    },
+    {
+      "id": "da54dd64-c351-4890-8411-f30e43469c15",
+      "label": "Classification"
+    },
+    {
+      "id": "6ab25606-c35b-4144-8aea-69edb88672ed",
+      "label": "Client delivery"
+    },
+    {
+      "id": "c198c8f4-8226-4ad7-9bb0-651216871d61",
+      "label": "Client relationship management"
+    },
+    {
+      "id": "5f6bbd64-61cb-400f-9fb3-6259ff1828fa",
+      "label": "Cloud"
+    },
+    {
+      "id": "f524c416-9c65-48c8-bc7f-471453cabe09",
+      "label": "Coaching"
+    },
+    {
+      "id": "e2f3f0f7-fc83-4a12-b699-b1b0630fc8f0",
+      "label": "Commercial"
+    },
+    {
+      "id": "7d64e84f-0e3b-4618-b55d-354b920d4f68",
+      "label": "Communication"
+    },
+    {
+      "id": "49552953-d407-47ea-a91c-1403049cda80",
+      "label": "Compliance"
+    },
+    {
+      "id": "c7923c22-4a7f-46bc-9ec7-1e88e53717d6",
+      "label": "Components"
+    },
+    {
+      "id": "e2f9b4b7-ece7-48b1-bc2b-10253dea7fd3",
+      "label": "Consulting"
+    },
+    {
+      "id": "32b34a18-3ab6-439c-b66f-df3e9bd1c1ff",
+      "label": "Continuous improvement"
+    },
+    {
+      "id": "8d768f02-0fd2-40c9-aa62-ba1b952a655b",
+      "label": "Contracts"
+    },
+    {
+      "id": "7a9a80d6-806b-4209-8fb3-1a1b8ebec746",
+      "label": "Coordination"
+    },
+    {
+      "id": "7b2b91ff-c3ff-47e5-800f-b082046c05e0",
+      "label": "Cost reduction"
+    },
+    {
+      "id": "373cc0a5-c910-437c-8d4a-d98473aed27d",
+      "label": "Culture"
+    },
+    {
+      "id": "20977bc2-b2b6-46ad-96f7-b3fb21d6b206",
+      "label": "Data management"
+    },
+    {
+      "id": "28f3a0ae-a3c6-4fd4-b207-48bd828bdd93",
+      "label": "Decision making"
+    },
+    {
+      "id": "c535c624-e943-4039-92a9-9fb6cd0be131",
+      "label": "Department management"
+    },
+    {
+      "id": "194cb2a3-94af-4ec6-9c6c-0c6e06a898fb",
+      "label": "Digital Thread and data continuity"
+    },
+    {
+      "id": "9e29bc67-edb1-4571-9caa-36d0460aa118",
+      "label": "Digital transformation"
+    },
+    {
+      "id": "cd103315-ef4f-484d-ac13-e51974fff92e",
+      "label": "Direct material"
+    },
+    {
+      "id": "126a3bf3-a2cb-4d59-96fa-2ce7179ceb05",
+      "label": "Documentation"
+    },
+    {
+      "id": "f3790fca-5473-480d-88da-3733b5595828",
+      "label": "Electrical engineering"
+    },
+    {
+      "id": "4bfacb86-5465-4e74-9a00-d0061ab94b2a",
+      "label": "Electronics"
+    },
+    {
+      "id": "eccac4e7-1611-46d2-b83d-47157a7a9093",
+      "label": "Energy efficiency"
+    },
+    {
+      "id": "313a8bc5-1a59-4fa9-a567-de22b937d493",
+      "label": "Engineering"
+    },
+    {
+      "id": "056da4a5-37a7-4ed4-a60a-cc22c25ab345",
+      "label": "Enterprise architecture"
+    },
+    {
+      "id": "836c6281-ebfd-4767-81ca-6605a1fb60f1",
+      "label": "ERP"
+    },
+    {
+      "id": "6b67c890-4aeb-4deb-abc5-ff1427c46628",
+      "label": "Evaluation"
+    },
+    {
+      "id": "9f3b44ef-51fb-46ea-b6d2-af4f439b5db8",
+      "label": "Excel"
+    },
+    {
+      "id": "568de3af-8269-45bb-b302-e0b46434d8a4",
+      "label": "Finance"
+    },
+    {
+      "id": "0f50f130-ae13-4a44-a3af-a4bd6acac16d",
+      "label": "Financial management"
+    },
+    {
+      "id": "4d787472-aabc-4f59-b765-124b920a0c59",
+      "label": "Functional management"
+    },
+    {
+      "id": "f3736ca5-4c47-42e8-8564-f8f3297c48cd",
+      "label": "Funding"
+    },
+    {
+      "id": "455ad7e3-b082-406d-8546-e79231effb23",
+      "label": "Golden sample"
+    },
+    {
+      "id": "1a4ba532-6fca-4ec1-bade-4b7ac279375c",
+      "label": "Governance"
+    },
+    {
+      "id": "91f40971-395b-4016-adc0-757edd5fd224",
+      "label": "Growth"
+    },
+    {
+      "id": "1ba217df-befd-48a3-af43-8c7e6f359c07",
+      "label": "Harmonization"
+    },
+    {
+      "id": "a926d5ce-a5b9-41bc-b1b8-f9477b625c17",
+      "label": "Implementation"
+    },
+    {
+      "id": "5bcf9c11-2a7b-4f0f-afe2-7cfc272329c8",
+      "label": "Influence without authority"
+    },
+    {
+      "id": "83e477b1-acef-4b25-9d93-83f01378dc69",
+      "label": "Innovation"
+    },
+    {
+      "id": "ad9c2883-ae13-410a-ba65-df1e9efdef76",
+      "label": "Integration"
+    },
+    {
+      "id": "e4c55078-4274-4d9b-b648-1d90f64cbce6",
+      "label": "ISO"
+    },
+    {
+      "id": "2d4454fc-003f-46f0-ac49-66632e487e40",
+      "label": "Java"
+    },
+    {
+      "id": "90e53165-0fb2-4e9e-bf44-0e29c9355355",
+      "label": "Knowledge transfer"
+    },
+    {
+      "id": "a06c50d5-b16b-4b78-a39f-4f7079e5a030",
+      "label": "KPI definition and tracking"
+    },
+    {
+      "id": "68f593ed-e8df-4075-8421-09298772df32",
+      "label": "Leadership"
+    },
+    {
+      "id": "18134ca2-c034-4da3-bd94-b4332e101db2",
+      "label": "Lean"
+    },
+    {
+      "id": "24cdd368-cb76-48bb-bdf2-bd889195d69c",
+      "label": "Manufacturing"
+    },
+    {
+      "id": "b89a898d-cac8-4ceb-853d-9ac86e2bb544",
+      "label": "Master data"
+    },
+    {
+      "id": "94a3e556-e7f8-43c8-9e89-159ca7ccb172",
+      "label": "MBOM"
+    },
+    {
+      "id": "9270bd68-d7ee-4b15-8596-da12a83d191a",
+      "label": "Methodology"
+    },
+    {
+      "id": "25e87ebf-22dd-4e90-a0a2-b915d3e922cf",
+      "label": "Metrics"
+    },
+    {
+      "id": "b0a2735e-1ef7-48d1-bdfa-9f162c9c4dfb",
+      "label": "Migration"
+    },
+    {
+      "id": "c6b472ed-93c0-473f-83ce-3213c385213d",
+      "label": "Modularization"
+    },
+    {
+      "id": "c3ecdf55-db43-4b36-80fc-05bdf9449e0a",
+      "label": "Motors"
+    },
+    {
+      "id": "aee5ab05-96ed-42f1-990e-4daabbf81b1a",
+      "label": "OEM"
+    },
+    {
+      "id": "dbb94fa1-e098-4792-b89a-5846380a5953",
+      "label": "Onboarding"
+    },
+    {
+      "id": "70242db8-4e51-4c8d-9de6-04a772cef587",
+      "label": "Operations"
+    },
+    {
+      "id": "cd417bb6-0b85-4b15-b54e-8a651046102a",
+      "label": "PDM"
+    },
+    {
+      "id": "8a0512de-160e-4ab1-a870-33777bdc783a",
+      "label": "People development"
+    },
+    {
+      "id": "56a329f5-70b9-4761-b4b0-8047d2899b17",
+      "label": "People management"
+    },
+    {
+      "id": "cdd5274c-4803-45cd-9db0-e12049d7c173",
+      "label": "Performance management"
+    },
+    {
+      "id": "ef8b5295-aa0e-48f3-b815-875f0d891ec7",
+      "label": "PIM"
+    },
+    {
+      "id": "731f28d7-0069-453e-87c5-9805a99af0aa",
+      "label": "Planning"
+    },
+    {
+      "id": "785bf821-fa52-447d-ab69-e471ccea2b35",
+      "label": "Platform ownership"
+    },
+    {
+      "id": "09435984-c4e0-4fc8-9406-1b96b8395a5f",
+      "label": "Product lifecycle management (PLM)"
+    },
+    {
+      "id": "aff537c8-fc32-4e74-929a-80ae5b45ffbe",
+      "label": "Portfolio"
+    },
+    {
+      "id": "f19e5deb-295d-4461-a783-a3087ea9d013",
+      "label": "Prioritization"
+    },
+    {
+      "id": "e019a08c-3d6b-4879-8a66-ef3be406c009",
+      "label": "Process improvement"
+    },
+    {
+      "id": "e51ee5af-d9f6-4304-bad3-99cd997daf17",
+      "label": "Product care"
+    },
+    {
+      "id": "4e808733-be0d-41e1-a82c-76421c95bcff",
+      "label": "Product data"
+    },
+    {
+      "id": "9717003a-a1f9-472e-82e5-369c3c437db2",
+      "label": "Product development"
+    },
+    {
+      "id": "d3673e3d-76cf-4ae5-8d01-a999b06bf418",
+      "label": "Product management"
+    },
+    {
+      "id": "3b3bf35c-c82e-4361-bd83-a85cce504891",
+      "label": "Product ownership"
+    },
+    {
+      "id": "0d437afe-cf43-4ef3-9d01-f88e03c2505f",
+      "label": "Production transfer"
+    },
+    {
+      "id": "33ebfd16-e269-4dcb-9fea-e8782ea70c33",
+      "label": "Program"
+    },
+    {
+      "id": "29dd5e4e-9634-4a64-a53b-d3bc846d6a25",
+      "label": "Project management"
+    },
+    {
+      "id": "79ddc939-8180-43ac-a1f2-51ebf92b306b",
+      "label": "Quality"
+    },
+    {
+      "id": "7079032c-09dd-4670-a9f7-4cb6293421a9",
+      "label": "R&D"
+    },
+    {
+      "id": "4b27d0ff-e31c-4631-a40c-6d283ed2d55f",
+      "label": "Recruitment"
+    },
+    {
+      "id": "7f6969e5-a0eb-4b21-aa68-f9c32bc3fa24",
+      "label": "Regulation"
+    },
+    {
+      "id": "679208a1-d6f1-4db5-80b7-d38e2bc34862",
+      "label": "Regulatory"
+    },
+    {
+      "id": "8af57ae0-40fe-46ed-bc19-034f0edf226f",
+      "label": "Reliability"
+    },
+    {
+      "id": "f6ca9d4e-f31e-4f6f-8ce9-bfafec21fd6f",
+      "label": "Reporting"
+    },
+    {
+      "id": "39a15cd9-94d5-49cf-80a5-e52bc0019182",
+      "label": "Requirements"
+    },
+    {
+      "id": "ed3a48d2-16d9-4fc2-a543-aea93ede4639",
+      "label": "Resource management"
+    },
+    {
+      "id": "79c90faf-be07-44cc-aa5c-0f0fae28f20e",
+      "label": "Organizational restructuring"
+    },
+    {
+      "id": "eab21284-40d5-4009-8554-93c3e25bc18d",
+      "label": "Reuse"
+    },
+    {
+      "id": "7d956cc2-d8d7-4549-b442-f8bab2282dd6",
+      "label": "Roadmap"
+    },
+    {
+      "id": "9990928c-ea5a-4a72-bd16-64aaaa678447",
+      "label": "Safety"
+    },
+    {
+      "id": "792d3f63-2b0c-4c1c-a13f-39ea10f1f18e",
+      "label": "Savings"
+    },
+    {
+      "id": "25c0b873-f18f-45bb-bda4-a7a5eb797d47",
+      "label": "Scoping"
+    },
+    {
+      "id": "04658391-8542-4ba0-87ef-59351ec98e55",
+      "label": "Security"
+    },
+    {
+      "id": "59d0c17a-5c59-4183-95ae-3d4d81a2aacb",
+      "label": "Seniority"
+    },
+    {
+      "id": "8ef3dd9d-5ec2-4de4-b354-cf58303b1dd5",
+      "label": "Software development"
+    },
+    {
+      "id": "fe182940-8e93-4e68-bf90-3105a4ae7848",
+      "label": "Solution design"
+    },
+    {
+      "id": "0e1dd1d3-253d-4474-82b2-9e9d144a78d4",
+      "label": "Sourcing"
+    },
+    {
+      "id": "45b78737-5b53-4cda-8e6d-074423af9e06",
+      "label": "Specifications"
+    },
+    {
+      "id": "b38c5df2-51b2-4c39-8ed6-b8e1488b5e21",
+      "label": "SQL"
+    },
+    {
+      "id": "9e5ecbd5-3b20-4836-8170-25ae1cf72a52",
+      "label": "Stakeholder management"
+    },
+    {
+      "id": "da7666ce-80cc-4085-a4f0-84b773abefc6",
+      "label": "Standardization"
+    },
+    {
+      "id": "275fe303-9f1e-44f5-85c7-3168e9cb5441",
+      "label": "Standards"
+    },
+    {
+      "id": "2382cd06-0bfe-425d-8ee9-cee5ee9e8e40",
+      "label": "Strategy"
+    },
+    {
+      "id": "cb39a3ff-4026-4f82-a83c-f34228f26a1d",
+      "label": "Supplier development"
+    },
+    {
+      "id": "4094c0d9-f17f-4cff-9fec-58447ddc0f48",
+      "label": "Supplier management"
+    },
+    {
+      "id": "3ee75540-7117-46d0-87ff-066347c5c040",
+      "label": "Supply chain"
+    },
+    {
+      "id": "2426c93d-1243-4e5f-b689-346ce600deb4",
+      "label": "Talent"
+    },
+    {
+      "id": "dfb97a09-5c15-42e2-adb4-530a04cc312f",
+      "label": "Team building"
+    },
+    {
+      "id": "ccb01ff8-cf3f-4b5d-8ae5-84ae1a2a6185",
+      "label": "Team management"
+    },
+    {
+      "id": "708e08eb-dc4c-4d9a-8584-58154f3bdc2e",
+      "label": "Teamcenter"
+    },
+    {
+      "id": "07b27989-f5c6-4a6a-b5d0-035529183c5b",
+      "label": "Testing"
+    },
+    {
+      "id": "51bad676-de3f-48ca-ae2c-944edaf7c32a",
+      "label": "Tools"
+    },
+    {
+      "id": "d2d67312-d85e-46d3-bb0a-93e67ea1a1dd",
+      "label": "Training"
+    },
+    {
+      "id": "a131c6e4-c9a9-4d3e-a932-23f08415557d",
+      "label": "University collaboration"
+    },
+    {
+      "id": "7a3847aa-3d79-4755-94fa-5b76b6075870",
+      "label": "Validation"
+    },
+    {
+      "id": "2dd8a89e-7b03-410f-a229-37bfb0c8c7e9",
+      "label": "VAVE"
+    },
+    {
+      "id": "a9e56632-5d2d-47ba-88eb-b4a320a3c4ef",
+      "label": "Verification"
+    },
+    {
+      "id": "c0a733a9-6760-4d0a-be62-eef5966b3c8f",
+      "label": "Ways of working"
+    },
+    {
+      "id": "3f43df2b-eb3d-4afc-a28a-6e6cf384d8af",
+      "label": "Workload"
+    }
+  ],
+  "views": [
+    {
+      "id": "a6b61739-67e2-4983-9544-b993f4a61b00",
+      "path": "/",
+      "label": "Overview",
+      "summaryId": "0f49e41e-7eb3-4f36-8c6d-151c3fb095f7",
+      "tags": []
+    },
+    {
+      "id": "595817ee-edb0-4e97-8d1d-00a7952f1414",
+      "path": "/plm-manager/",
+      "label": "PLM Manager",
+      "icon": "layers",
+      "summaryId": "29c936b7-81b5-43f5-b21b-a50e01da3d7f",
+      "tags": [
+        "09435984-c4e0-4fc8-9406-1b96b8395a5f",
+        "cd417bb6-0b85-4b15-b54e-8a651046102a",
+        "708e08eb-dc4c-4d9a-8584-58154f3bdc2e",
+        "194cb2a3-94af-4ec6-9c6c-0c6e06a898fb",
+        "b89a898d-cac8-4ceb-853d-9ac86e2bb544",
+        "4e808733-be0d-41e1-a82c-76421c95bcff",
+        "94a3e556-e7f8-43c8-9e89-159ca7ccb172",
+        "da54dd64-c351-4890-8411-f30e43469c15",
+        "c6b472ed-93c0-473f-83ce-3213c385213d",
+        "7d956cc2-d8d7-4549-b442-f8bab2282dd6"
+      ],
+      "tools": [
+        "Siemens Teamcenter",
+        "PTC Windchill",
+        "ENOVIA SmarTeam",
+        "PTC Windchill Workgroup Manager",
+        "Dassault Systèmes CATIA V5",
+        "PTC Creo",
+        "SolidWorks"
+      ],
+      "roles": [
+        "46ffd605-4510-4b50-a184-39468c917ad7",
+        "46c9abc5-b9e4-4b33-a6b8-3f28c9464d18",
+        "55fa61cc-23af-4489-8441-a234350fc226",
+        "f1dd747f-0b7d-489e-8a3a-04a0ef8544db",
+        "2e233295-8a9d-4754-bcda-1ff6b617bf82"
+      ]
+    },
+    {
+      "id": "65823fc8-e91b-4940-af81-ec6fc1d0157c",
+      "path": "/transformation-lead/",
+      "label": "Transformation Lead",
+      "icon": "rocket",
+      "summaryId": "193817e5-7a08-4ca4-9c1e-31f70a606289",
+      "tags": [
+        "9e29bc67-edb1-4571-9caa-36d0460aa118",
+        "f9d32f08-5f08-4ac6-8736-a63b9a89f511",
+        "79c90faf-be07-44cc-aa5c-0f0fae28f20e",
+        "2382cd06-0bfe-425d-8ee9-cee5ee9e8e40",
+        "5bcf9c11-2a7b-4f0f-afe2-7cfc272329c8",
+        "c0a733a9-6760-4d0a-be62-eef5966b3c8f",
+        "1ba217df-befd-48a3-af43-8c7e6f359c07",
+        "7d956cc2-d8d7-4549-b442-f8bab2282dd6",
+        "da7666ce-80cc-4085-a4f0-84b773abefc6"
+      ],
+      "tools": [
+        "Miro",
+        "Microsoft Power BI"
+      ],
+      "roles": [
+        "f1dd747f-0b7d-489e-8a3a-04a0ef8544db",
+        "46ffd605-4510-4b50-a184-39468c917ad7",
+        "46c9abc5-b9e4-4b33-a6b8-3f28c9464d18",
+        "edfd7e09-f5e3-46e5-8488-1c809b6da183",
+        "d2d50b22-f980-41b5-a647-4756e7e14b04",
+        "55fa61cc-23af-4489-8441-a234350fc226"
+      ]
+    },
+    {
+      "id": "490d5d21-662c-484a-96ff-7b1b08ed9c45",
+      "path": "/rd-manager/",
+      "label": "R&D Manager",
+      "icon": "flask-conical",
+      "summaryId": "49b094ab-652e-44c3-b3c4-98738a41f644",
+      "tags": [
+        "c535c624-e943-4039-92a9-9fb6cd0be131",
+        "4d787472-aabc-4f59-b765-124b920a0c59",
+        "56a329f5-70b9-4761-b4b0-8047d2899b17",
+        "ccb01ff8-cf3f-4b5d-8ae5-84ae1a2a6185",
+        "4b27d0ff-e31c-4631-a40c-6d283ed2d55f",
+        "8a0512de-160e-4ab1-a870-33777bdc783a",
+        "9717003a-a1f9-472e-82e5-369c3c437db2",
+        "f8ba2157-b910-497e-b128-8ba99602f34d",
+        "ed3a48d2-16d9-4fc2-a543-aea93ede4639",
+        "68f593ed-e8df-4075-8421-09298772df32"
+      ],
+      "tools": [],
+      "variants": [
+        "people_focus",
+        "pl_focus"
+      ],
+      "roles": [
+        "edfd7e09-f5e3-46e5-8488-1c809b6da183",
+        "d2d50b22-f980-41b5-a647-4756e7e14b04",
+        "2e233295-8a9d-4754-bcda-1ff6b617bf82",
+        "d494dc9f-f55a-446b-8bdb-f82e6f54ceb5"
+      ]
+    },
+    {
+      "id": "76cb3a15-ab49-48a9-bc3d-ce59eec11d41",
+      "path": "/program-manager/",
+      "label": "Program Manager",
+      "icon": "chart-gantt",
+      "summaryId": "0d9b7d5c-7798-4461-8437-0ad82b92e599",
+      "tags": [
+        "33ebfd16-e269-4dcb-9fea-e8782ea70c33",
+        "29dd5e4e-9634-4a64-a53b-d3bc846d6a25",
+        "731f28d7-0069-453e-87c5-9805a99af0aa",
+        "25c0b873-f18f-45bb-bda4-a7a5eb797d47",
+        "9e5ecbd5-3b20-4836-8170-25ae1cf72a52",
+        "a06c50d5-b16b-4b78-a39f-4f7079e5a030",
+        "f6ca9d4e-f31e-4f6f-8ce9-bfafec21fd6f",
+        "0d437afe-cf43-4ef3-9d01-f88e03c2505f",
+        "792d3f63-2b0c-4c1c-a13f-39ea10f1f18e",
+        "7a9a80d6-806b-4209-8fb3-1a1b8ebec746"
+      ],
+      "tools": [
+        "Microsoft SharePoint",
+        "Microsoft Power BI",
+        "Microsoft Office"
+      ],
+      "roles": [
+        "46c9abc5-b9e4-4b33-a6b8-3f28c9464d18",
+        "46ffd605-4510-4b50-a184-39468c917ad7",
+        "edfd7e09-f5e3-46e5-8488-1c809b6da183",
+        "f1dd747f-0b7d-489e-8a3a-04a0ef8544db",
+        "2e233295-8a9d-4754-bcda-1ff6b617bf82"
+      ]
+    },
+    {
+      "id": "dd132489-adf2-4fbf-adae-7ee9d9ed8a10",
+      "path": "/solution-architect/",
+      "label": "Solution Architect",
+      "icon": "pencil-ruler",
+      "summaryId": "7ad3d7ad-397e-4f4a-bcb8-0e6238d174bf",
+      "tags": [
+        "fe182940-8e93-4e68-bf90-3105a4ae7848",
+        "056da4a5-37a7-4ed4-a60a-cc22c25ab345",
+        "ad9c2883-ae13-410a-ba65-df1e9efdef76",
+        "50412acf-beae-4449-aaa8-f33de8fb4f0b",
+        "8ef3dd9d-5ec2-4de4-b354-cf58303b1dd5",
+        "20977bc2-b2b6-46ad-96f7-b3fb21d6b206",
+        "b0a2735e-1ef7-48d1-bdfa-9f162c9c4dfb",
+        "39a15cd9-94d5-49cf-80a5-e52bc0019182",
+        "423b5fa1-c81b-4148-9b21-2b79c62e45d3",
+        "51bad676-de3f-48ca-ae2c-944edaf7c32a"
+      ],
+      "tools": [
+        "Java",
+        "Python",
+        "REST",
+        "GraphQL",
+        "SOAP",
+        "SQL",
+        "SQLite",
+        "Spring",
+        "Hibernate",
+        "Git",
+        "Gradle",
+        "Microsoft Azure",
+        "Docker"
+      ],
+      "variants": [
+        "technical"
+      ],
+      "roles": [
+        "46c9abc5-b9e4-4b33-a6b8-3f28c9464d18",
+        "46ffd605-4510-4b50-a184-39468c917ad7",
+        "55fa61cc-23af-4489-8441-a234350fc226",
+        "f1dd747f-0b7d-489e-8a3a-04a0ef8544db",
+        "d494dc9f-f55a-446b-8bdb-f82e6f54ceb5"
+      ]
+    },
+    {
+      "id": "04344964-d888-46ae-8369-525dd5c58f3d",
+      "path": "/consultant/",
+      "label": "Management Consultant",
+      "icon": "lightbulb",
+      "summaryId": "b62d3443-9fc2-431b-8474-9a80c0416436",
+      "tags": [
+        "e2f9b4b7-ece7-48b1-bc2b-10253dea7fd3",
+        "235b8726-578a-4798-bac4-f5beb8728805",
+        "6ab25606-c35b-4144-8aea-69edb88672ed",
+        "c198c8f4-8226-4ad7-9bb0-651216871d61",
+        "6b67c890-4aeb-4deb-abc5-ff1427c46628",
+        "9270bd68-d7ee-4b15-8596-da12a83d191a",
+        "045ac357-cef7-45a1-b772-6d2525329ec2",
+        "9e29bc67-edb1-4571-9caa-36d0460aa118"
+      ],
+      "tools": [
+        "Lucidchart",
+        "PTC Windchill",
+        "PTC Windchill Workgroup Manager",
+        "SolidWorks",
+        "EPLAN",
+        "PTC Creo"
+      ],
+      "roles": [
+        "f1dd747f-0b7d-489e-8a3a-04a0ef8544db",
+        "53f632c7-e417-4817-b018-7510f7cbfcc3",
+        "46ffd605-4510-4b50-a184-39468c917ad7",
+        "46c9abc5-b9e4-4b33-a6b8-3f28c9464d18"
+      ]
+    }
+  ],
+  "interface": [
+    {
+      "id": "present",
+      "text": "Present",
+      "note": "End of a period that is still running"
+    },
+    {
+      "id": "heldInParallel",
+      "text": "Held in parallel with {x}",
+      "note": "Tooltip on the parallel-role icon; {x} = role titles"
+    },
+    {
+      "id": "kindInternship",
+      "text": "Internship",
+      "note": "Beside a role title"
+    },
+    {
+      "id": "kindVolunteering",
+      "text": "Volunteering",
+      "note": "Beside a role title"
+    },
+    {
+      "id": "kindFreelance",
+      "text": "Freelance",
+      "note": "Beside a role title"
+    },
+    {
+      "id": "cvFileWord",
+      "text": "CV",
+      "note": "In the PDF's download name (accents are dropped there)"
+    },
+    {
+      "id": "profile",
+      "text": "Profile",
+      "note": "Screen readers: the profile card"
+    },
+    {
+      "id": "linkedinProfile",
+      "text": "LinkedIn profile",
+      "note": "Screen readers: the LinkedIn icon"
+    },
+    {
+      "id": "contactForm",
+      "text": "Contact form",
+      "note": "Screen readers: the mail icon"
+    },
+    {
+      "id": "sendMessage",
+      "text": "Send me a message",
+      "note": "Tooltip on the mail icon"
+    },
+    {
+      "id": "highlightForPosition",
+      "text": "View for a position",
+      "note": "Above the position buttons"
+    },
+    {
+      "id": "filterIntro",
+      "text": "The CV will highlight the relevant parts for the following roles or positions.",
+      "note": "Phone position menu: the line above the positions"
+    },
+    {
+      "id": "clear",
+      "text": "Clear",
+      "note": "Button that leaves a position view"
+    },
+    {
+      "id": "showFullCv",
+      "text": "show the full CV",
+      "note": "Screen readers, after Clear"
+    },
+    {
+      "id": "summary",
+      "text": "Summary",
+      "note": "Profile card heading"
+    },
+    {
+      "id": "summaryFor",
+      "text": "Summary for {x}",
+      "note": "Profile card heading in a position view"
+    },
+    {
+      "id": "downloadCv",
+      "text": "Download CV (PDF)",
+      "note": "Profile card link"
+    },
+    {
+      "id": "downloadCvFor",
+      "text": "Download CV for {x} (PDF)",
+      "note": "Profile card link in a position view"
+    },
+    {
+      "id": "bookmarks",
+      "text": "Bookmarks",
+      "note": "Section list under the profile card"
+    },
+    {
+      "id": "cvTitle",
+      "text": "CV",
+      "note": "Browser tab and search result title of the CV pages: \"CV · name (position)\""
+    },
+    {
+      "id": "menu",
+      "text": "Menu",
+      "note": "Phone menu: its button and title"
+    },
+    {
+      "id": "closeMenu",
+      "text": "Close the menu",
+      "note": "Close button of the phone menus"
+    },
+    {
+      "id": "searchLabel",
+      "text": "Search the CV",
+      "note": "Screen readers: the search box"
+    },
+    {
+      "id": "searchPlaceholder",
+      "text": "Search, or # for Expertise & Skills or Tools & Technologies…",
+      "note": "Search box placeholder"
+    },
+    {
+      "id": "searchPlaceholderPhone",
+      "text": "Search…",
+      "note": "Search field hint on phones (skills and tools are picked with the filter button there)"
+    },
+    {
+      "id": "previousMatch",
+      "text": "Previous match",
+      "note": "Search arrow"
+    },
+    {
+      "id": "nextMatch",
+      "text": "Next match",
+      "note": "Search arrow"
+    },
+    {
+      "id": "clearSearch",
+      "text": "Clear the search",
+      "note": "Search × button"
+    },
+    {
+      "id": "skillsAndTools",
+      "text": "Skills and tools",
+      "note": "Screen readers: the # picker"
+    },
+    {
+      "id": "filter",
+      "text": "Filter",
+      "note": "Phone: the skills and tools filter button and its full-screen window title"
+    },
+    {
+      "id": "filterHint",
+      "text": "Tap a category to open it, or hold it to select it all.",
+      "note": "Phone filter window: the line at the top"
+    },
+    {
+      "id": "done",
+      "text": "Done",
+      "note": "Phone: closes the full-screen \"#\" list of skills and tools, keeping what was picked"
+    },
+    {
+      "id": "cancel",
+      "text": "Cancel",
+      "note": "Phone filter window: the ✕ button, which undoes the changes"
+    },
+    {
+      "id": "save",
+      "text": "Save",
+      "note": "Phone filter window: the ✓ button"
+    },
+    {
+      "id": "clearAll",
+      "text": "Clear all",
+      "note": "Phone filter window: the eraser button"
+    },
+    {
+      "id": "matches",
+      "text": "{n} matches|{n} match",
+      "note": "Search result count"
+    },
+    {
+      "id": "noMatches",
+      "text": "Nothing in the CV matches that search.",
+      "note": "Search with no result"
+    },
+    {
+      "id": "noSkill",
+      "text": "No skill or tool by that name",
+      "note": "# picker with no result"
+    },
+    {
+      "id": "remove",
+      "text": "Remove {x}",
+      "note": "× on a search badge"
+    },
+    {
+      "id": "anyOf",
+      "text": "Any of these ({x})",
+      "note": "Tooltip on a picked category"
+    },
+    {
+      "id": "showWhere",
+      "text": "Show where the CV uses {x} (click again to remove)",
+      "note": "Tooltip on a skill badge"
+    },
+    {
+      "id": "selectCategory",
+      "text": "Select category",
+      "note": "Tooltip on a category name"
+    },
+    {
+      "id": "unselectCategory",
+      "text": "Unselect category",
+      "note": "Tooltip on a picked category name"
+    },
+    {
+      "id": "other",
+      "text": "Other",
+      "note": "# picker group for anything ungrouped"
+    },
+    {
+      "id": "language",
+      "text": "Language",
+      "note": "Screen readers: the language switcher"
+    },
+    {
+      "id": "themeToggle",
+      "text": "Switch between light and dark mode",
+      "note": "Screen readers: the theme button"
+    },
+    {
+      "id": "dark",
+      "text": "Dark",
+      "note": "Theme button"
+    },
+    {
+      "id": "light",
+      "text": "Light",
+      "note": "Theme button"
+    },
+    {
+      "id": "experience",
+      "text": "Experience",
+      "note": "Section heading"
+    },
+    {
+      "id": "earlier",
+      "text": "Earlier",
+      "note": "Sub-heading under Experience"
+    },
+    {
+      "id": "education",
+      "text": "Education",
+      "note": "Section heading"
+    },
+    {
+      "id": "trainings",
+      "text": "Vocational trainings and certifications",
+      "note": "Sub-heading under Education"
+    },
+    {
+      "id": "volunteering",
+      "text": "Volunteering",
+      "note": "Section heading"
+    },
+    {
+      "id": "languages",
+      "text": "Languages",
+      "note": "Section heading"
+    },
+    {
+      "id": "expertise",
+      "text": "Expertise & Skills",
+      "note": "Section heading, and a card's skill list"
+    },
+    {
+      "id": "tools",
+      "text": "Tools & Technologies",
+      "note": "Section heading, and a card's tool list"
+    },
+    {
+      "id": "hobbies",
+      "text": "Hobbies",
+      "note": "Section heading"
+    },
+    {
+      "id": "timeline",
+      "text": "Timeline",
+      "note": "Screen readers: the year rail"
+    },
+    {
+      "id": "thisYear",
+      "text": "This year",
+      "note": "Tooltip on the year rail"
+    },
+    {
+      "id": "roleDescription",
+      "text": "Role description",
+      "note": "Card label"
+    },
+    {
+      "id": "keyResponsibilities",
+      "text": "Key responsibilities",
+      "note": "Card label"
+    },
+    {
+      "id": "keyAchievements",
+      "text": "Key achievements",
+      "note": "Card label"
+    },
+    {
+      "id": "clientAssignments",
+      "text": "Client assignments",
+      "note": "Card heading"
+    },
+    {
+      "id": "major",
+      "text": "Major",
+      "note": "Education card label"
+    },
+    {
+      "id": "thesis",
+      "text": "Thesis",
+      "note": "Education card label"
+    },
+    {
+      "id": "keySubjects",
+      "text": "Key subjects",
+      "note": "Education card label"
+    },
+    {
+      "id": "industryPractice",
+      "text": "Industry practice",
+      "note": "Beside a practice role in Education"
+    },
+    {
+      "id": "moreResponsibilities",
+      "text": "{n} more responsibilities|{n} more responsibility",
+      "note": "Fold-out under a card's responsibilities"
+    },
+    {
+      "id": "moreAchievements",
+      "text": "{n} more achievements|{n} more achievement",
+      "note": "Fold-out under a card's achievements"
+    },
+    {
+      "id": "moreLines",
+      "text": "{n} more responsibilities & achievements|{n} more responsibility or achievement",
+      "note": "Fold-out while searching"
+    },
+    {
+      "id": "moreSkills",
+      "text": "{n} more expertise & skills",
+      "note": "Fold-out in a skill list"
+    },
+    {
+      "id": "moreTools",
+      "text": "{n} more tools & technologies",
+      "note": "Fold-out in a tool list"
+    },
+    {
+      "id": "moreCategories",
+      "text": "{n} more categories with {x}|{n} more category with {x}",
+      "note": "Fold-out; {x} = e.g. 20 more tools & technologies"
+    },
+    {
+      "id": "moreHobbies",
+      "text": "{n} more hobbies|{n} more hobby",
+      "note": "Fold-out in Hobbies"
+    },
+    {
+      "id": "showLess",
+      "text": "Show less",
+      "note": "Closes a fold-out"
+    },
+    {
+      "id": "byCategory",
+      "text": "By category",
+      "note": "Toggle on a card's skill or tool list"
+    },
+    {
+      "id": "allSkills",
+      "text": "All skills",
+      "note": "Toggle on a card's skill list, when open"
+    },
+    {
+      "id": "allTools",
+      "text": "All tools",
+      "note": "Toggle on a card's tool list, when open"
+    },
+    {
+      "id": "aboutOrg",
+      "text": "About {x}",
+      "note": "Screen readers: a company's info pop-up"
+    },
+    {
+      "id": "orgLogo",
+      "text": "{x} logo",
+      "note": "Image description"
+    },
+    {
+      "id": "siteNewTab",
+      "text": "{x} (opens in a new tab)",
+      "note": "Tooltip on a website link"
+    },
+    {
+      "id": "orgWebsite",
+      "text": "{x} website (opens in a new tab)",
+      "note": "Screen readers: a company's website link"
+    },
+    {
+      "id": "orgLinkedin",
+      "text": "{x} on LinkedIn (opens in a new tab)",
+      "note": "Screen readers: a company's LinkedIn link"
+    },
+    {
+      "id": "linkedinNewTab",
+      "text": "LinkedIn (opens in a new tab)",
+      "note": "Tooltip on a LinkedIn link"
+    },
+    {
+      "id": "lastUpdated",
+      "text": "Last updated {x}",
+      "note": "Footer, PDF footer and privacy page; {x} = the date"
+    },
+    {
+      "id": "privacy",
+      "text": "Privacy",
+      "note": "Footer link and page title"
+    },
+    {
+      "id": "contact",
+      "text": "Contact",
+      "note": "Footer link and page title"
+    },
+    {
+      "id": "getInTouch",
+      "text": "Get in touch",
+      "note": "Phone menu: the label above Contact and LinkedIn"
+    },
+    {
+      "id": "notFoundKicker",
+      "text": "Error 404",
+      "note": "Small label above the heading of the error page"
+    },
+    {
+      "id": "notFound",
+      "text": "Page not found",
+      "note": "Heading and tab title of the error page"
+    },
+    {
+      "id": "notFoundDescription",
+      "text": "This page doesn't exist on Richárd Ládi's website.",
+      "note": "Search-engine description of the error page"
+    },
+    {
+      "id": "notFoundText",
+      "text": "The address may be mistyped, or the page has moved. Everything on this site is part of the CV.",
+      "note": "Text on the error page"
+    },
+    {
+      "id": "notFoundHome",
+      "text": "Go to the full CV",
+      "note": "Button on the error page"
+    },
+    {
+      "id": "notFoundPositions",
+      "text": "Or see the CV highlighted for a position:",
+      "note": "On the error page, before the list of positions"
+    },
+    {
+      "id": "backToCv",
+      "text": "Back to the CV",
+      "note": "Link at the top of the contact and privacy pages, after a ← arrow"
+    },
+    {
+      "id": "seeDetails",
+      "text": "See details on my website",
+      "note": "PDF: link to the role's card"
+    },
+    {
+      "id": "continued",
+      "text": "(continued)",
+      "note": "PDF: a role running onto the next page"
+    },
+    {
+      "id": "pageOf",
+      "text": "Page {n} of {x}",
+      "note": "PDF footer"
+    },
+    {
+      "id": "contactDescription",
+      "text": "Send Richárd Ládi a message.",
+      "note": "Contact page description for search engines"
+    },
+    {
+      "id": "contactIntro",
+      "text": "Send me a message and I'll get back to you by email. For recruiters: mentioning the role and company helps.",
+      "note": "Contact page intro"
+    },
+    {
+      "id": "contactUnavailable",
+      "text": "The contact form isn't available yet. In the meantime, please reach me on LinkedIn.",
+      "note": "Contact page, before the Worker is set up"
+    },
+    {
+      "id": "contactNoScript",
+      "text": "The form needs JavaScript for its spam check. Please reach me on LinkedIn instead.",
+      "note": "Contact page without JavaScript"
+    },
+    {
+      "id": "fieldName",
+      "text": "Name",
+      "note": "Contact form field"
+    },
+    {
+      "id": "fieldEmail",
+      "text": "Email",
+      "note": "Contact form field"
+    },
+    {
+      "id": "fieldMessage",
+      "text": "Message",
+      "note": "Contact form field"
+    },
+    {
+      "id": "sendButton",
+      "text": "Send message",
+      "note": "Contact form button"
+    },
+    {
+      "id": "sending",
+      "text": "Sending…",
+      "note": "Contact form button while sending"
+    },
+    {
+      "id": "contactFine",
+      "text": "Your name, email and message are only used to reply to you. See <a href=\"{x}\">Privacy</a>.",
+      "note": "Under the contact form; {x} = the privacy page"
+    },
+    {
+      "id": "contactSent",
+      "text": "Thank you, your message has been sent. I will reply by email.",
+      "note": "Contact form: sent"
+    },
+    {
+      "id": "contactInvalid",
+      "text": "Please check the fields: a name, a valid email and a message of at least 10 characters.",
+      "note": "Contact form: invalid fields"
+    },
+    {
+      "id": "contactCaptcha",
+      "text": "The spam check did not pass. Please wait for it to finish, or reload the page and try again.",
+      "note": "Contact form: Turnstile failed"
+    },
+    {
+      "id": "contactSendError",
+      "text": "The message could not be sent just now. Please try again later, or reach me on LinkedIn.",
+      "note": "Contact form: sending failed"
+    },
+    {
+      "id": "contactNetwork",
+      "text": "The message could not be sent: no connection to the server. Please try again.",
+      "note": "Contact form: offline"
+    },
+    {
+      "id": "privacyDescription",
+      "text": "How ladiric.me handles your data.",
+      "note": "Privacy page description for search engines"
+    },
+    {
+      "id": "privacyIntro",
+      "text": "This is the personal CV site of Richárd Ládi, Stockholm, Sweden, who is responsible for the data described here. The site sets <strong>no cookies</strong> and shows no ads.",
+      "note": "Privacy page"
+    },
+    {
+      "id": "privacyStatsTitle",
+      "text": "Visit statistics",
+      "note": "Privacy page heading"
+    },
+    {
+      "id": "privacyStats",
+      "text": "To see how the site is used, it counts visits with Cloudflare Web Analytics and its own counter on Cloudflare (<a href=\"https://www.cloudflare.com/privacypolicy/\">privacy policy</a>). Neither uses cookies or stores anything on your device. They record the pages viewed, the referring site, your browser, operating system, device type and country, and some actions on the page: CV downloads, clicks on outside links, opened cards and search terms. Your IP address and anything else that identifies you are not kept, and the figures are only seen in aggregate. They are kept for at most six months. The legal basis is a legitimate interest in understanding how the site is used (GDPR Art. 6(1)(f)).",
+      "note": "Privacy page"
+    },
+    {
+      "id": "privacyContactTitle",
+      "text": "Contact form",
+      "note": "Privacy page heading"
+    },
+    {
+      "id": "privacyContact",
+      "text": "When you send a message, your name, email address and message are passed through <a href=\"https://www.cloudflare.com/privacypolicy/\">Cloudflare</a> (which also runs the Turnstile spam check) and delivered to my inbox. Nothing is stored on the site. I use your details only to reply to you and keep the correspondence only as long as it is needed. The legal basis is taking steps at your request and a legitimate interest in answering (Art. 6(1)(b) and (f)).",
+      "note": "Privacy page"
+    },
+    {
+      "id": "privacyHostingTitle",
+      "text": "Hosting",
+      "note": "Privacy page heading"
+    },
+    {
+      "id": "privacyHosting",
+      "text": "The site is hosted on GitHub Pages. GitHub may log technical data such as IP addresses to deliver and protect the service; see <a href=\"https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement\">GitHub's privacy statement</a>.",
+      "note": "Privacy page"
+    },
+    {
+      "id": "privacyBrowserTitle",
+      "text": "Settings in your browser",
+      "note": "Privacy page heading"
+    },
+    {
+      "id": "privacyBrowser",
+      "text": "Your choice of language and of light or dark mode, and your reading position when you switch language or position, are kept in your browser's own storage so the site works as you set it. They never leave your device.",
+      "note": "Privacy page"
+    },
+    {
+      "id": "privacyRightsTitle",
+      "text": "Your rights",
+      "note": "Privacy page heading"
+    },
+    {
+      "id": "privacyRights",
+      "text": "You can ask what data I hold about you, and have it corrected or deleted, through the <a href=\"{x}\">contact form</a>. You can also complain to the Swedish Authority for Privacy Protection (<a href=\"https://www.imy.se\">IMY</a>).",
+      "note": "Privacy page; {x} = the contact page"
+    }
+  ]
+}

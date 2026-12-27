@@ -1,0 +1,258 @@
+---
+import Icon from './Icon.astro';
+import { localeOf, ui } from '../lib/cv';
+// A role's or study's tools: one alphabetical row of badges, opening into one row per Tools section category.
+interface Props {
+	groups: { group: string; icon?: string; items: { name: string; id: string; highlighted?: boolean }[] }[];
+	/** The small header above the list. */
+	label?: string;
+	/** What the list holds, for "All …" when it is open by category. */
+	noun?: string;
+	/** A position view is shown: only its badges show, the rest wait behind "N more". */
+	focus?: boolean;
+	lang: string;
+}
+const { groups, noun = 'tools', focus = false, lang } = Astro.props;
+const u = ui(lang);
+const label = Astro.props.label ?? u('tools');
+// Closed, the card shows every tool in one alphabetical row; opened, the same tools sorted into categories.
+const all = groups.flatMap((g) => g.items).sort((a, b) => a.name.localeCompare(b.name, localeOf(lang), { sensitivity: 'base' }));
+// In a position view the relevant badges come first and the rest wait behind "N more", like the card's lines.
+const relevant = focus ? all.filter((x) => x.highlighted) : all;
+const others = focus ? all.filter((x) => !x.highlighted) : [];
+// By category, filtered the same way; a category with nothing relevant hides until "N more categories".
+const off = (x: { highlighted?: boolean }) => focus && !x.highlighted;
+const hiddenGroups = groups.filter((g) => g.items.every(off)).length;
+// The list is named in full: "20 more expertise & skills", "3 more categories with 20 more expertise & skills".
+const badgesText = u(noun === 'skills' ? 'moreSkills' : 'moreTools', { n: others.length });
+// By category, the link ends the last category row shown; with categories folded it gets a line of its own.
+const lastShown = focus && hiddenGroups === 0 ? groups.map((g) => !g.items.every(off)).lastIndexOf(true) : -1;
+const moreText = (flat: boolean) => (flat || hiddenGroups === 0 ? badgesText : u('moreCategories', { n: hiddenGroups, x: badgesText }));
+---
+
+{
+	groups.length > 0 && (
+		<details class="tools">
+			<summary>
+				<span class="tools-label" data-tools-noun={noun}>{label}</span>
+				<span class="tools-toggle" aria-hidden="true">
+					<span class="when-closed">{u('byCategory')}</span>
+					<span class="when-open">{u(noun === 'skills' ? 'allSkills' : 'allTools')}</span>
+				</span>
+				<ul class="tools-flat">
+					{relevant.map((x) => (
+						<li data-pick={x.id}>{x.name}</li>
+					))}
+					{others.map((x) => (
+						<li data-pick={x.id} class="off-view tucked">{x.name}</li>
+					))}
+					{others.length > 0 && (
+						<li class="tools-more">
+							<button type="button" data-tools-more={moreText(true)} aria-expanded="false">
+								{moreText(true)}
+							</button>
+						</li>
+					)}
+				</ul>
+			</summary>
+			<dl class="role-tools">
+				{groups.map((g, i) => (
+					<div class:list={{ tucked: g.items.every(off) }}>
+						<dt>
+							<Icon name={g.icon} />
+							{g.group}
+						</dt>
+						<dd>
+							<ul>
+								{g.items.map((x) => (
+									<li data-pick={x.id} class:list={{ 'off-view': off(x), tucked: off(x) }}>{x.name}</li>
+								))}
+								{others.length > 0 && i === lastShown && (
+									<li class="tools-more">
+										<button type="button" data-tools-more={moreText(false)} aria-expanded="false">
+											{moreText(false)}
+										</button>
+									</li>
+								)}
+							</ul>
+						</dd>
+					</div>
+				))}
+			</dl>
+			{others.length > 0 && lastShown < 0 && (
+				<p class="tools-more by-category">
+					<button type="button" data-tools-more={moreText(false)} aria-expanded="false">
+						{moreText(false)}
+					</button>
+				</p>
+			)}
+		</details>
+	)
+}
+
+<script>
+	import { uiText } from '../lib/ui-client';
+	// "N more" shows a card's badges that are not relevant to the position; it does not open or close the list.
+	document.querySelectorAll<HTMLButtonElement>('[data-tools-more]').forEach((button) => {
+		button.addEventListener('click', (event) => {
+			event.preventDefault();
+			event.stopPropagation();
+			// One switch for the list in both its forms, so it stays the same when opened by category.
+			const list = button.closest('.tools')!;
+			const open = list.classList.toggle('show-all');
+			list.querySelectorAll<HTMLButtonElement>('[data-tools-more]').forEach((b) => {
+				b.setAttribute('aria-expanded', String(open));
+				b.textContent = open ? uiText('showLess') : b.dataset.toolsMore!;
+			});
+		});
+	});
+</script>
+
+<style>
+	/* Same look as the card's other small headers. */
+	.tools {
+		margin-top: 1.1rem;
+	}
+
+	summary {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		column-gap: 0.75rem;
+		cursor: pointer;
+		list-style: none;
+	}
+
+	summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.tools-toggle {
+		font-size: 0.8rem;
+		color: var(--link);
+	}
+
+	.tools-toggle::after {
+		content: ' ▸';
+	}
+
+	.tools[open] .tools-toggle::after {
+		content: ' ▾';
+	}
+
+	summary:hover .tools-toggle,
+	summary:focus-visible .tools-toggle {
+		text-decoration: underline;
+	}
+
+	.tools:not([open]) .when-open,
+	.tools[open] .when-closed,
+	.tools[open] .tools-flat {
+		display: none;
+	}
+
+	.tools-flat {
+		flex-basis: 100%;
+		margin-top: 0.4rem;
+	}
+
+	.tools-label {
+		margin: 0;
+		font-family: var(--font-mono);
+		font-weight: 400;
+		font-size: 0.75rem;
+		text-transform: uppercase;
+		letter-spacing: 0.1em;
+		color: var(--muted);
+	}
+
+	.role-tools {
+		display: grid;
+		gap: 0.5rem;
+		margin: 0.5rem 0 0;
+	}
+
+	.role-tools > div {
+		display: grid;
+		grid-template-columns: 11rem 1fr;
+		align-items: baseline;
+		gap: 0.75rem;
+	}
+
+	.role-tools dt {
+		color: var(--muted);
+		font-size: 0.85rem;
+	}
+
+	.role-tools dt :global(.icon) {
+		margin-right: 0.35rem;
+	}
+
+	.role-tools dd {
+		margin: 0;
+	}
+
+	ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	li {
+		border: 1px solid var(--line);
+		background: var(--surface);
+		color: var(--fg);
+		border-radius: 999px;
+		padding: 0.25rem 0.8rem;
+		font-size: 0.9rem;
+	}
+
+	@media (max-width: 40rem) {
+		.role-tools > div {
+			grid-template-columns: 1fr;
+			gap: 0.3rem;
+		}
+	}
+
+	/* In a position view, badges that do not belong to it step back, like the dimmed cards. */
+	li.off-view {
+		border-style: dashed;
+		color: var(--muted);
+	}
+
+	/* Not relevant to the position: hidden until "N more", and always shown while searching. */
+	:global(body:not(.is-searching)) .tools:not(.show-all) .tucked {
+		display: none;
+	}
+
+	:global(body.is-searching) .tools-more {
+		display: none;
+	}
+
+	.tools-more.by-category {
+		margin: 0.4rem 0 0;
+	}
+
+	li.tools-more {
+		border: 0;
+		padding: 0;
+		background: none;
+	}
+
+	.tools-more button {
+		border: 0;
+		background: none;
+		padding: 0.15rem 0.3rem;
+		font: inherit;
+		font-size: 0.85rem;
+		color: var(--link);
+		cursor: pointer;
+	}
+
+	.tools-more button:hover {
+		text-decoration: underline;
+	}
+</style>

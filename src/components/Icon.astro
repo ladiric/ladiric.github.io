@@ -1,0 +1,25 @@
+---
+// A small neutral icon in the text colour, sized to the text around it. Decorative: screen readers skip it.
+import { iconSvg } from '../lib/icons';
+interface Props {
+	name?: string;
+}
+const svg = iconSvg(Astro.props.name);
+---
+
+{svg && <span class="icon" aria-hidden="true" set:html={svg} />}
+
+<style>
+	.icon {
+		display: inline-flex;
+		flex: none;
+		width: 1.05em;
+		height: 1.05em;
+		vertical-align: -0.15em;
+	}
+
+	.icon :global(svg) {
+		width: 100%;
+		height: 100%;
+	}
+</style>

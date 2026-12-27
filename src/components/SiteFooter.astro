@@ -1,0 +1,164 @@
+---
+// The footer of every page (the CV, contact, privacy): the copyright on the left; on the right the contact
+// form · LinkedIn, then Privacy, each with its icon. (The last update is shown in the CV page's profile card.) Fixed to the bottom of the window: the page
+// scrolls behind it and fades out as it reaches it, like under the toolbar at the top. A page leaves room for
+// it at its end (--footer-h plus the fade).
+import Icon from './Icon.astro';
+import LinkedinIcon from '../icons/linkedin.svg';
+import { pagePath, profileFor, ui, views } from '../lib/cv';
+
+interface Props {
+	lang: string;
+}
+const { lang } = Astro.props;
+const u = ui(lang);
+const p = profileFor(views[0], lang);
+---
+
+<footer class="site-footer">
+	<div class="footer-inner">
+		<p class="copy">© <span data-current-year>{new Date().getFullYear()}</span> {p.name}</p>
+		<span class="footer-links">
+			<a class="text-link" href={pagePath('/contact/', lang)} title={u('sendMessage')} data-event="contact-open">
+				<Icon name="message-square" />{u('contact')}
+			</a>
+			{
+				p.linkedin && (
+					<>
+						<span class="dot" aria-hidden="true">·</span>
+						<a class="text-link" href={p.linkedin} target="_blank" rel="noopener" title={u('linkedinNewTab')}>
+							<LinkedinIcon class="icon" width={16} height={16} aria-hidden="true" />LinkedIn
+						</a>
+					</>
+				)
+			}
+			<a class="text-link privacy" href={pagePath('/privacy/', lang)}><Icon name="shield-check" />{u('privacy')}</a>
+		</span>
+	</div>
+</footer>
+<script is:inline>
+	// The year comes from the visitor's clock, so it stays current without a rebuild.
+	document.querySelectorAll('[data-current-year]').forEach((el) => (el.textContent = String(new Date().getFullYear())));
+</script>
+
+<style>
+	/* One slim row, as wide as the page's content: 64rem, 86rem on wide screens, so on the CV page the LinkedIn
+	   icon sits right under the year rail. */
+	.site-footer {
+		position: fixed;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		z-index: 5;
+		/* A tall fade: content is fully gone a little before it reaches the footer line. The fade lets clicks
+		   through. */
+		padding: 4.5rem 1.5rem 0;
+		pointer-events: none;
+	}
+
+	/* Under the footer the fade is the plain page colour, so the dots fade out too. */
+	.site-footer::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background: var(--bg);
+		mask-image: linear-gradient(transparent, #000 3.5rem);
+		pointer-events: none;
+	}
+
+	.footer-inner {
+		pointer-events: auto;
+		max-width: 64rem;
+		margin: 0 auto;
+		border-top: 1px solid var(--line);
+		padding: 0.6rem 0;
+		/* Copyright left; contact, LinkedIn and Privacy right. */
+		display: grid;
+		grid-template-columns: 1fr auto;
+		align-items: center;
+		gap: 1rem;
+	}
+
+	@media (min-width: 75rem) {
+		.footer-inner {
+			max-width: 86rem;
+		}
+	}
+
+	.copy,
+	.text-link,
+	.dot {
+		margin: 0;
+		color: var(--muted);
+		font-size: 0.85rem;
+	}
+
+	.copy {
+		white-space: nowrap;
+	}
+
+	/* Contact form · LinkedIn | Privacy, each with its icon, flush right where the CV page's year rail ends. */
+	.footer-links {
+		display: flex;
+		align-items: center;
+		justify-self: end;
+	}
+
+	.text-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		min-height: 2.25rem;
+		text-decoration: none;
+		white-space: nowrap;
+	}
+
+	.text-link:hover {
+		color: var(--link);
+	}
+
+	.text-link :global(.icon) {
+		width: 16px;
+		height: 16px;
+		flex: none;
+	}
+
+	.dot {
+		margin: 0 0.6rem;
+	}
+
+	.privacy {
+		margin-left: 0.85rem;
+		padding-left: 0.85rem;
+		border-left: 1px solid var(--line);
+		min-height: 1.1rem;
+	}
+
+	/* On a phone the footer sits at the end of the page, so the screen's whole height goes to the content. */
+	@media (max-width: 40rem) {
+		.site-footer {
+			/* In the page's flow (positioned, so its fade can sit behind it). */
+			position: relative;
+			/* Room for the fade above the line, where the dot pattern fades out as on wider screens. */
+			padding-top: 3.5rem;
+		}
+
+		/* Only the copyright: contact, LinkedIn and Privacy are in the CV page's menu. */
+		.footer-inner {
+			grid-template-columns: 1fr;
+			padding: 0.9rem 0;
+		}
+
+		.footer-links {
+			display: none;
+		}
+	}
+
+	@media (max-width: 36rem) {
+		.site-footer {
+			padding-left: 1rem;
+			padding-right: 1rem;
+		}
+	}
+</style>

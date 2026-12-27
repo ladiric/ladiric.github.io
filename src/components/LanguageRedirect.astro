@@ -1,0 +1,39 @@
+---
+// A page without a language in its address (/, /plm-manager/): it sends the visitor on to the same page in their
+// language: the one they chose before on this site, otherwise the first of their browser's languages the site
+// has, otherwise English. Without JavaScript it goes to English. Search engines are pointed at the language pages.
+import { defaultLanguage, languages } from '../lib/cv';
+
+interface Props {
+	/** The page's address without a language, e.g. /plm-manager/. */
+	path: string;
+	title: string;
+}
+const { path, title } = Astro.props;
+const fallback = `/${defaultLanguage}${path}`;
+const script = `(() => {
+	const langs = ${JSON.stringify(languages)};
+	let lang;
+	try { lang = localStorage.getItem('lang'); } catch {}
+	if (!langs.includes(lang)) lang = (navigator.languages || [navigator.language]).map((l) => String(l).slice(0, 2).toLowerCase()).find((l) => langs.includes(l)) || ${JSON.stringify(defaultLanguage)};
+	location.replace('/' + lang + ${JSON.stringify(path)} + location.search + location.hash);
+})();`;
+---
+
+<!doctype html>
+<html lang={defaultLanguage}>
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="robots" content="noindex, follow" />
+		<title>{title}</title>
+		<link rel="canonical" href={new URL(fallback, Astro.site)} />
+		{languages.map((l) => <link rel="alternate" hreflang={l} href={new URL(`/${l}${path}`, Astro.site)} />)}
+		<link rel="alternate" hreflang="x-default" href={new URL(path, Astro.site)} />
+		<script is:inline set:html={script} />
+		<noscript><meta http-equiv="refresh" content={`0; url=${fallback}`} /></noscript>
+	</head>
+	<body>
+		<p><a href={fallback}>{title}</a></p>
+	</body>
+</html>

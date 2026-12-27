@@ -1,0 +1,78 @@
+---
+// The error page for any address that doesn't exist (GitHub Pages serves it as 404.html), in the site's frame:
+// a way back to the full CV and to each position's version of it. Kept out of search engines.
+import SimplePage from '../components/SimplePage.astro';
+import { defaultLanguage, resolve, ui, viewPath, views } from '../lib/cv';
+
+const lang = defaultLanguage;
+const u = ui(lang);
+const positions = views.filter((v) => v.path !== '/');
+---
+
+<SimplePage title={u('notFound')} kicker={u('notFoundKicker')} description={u('notFoundDescription')} lang={lang} page="/404/" noindex>
+	<p>{u('notFoundText')}</p>
+	<p><a class="home" href={viewPath(views[0], lang)}>{u('notFoundHome')}</a></p>
+	{
+		positions.length > 0 && (
+			<>
+				<p class="lead">{u('notFoundPositions')}</p>
+				<ul class="positions">
+					{positions.map((v) => (
+						<li>
+							<a class="pos" href={viewPath(v, lang)}>{resolve(v.label, lang)}</a>
+						</li>
+					))}
+				</ul>
+			</>
+		)
+	}
+</SimplePage>
+
+<style>
+	/* The site's main button, like "Send message" on the contact page. (Doubled class: stronger than the
+	   card's own link style.) */
+	.home.home {
+		display: inline-block;
+		margin-top: 0.5rem;
+		font-weight: 600;
+		color: var(--on-blue);
+		background: var(--blue);
+		border-radius: 999px;
+		padding: 0.6rem 1.4rem;
+		text-decoration: none;
+	}
+
+	.home.home:hover {
+		filter: brightness(1.08);
+	}
+
+	.lead {
+		margin-top: 1.75rem;
+		color: var(--muted);
+	}
+
+	/* The positions as pills, like the position chips in the CV's profile card. */
+	.positions {
+		list-style: none;
+		margin: 0.5rem 0 0;
+		padding: 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+
+	.positions a.pos {
+		display: inline-block;
+		padding: 0.35rem 0.9rem;
+		border: 1px solid var(--line);
+		border-radius: 999px;
+		background: var(--surface);
+		color: var(--link);
+		text-decoration: none;
+		font-size: 0.95rem;
+	}
+
+	.positions a.pos:hover {
+		border-color: var(--link);
+	}
+</style>

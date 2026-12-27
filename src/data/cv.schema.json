@@ -1,0 +1,1180 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ladiric.me/cv.schema.json",
+  "title": "CvDocument",
+  "description": "The master record of Richárd Ládi's career. One file; the website and the desktop app both read it. Rules that JSON Schema cannot express (every TagRef names a tag, every companyId names a company, and so on) are checked by the site build in src/lib/cv.ts.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "meta",
+    "identity",
+    "summaries",
+    "companies",
+    "roles",
+    "education",
+    "tags",
+    "views"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Path to this schema, so editors can validate the file."
+    },
+    "schemaVersion": {
+      "const": 2
+    },
+    "meta": {
+      "$ref": "#/$defs/Meta"
+    },
+    "identity": {
+      "$ref": "#/$defs/Identity"
+    },
+    "summaries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/Summary"
+      }
+    },
+    "companies": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Company"
+      }
+    },
+    "roles": {
+      "type": "array",
+      "description": "Newest first.",
+      "items": {
+        "$ref": "#/$defs/Role"
+      }
+    },
+    "education": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Education"
+      }
+    },
+    "languages": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/LanguageSkill"
+      }
+    },
+    "expertiseGroups": {
+      "type": "array",
+      "description": "The Expertise section: skills (tags) gathered into named groups, in display order.",
+      "items": {
+        "$ref": "#/$defs/ExpertiseGroup"
+      }
+    },
+    "skillGroups": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/SkillGroup"
+      }
+    },
+    "trainings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Training"
+      }
+    },
+    "interests": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Interest"
+      }
+    },
+    "tags": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/Tag"
+      }
+    },
+    "views": {
+      "type": "array",
+      "minItems": 1,
+      "description": "In navigation order.",
+      "items": {
+        "$ref": "#/$defs/View"
+      }
+    },
+    "interface": {
+      "type": "array",
+      "description": "The site's own texts (headings, buttons, labels), in every language.",
+      "items": {
+        "$ref": "#/$defs/InterfaceText"
+      }
+    }
+  },
+  "$defs": {
+    "Id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Unique within its list and never renamed once used: kebab-case, or a generated UUID (the editor makes one for each new item)."
+    },
+    "LanguageCode": {
+      "type": "string",
+      "pattern": "^[a-z]{2}$"
+    },
+    "LocalizedText": {
+      "description": "A text in the site's languages: a plain string while only English is written, or one text per language ({\"en\": …, \"hu\": …}). A language left out shows the English text. The languages are those in meta.languages; the editor shows them side by side.",
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/LanguageCode"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          },
+          "required": [
+            "en"
+          ]
+        }
+      ]
+    },
+    "YearMonth": {
+      "type": "string",
+      "pattern": "^[0-9]{4}(-(0[1-9]|1[0-2]))?$",
+      "description": "YYYY-MM, or YYYY when the month is unknown."
+    },
+    "Visibility": {
+      "enum": [
+        "public",
+        "private"
+      ],
+      "description": "Private items stay in this file and never reach the website."
+    },
+    "TagRef": {
+      "$ref": "#/$defs/Id",
+      "description": "The id of an entry in tags[]."
+    },
+    "TagRefs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/TagRef"
+      }
+    },
+    "VariantKey": {
+      "enum": [
+        "short",
+        "people_focus",
+        "pl_focus",
+        "technical"
+      ]
+    },
+    "Meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "updated",
+        "defaultLanguage",
+        "languages"
+      ],
+      "properties": {
+        "updated": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "defaultLanguage": {
+          "$ref": "#/$defs/LanguageCode",
+          "description": "The language you write in. Everything else is translated from it."
+        },
+        "languages": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/LanguageCode"
+          },
+          "description": "Languages the site is built in, in switcher order."
+        },
+        "doNotTranslate": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Terms kept exactly as written in every language."
+        }
+      }
+    },
+    "Identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "headline",
+        "location"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/LocalizedText",
+          "description": "Name as written in each language (Hungarian puts the family name first)."
+        },
+        "headline": {
+          "$ref": "#/$defs/LocalizedText"
+        },
+        "location": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "country"
+          ],
+          "properties": {
+            "city": {
+              "$ref": "#/$defs/LocalizedText"
+            },
+            "country": {
+              "$ref": "#/$defs/LocalizedText"
+            },
+            "cityVisibility": {
+              "$ref": "#/$defs/Visibility",
+              "description": "Default public. Private shows the country only."
+            }
+          }
+        },
+        "contacts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Contact"
+          }
+        }
+      }
+    },
+    "Contact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "value",
+        "visibility"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "email",
+            "phone",
+            "linkedin",
+            "github",
+            "website"
+          ]
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string"
+        },
+        "visibility": {
+          "$ref": "#/$defs/Visibility",
+          "description": "Required, so a phone number is never public by accident."
+        }
+      }
+    },
+    "Summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "text"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "text": {
+          "$ref": "#/$defs/LocalizedText"
+        },
+        "visibility": {
+          "$ref": "#/$defs/Visibility"
+        }
+      }
+    },
+    "Company": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "name"
+          ]
+        },
+        {
+          "required": [
+            "publicName"
+          ]
+        }
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "kind": {
+          "enum": [
+            "employer",
+            "client"
+          ],
+          "description": "Default employer. A client is a company you worked for through a consultancy, on an assignment."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The real name. Leave it out for a client that must stay unnamed, and give publicName instead."
+        },
+        "publicName": {
+          "$ref": "#/$defs/LocalizedText",
+          "description": "What the site shows instead of the name, for a client that must stay unnamed, for example \"A global industrial manufacturer\". When set, the site never shows name."
+        },
+        "industry": {
+          "type": "string",
+          "description": "For example \"Industrial manufacturing\"."
+        },
+        "website": {
+          "type": "string",
+          "pattern": "^https://",
+          "description": "Linked from an icon in the popup on its name. A subsidiary without one uses its group's. Never on a client kept unnamed."
+        },
+        "linkedin": {
+          "type": "string",
+          "pattern": "^https://www\\.linkedin\\.com/",
+          "description": "The company's LinkedIn page, linked from an icon in the popup on its name. A subsidiary without one uses its group's. Never on a client kept unnamed."
+        },
+        "logo": {
+          "type": "string",
+          "pattern": "^/logos/[a-z0-9-]+\\.(svg|png|webp)$",
+          "description": "Logo file in public/logos/, shown at the top of the popup on its name, e.g. /logos/newcore.svg."
+        },
+        "context": {
+          "$ref": "#/$defs/LocalizedText",
+          "description": "One line for readers who don't know the company."
+        },
+        "groupId": {
+          "$ref": "#/$defs/Id",
+          "description": "Parent company."
+        },
+        "location": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "visibility": {
+          "$ref": "#/$defs/Visibility"
+        }
+      }
+    },
+    "Role": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "companyId",
+        "title",
+        "location",
+        "start",
+        "end"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "companyId": {
+          "$ref": "#/$defs/Id"
+        },
+        "kind": {
+          "enum": [
+            "employment",
+            "internship",
+            "volunteering",
+            "freelance"
+          ],
+          "description": "Default employment."
+        },
+        "educationId": {
+          "$ref": "#/$defs/Id",
+          "description": "The qualification this role was part of, such as a mandatory industry practice. Shown under that qualification in Education."
+        },
+        "title": {
+          "$ref": "#/$defs/LocalizedText"
+        },
+        "location": {
+          "$ref": "#/$defs/LocalizedText"
+        },
+        "start": {
+          "$ref": "#/$defs/YearMonth"
+        },
+        "end": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/YearMonth"
+            },
+            {
+              "const": "present"
+            }
+          ]
+        },
+        "summary": {
+          "$ref": "#/$defs/LocalizedText",
+          "description": "What the position is, in one or two sentences. Shown at the top of the open card."
+        },
+        "responsibilities": {
+          "type": "array",
+          "description": "What the position is accountable for, one item each, ordered by priority. Shown as Key responsibilities, between the description and the achievements.",
+          "items": {
+            "$ref": "#/$defs/Responsibility"
+          }
+        },
+        "periods": {
+          "type": "array",
+          "minItems": 2,
+          "description": "For a role held in separate stretches (seasonal volunteering, say): each stretch, oldest first, all within start and end.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "start",
+              "end"
+            ],
+            "properties": {
+              "start": {
+                "$ref": "#/$defs/YearMonth"
+              },
+              "end": {
+                "$ref": "#/$defs/YearMonth"
+              }
+            }
+          }
+        },
+        "detail": {
+          "enum": [
+            "full",
+            "brief"
+          ],
+          "description": "Default full. Brief shows one line."
+        },
+        "parallelWith": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Id"
+          }
+        },
+        "situation": {
+          "enum": [
+            "growth",
+            "transformation",
+            "integration",
+            "steady-state"
+          ]
+        },
+        "tools": {
+          "type": "array",
+          "uniqueItems": true,
+          "description": "Tools used throughout the role, shown on its card under the Tools section categories; a tool used for one line only goes on that line instead. Each must name a tool in the Tools section (skillGroups); text in brackets may differ, e.g. Microsoft Office (Excel, Word, PowerPoint).",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "showExpertise": {
+          "type": "boolean",
+          "description": "Show the Expertise list (the skills tagged on the role and its lines) on the card. Default true."
+        },
+        "showTools": {
+          "type": "boolean",
+          "description": "Show the Tools and technologies list on the card. Default true."
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "tags": {
+          "$ref": "#/$defs/TagRefs"
+        },
+        "achievements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Achievement"
+          }
+        },
+        "assignments": {
+          "type": "array",
+          "description": "Client assignments held within this role, newest first: for consulting, each client project and what you did on it.",
+          "items": {
+            "$ref": "#/$defs/Assignment"
+          }
+        },
+        "visibility": {
+          "$ref": "#/$defs/Visibility"
+        }
+      }
+    },
+    "Assignment": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "One client project inside a consulting role. Several can run at the same time.",
+      "required": [
+        "id",
+        "clientId",
+        "project",
+        "role",
+        "start",
+        "end"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "clientId": {
+          "$ref": "#/$defs/Id",
+          "description": "A company with kind \"client\"."
+        },
+        "project": {
+          "$ref": "#/$defs/LocalizedText",
+          "description": "The project, for example \"Virtual desktops for external designers\"."
+        },
+        "role": {
+          "$ref": "#/$defs/LocalizedText",
+          "description": "Your role on it, for example \"Business–IT project manager\"."
+        },
+        "location": {
+          "$ref": "#/$defs/LocalizedText",
+          "description": "Where the client work happened, if different from the role."
+        },
+        "start": {
+          "$ref": "#/$defs/YearMonth"
+        },
+        "end": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/YearMonth"
+            },
+            {
+              "const": "present"
+            }
+          ]
+        },
+        "summary": {
+          "$ref": "#/$defs/LocalizedText",
+          "description": "One or two sentences on the assignment."
+        },
+        "roleSummary": {
+          "$ref": "#/$defs/LocalizedText",
+          "description": "Optional. Your role on this assignment, in one or two sentences. Shown as Role description."
+        },
+        "responsibilities": {
+          "type": "array",
+          "description": "Optional. What you were accountable for on this assignment, ordered by priority. Shown as Key responsibilities.",
+          "items": {
+            "$ref": "#/$defs/Responsibility"
+          }
+        },
+        "scope": {
+          "$ref": "#/$defs/Scope"
+        },
+        "tags": {
+          "$ref": "#/$defs/TagRefs"
+        },
+        "tools": {
+          "type": "array",
+          "uniqueItems": true,
+          "description": "Tools used throughout this assignment, by their Tools section name.",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "achievements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Achievement"
+          }
+        },
+        "constraints": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Rules for how to write about it, for example \"Keep the client unnamed\". Never shown."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Private notes. Never shown."
+        },
+        "visibility": {
+          "$ref": "#/$defs/Visibility"
+        }
+      }
+    },
+    "Scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "headcount": {
+          "type": "string"
+        },
+        "directReports": {
+          "type": "string"
+        },
+        "geography": {
+          "type": "string"
+        },
+        "budget": {
+          "type": "string"
+        }
+      }
+    },
+    "Responsibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "One thing a role was accountable for. Tagged on its own, like an achievement, so it counts towards the views and the role's tag list.",
+      "required": [
+        "id",
+        "text",
+        "priority"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "text": {
+          "$ref": "#/$defs/LocalizedText"
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "1 = most important within its role. Listed in this order, those matching the view first."
+        },
+        "tags": {
+          "$ref": "#/$defs/TagRefs",
+          "description": "Own tags only; nothing is inherited from the role."
+        },
+        "tools": {
+          "type": "array",
+          "uniqueItems": true,
+          "description": "Tools used for this item specifically, by their Tools section name. They show on the role card with the role's own tools, and the #tool search finds this line.",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "visibility": {
+          "$ref": "#/$defs/Visibility"
+        }
+      }
+    },
+    "Achievement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "text",
+        "tags",
+        "priority"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "text": {
+          "$ref": "#/$defs/LocalizedText"
+        },
+        "variants": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/VariantKey"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/LocalizedText"
+          }
+        },
+        "metric": {
+          "$ref": "#/$defs/Metric"
+        },
+        "tags": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/TagRefs"
+            },
+            {
+              "minItems": 1
+            }
+          ],
+          "description": "Own tags only; nothing is inherited from the role."
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "1 = most important within its role."
+        },
+        "tools": {
+          "type": "array",
+          "uniqueItems": true,
+          "description": "Tools used for this item specifically, by their Tools section name. They show on the role card with the role's own tools, and the #tool search finds this line.",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "constraints": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Wording rules for any rewrite or translation."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Working notes. Never published."
+        },
+        "visibility": {
+          "$ref": "#/$defs/Visibility"
+        }
+      }
+    },
+    "Metric": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "unit"
+      ],
+      "properties": {
+        "value": {
+          "type": [
+            "string",
+            "number"
+          ]
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "delta": {
+          "type": "string"
+        },
+        "timeframe": {
+          "type": "string"
+        }
+      }
+    },
+    "Education": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "institution",
+        "qualification",
+        "year"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "institution": {
+          "$ref": "#/$defs/LocalizedText"
+        },
+        "qualification": {
+          "$ref": "#/$defs/LocalizedText"
+        },
+        "icon": {
+          "$ref": "#/$defs/Icon"
+        },
+        "start": {
+          "$ref": "#/$defs/YearMonth",
+          "description": "When the studies began. Optional; with it, the timeline shows the whole span."
+        },
+        "year": {
+          "$ref": "#/$defs/YearMonth",
+          "description": "Graduation: a year, or year and month."
+        },
+        "location": {
+          "$ref": "#/$defs/LocalizedText"
+        },
+        "website": {
+          "type": "string",
+          "pattern": "^https://",
+          "description": "The institution's website, linked from an icon in the popup on its name."
+        },
+        "linkedin": {
+          "type": "string",
+          "pattern": "^https://www\\.linkedin\\.com/",
+          "description": "The institution's LinkedIn page, linked from an icon in the popup on its name."
+        },
+        "logo": {
+          "type": "string",
+          "pattern": "^/logos/[a-z0-9-]+\\.(svg|png|webp)$",
+          "description": "Logo file in public/logos/, shown at the top of the popup on its name, e.g. /logos/newcore.svg."
+        },
+        "context": {
+          "$ref": "#/$defs/LocalizedText",
+          "description": "A sentence or two on the institution, shown in a popup on its name."
+        },
+        "note": {
+          "$ref": "#/$defs/LocalizedText",
+          "description": "The description of the studies, shown when the card opens."
+        },
+        "thesis": {
+          "$ref": "#/$defs/LocalizedText",
+          "description": "The thesis, shown in its own section under the description."
+        },
+        "subjects": {
+          "type": "array",
+          "description": "Key subjects, shown as badges under the description.",
+          "items": {
+            "$ref": "#/$defs/LocalizedText"
+          }
+        },
+        "tools": {
+          "type": "array",
+          "uniqueItems": true,
+          "description": "Tools and technologies used in the studies, by their Tools section name (text in brackets may differ).",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "tags": {
+          "$ref": "#/$defs/TagRefs"
+        },
+        "visibility": {
+          "$ref": "#/$defs/Visibility"
+        }
+      }
+    },
+    "LanguageSkill": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "language",
+        "level"
+      ],
+      "properties": {
+        "language": {
+          "$ref": "#/$defs/LocalizedText"
+        },
+        "icon": {
+          "$ref": "#/$defs/Icon"
+        },
+        "level": {
+          "$ref": "#/$defs/LocalizedText",
+          "description": "Shown text."
+        },
+        "levels": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "scale",
+              "code"
+            ],
+            "properties": {
+              "scale": {
+                "enum": [
+                  "ILR",
+                  "CEFR"
+                ]
+              },
+              "code": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "description": "The site shows CEFR first."
+        },
+        "visibility": {
+          "$ref": "#/$defs/Visibility"
+        }
+      }
+    },
+    "Icon": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "A neutral icon by its Lucide name (lucide.dev), stored as src/icons/lucide/<name>.svg."
+    },
+    "ExpertiseGroup": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "A named group of skills. A skill is a tag: it is learned or shown wherever responsibilities, achievements and other items carry it.",
+      "required": [
+        "id",
+        "name",
+        "skills"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "name": {
+          "$ref": "#/$defs/LocalizedText"
+        },
+        "icon": {
+          "$ref": "#/$defs/Icon"
+        },
+        "skills": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/TagRefs"
+            },
+            {
+              "minItems": 1
+            }
+          ],
+          "description": "In display order. A skill can sit in more than one group."
+        },
+        "visibility": {
+          "$ref": "#/$defs/Visibility"
+        }
+      }
+    },
+    "SkillGroup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "items"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "name": {
+          "$ref": "#/$defs/LocalizedText"
+        },
+        "icon": {
+          "$ref": "#/$defs/Icon"
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "tags": {
+                "$ref": "#/$defs/TagRefs"
+              }
+            }
+          }
+        },
+        "tags": {
+          "$ref": "#/$defs/TagRefs"
+        }
+      }
+    },
+    "Training": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "name": {
+          "$ref": "#/$defs/LocalizedText"
+        },
+        "provider": {
+          "type": "string"
+        },
+        "year": {
+          "$ref": "#/$defs/YearMonth"
+        },
+        "tags": {
+          "$ref": "#/$defs/TagRefs"
+        },
+        "visibility": {
+          "$ref": "#/$defs/Visibility"
+        }
+      }
+    },
+    "Interest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/LocalizedText"
+        },
+        "icon": {
+          "$ref": "#/$defs/Icon"
+        },
+        "summary": {
+          "$ref": "#/$defs/LocalizedText"
+        },
+        "tags": {
+          "$ref": "#/$defs/TagRefs",
+          "description": "Expertise this hobby uses. Shown as badges under Hobbies and counted in the Expertise section, like the tags on work facts."
+        },
+        "tools": {
+          "type": "array",
+          "uniqueItems": true,
+          "description": "Tools used for this hobby, by their Tools section name. Shown as badges under Hobbies and counted in the Tools section, like the tools on work facts.",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "visibility": {
+          "$ref": "#/$defs/Visibility",
+          "description": "Default private for interests: only those set to public show, under Hobbies."
+        }
+      }
+    },
+    "Tag": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "label": {
+          "$ref": "#/$defs/LocalizedText"
+        },
+        "group": {
+          "enum": [
+            "domain",
+            "capability",
+            "context"
+          ]
+        },
+        "description": {
+          "type": "string"
+        },
+        "aliases": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/Id"
+          }
+        }
+      }
+    },
+    "View": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "path",
+        "label",
+        "summaryId",
+        "tags"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^/([a-z0-9-]+/)*$",
+          "description": "Path within a language; \"/\" is the home page."
+        },
+        "label": {
+          "$ref": "#/$defs/LocalizedText"
+        },
+        "summaryId": {
+          "$ref": "#/$defs/Id"
+        },
+        "tags": {
+          "$ref": "#/$defs/TagRefs",
+          "description": "Skills to highlight. With no tags, groups or tools, everything is highlighted."
+        },
+        "icon": {
+          "$ref": "#/$defs/Icon"
+        },
+        "roles": {
+          "type": "array",
+          "uniqueItems": true,
+          "description": "The roles relevant to this position. When set, exactly these roles are highlighted; the tags and tools then pick the matching lines inside them.",
+          "items": {
+            "$ref": "#/$defs/Id"
+          }
+        },
+        "tools": {
+          "type": "array",
+          "uniqueItems": true,
+          "description": "Tools to highlight, by their Tools section name: the roles, lines and badges using them count as relevant.",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "groups": {
+          "type": "array",
+          "uniqueItems": true,
+          "description": "Whole expertise groups to highlight: all their skills count, and stay in step when a group changes.",
+          "items": {
+            "$ref": "#/$defs/Id"
+          }
+        },
+        "variants": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/VariantKey"
+          }
+        },
+        "audience": {
+          "type": "string"
+        }
+      }
+    },
+    "InterfaceText": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "text"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][A-Za-z0-9]*$",
+          "description": "The key the site's code uses, for example keyResponsibilities."
+        },
+        "text": {
+          "$ref": "#/$defs/LocalizedText",
+          "description": "{n} stands for a number, {x} for a name; a text with a count can give the singular after |, as in \"{n} more achievements|{n} more achievement\"."
+        },
+        "note": {
+          "type": "string",
+          "description": "Where the text shows, to help translating."
+        }
+      }
+    }
+  }
+}

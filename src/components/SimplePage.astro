@@ -1,0 +1,244 @@
+---
+// A plain page around the CV site (contact, privacy, the error page): "← Back to the CV" at the top (and the menu
+// button on a phone), one card, and the site footer.
+import Icon from './Icon.astro';
+import SiteFooter from './SiteFooter.astro';
+import PhoneMenu from './PhoneMenu.astro';
+import Layout from '../layouts/Layout.astro';
+import { languageNames, languages, multilingual, pagePath, profileFor, ui, views } from '../lib/cv';
+
+interface Props {
+	title: string;
+	description: string;
+	lang: string;
+	/** This page's address without the language, e.g. /contact/, for the language switcher. */
+	page: string;
+	/** A small label above the heading, e.g. "Error 404". */
+	kicker?: string;
+	/** Keep the page out of search engines, without language alternates (the error page). */
+	noindex?: boolean;
+}
+const { title, description, lang, page, kicker, noindex = false } = Astro.props;
+const p = profileFor(views[0], lang);
+const u = ui(lang);
+---
+
+<Layout
+	title={`${title} · ${p.name}`}
+	description={description}
+	lang={lang}
+	noindex={noindex}
+	alternates={multilingual && !noindex ? languages.map((l) => ({ lang: l, href: pagePath(page, l) })) : []}
+>
+	<div class="simple">
+		<nav class="top">
+			<a class="top-logo" href={pagePath('/', lang)} aria-label={u('backToCv')}>
+				<img src="/favicon-192.png" width="40" height="40" alt="" />
+			</a>
+			<a class="back" href={pagePath('/', lang)}><Icon name="arrow-left" /> {u('backToCv')}</a>
+			{multilingual && !noindex && (<span class="langs">
+				{
+					languages.map((l) => (
+						<a href={pagePath(page, l)} hreflang={l} lang={l} title={languageNames[l]?.native ?? l} aria-current={l === lang ? 'true' : undefined}>
+							{languageNames[l]?.short ?? l.toUpperCase()}
+						</a>
+					))
+				}
+			</span>)}
+			<button type="button" class="menu-btn" data-sheet-open="menu-sheet" aria-haspopup="dialog" aria-label={u('menu')}>
+				<span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+			</button>
+		</nav>
+		<main class="card">
+			<img class="site-logo" src="/favicon-192.png" width="40" height="40" alt="" />
+			{kicker && <p class="kicker">{kicker}</p>}
+			<h1>{title}</h1>
+			<slot />
+		</main>
+	</div>
+	<PhoneMenu lang={lang} cvHref={pagePath('/', lang)} />
+	<SiteFooter lang={lang} />
+</Layout>
+
+<style>
+	.simple {
+		position: relative;
+		/* As wide as the CV page's content and the footer line: 64rem, 86rem on wide screens. */
+		max-width: 64rem;
+		margin: 0 auto;
+		/* Room at the end for the fixed footer and its fade. */
+		padding: 2rem 1.5rem 9rem;
+	}
+
+	@media (min-width: 75rem) {
+		.simple {
+			max-width: 86rem;
+		}
+	}
+
+	/* On a phone the footer follows the page instead of covering its end. */
+	@media (max-width: 40rem) {
+		.simple {
+			padding-bottom: 1.5rem;
+		}
+	}
+
+	@media (max-width: 36rem) {
+		.simple {
+			padding-left: 1rem;
+			padding-right: 1rem;
+		}
+	}
+
+	.top {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+	}
+
+	.langs {
+		display: flex;
+		gap: 0.5rem;
+		font-family: var(--font-mono);
+		font-size: 0.8rem;
+	}
+
+	.langs a {
+		color: var(--muted);
+		text-decoration: none;
+	}
+
+	.langs a[aria-current] {
+		color: var(--link);
+		font-weight: 600;
+	}
+
+	/* The site's logo, the favicon's "R" mark, above the heading, as on the CV page's profile card. */
+	.site-logo {
+		display: block;
+		width: 2.5rem;
+		height: 2.5rem;
+		margin-bottom: 0.9rem;
+		border-radius: 10px;
+	}
+
+	.back {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		color: var(--muted);
+		text-decoration: none;
+		font-size: 0.9rem;
+	}
+
+	.back:hover {
+		color: var(--link);
+	}
+
+	/* Like the CV page's card labels (BOOKMARKS). */
+	.kicker {
+		margin: 0 0 0.4rem;
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--muted);
+	}
+
+	.card {
+		margin-top: 1rem;
+		padding: 1.75rem 1.75rem 2rem;
+		background: var(--surface);
+		border: 1px solid var(--line);
+		border-radius: 0.75rem;
+	}
+
+	h1 {
+		margin: 0 0 1rem;
+		font-family: var(--font-display);
+		font-weight: 600;
+		font-size: 1.9rem;
+		letter-spacing: -0.01em;
+		color: var(--link);
+	}
+
+	.card :global(h2) {
+		margin: 1.5rem 0 0.4rem;
+		font-family: var(--font-display);
+		font-weight: 500;
+		font-size: 1.1rem;
+		color: var(--fg);
+	}
+
+	.card :global(p),
+	.card :global(li) {
+		color: var(--body);
+		line-height: 1.6;
+	}
+
+	.card :global(a) {
+		color: var(--link);
+	}
+
+	/* Slimmer padding on a phone (after .card, so it wins). */
+	@media (max-width: 40rem) {
+		.card {
+			padding: 1.25rem 1.25rem 1.5rem;
+		}
+	}
+
+	/* ---------- phone: the same top bar as the CV page (logo left, menu right), staying at the top ---------- */
+	.top-logo {
+		display: none;
+	}
+
+	@media (max-width: 40rem) {
+		.simple {
+			padding-top: 0;
+		}
+
+		.top {
+			position: sticky;
+			top: 0;
+			z-index: 5;
+			padding: 1rem 0 0.75rem;
+		}
+
+		/* Like the CV page's toolbar: the page with its dots, across the window, fading out below the bar so the
+		   card scrolls away under it. */
+		.top::before {
+			content: '';
+			position: fixed;
+			top: 0;
+			left: 0;
+			right: 0;
+			z-index: -1;
+			height: calc(4.5rem + 2.5rem);
+			background: var(--bg-pattern) 0 0 / var(--bg-pattern-size) fixed, var(--bg);
+			mask-image: linear-gradient(#000 calc(100% - 3rem), transparent);
+			pointer-events: none;
+		}
+
+		.top-logo {
+			display: inline-flex;
+		}
+
+		.top-logo img {
+			display: block;
+			width: 2.5rem;
+			height: 2.5rem;
+			border-radius: 10px;
+		}
+
+		/* In the menu instead; the logo is in the top bar. */
+		.back,
+		.card .site-logo {
+			display: none;
+		}
+
+		/* Starts below the top bar's fade (2.5rem under the bar), so it isn't faded at first. */
+		.card {
+			margin-top: 2.5rem;
+		}
+	}
+</style>

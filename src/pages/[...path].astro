@@ -1,0 +1,30 @@
+---
+// Every view in every language. With several languages each has its own prefix (/en/plm-manager/,
+// /hu/plm-manager/) and the addresses without one (/, /plm-manager/) forward to the visitor's language; with one
+// language the views are at /, /plm-manager/ (see multilingual in lib/cv.ts).
+import type { GetStaticPaths } from 'astro';
+import CvPage from '../components/CvPage.astro';
+import LanguageRedirect from '../components/LanguageRedirect.astro';
+import { languages, multilingual, resolve, viewLabel, viewPath, views, type View } from '../lib/cv';
+import raw from '../data/cv.json';
+
+export const getStaticPaths = (() => {
+	// getStaticPaths runs on its own: anything it uses is defined inside it.
+	const trim = (path: string) => path.replace(/^\/|\/$/g, '') || undefined;
+	return [
+	...languages.flatMap((lang) => views.map((view) => ({ params: { path: trim(viewPath(view, lang)) }, props: { view, lang } }))),
+	...(multilingual ? views.map((view) => ({ params: { path: trim(view.path) }, props: { view, lang: undefined } })) : []),
+	];
+}) satisfies GetStaticPaths;
+
+const { view, lang } = Astro.props as { view: View; lang?: string };
+const name = resolve(raw.identity.name, 'en');
+---
+
+{
+	lang ? (
+		<CvPage view={view} lang={lang} />
+	) : (
+		<LanguageRedirect path={view.path} title={view.path === '/' ? name : `${name} — ${viewLabel(view, 'en')}`} />
+	)
+}

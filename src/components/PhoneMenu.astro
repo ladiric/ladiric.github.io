@@ -1,0 +1,459 @@
+---
+// The phone menu (≤40rem), on every page: a full-screen dialog opened by a "menu-btn" with
+// data-sheet-open="menu-sheet". Top: logo, light/dark and close; then the CV's bookmarks (on the other pages
+// "← Back to the CV"), a Contact block (the form and LinkedIn) and Privacy; at the bottom the last update
+// (centred) and the copyright. Its styles and script also serve the CV page's
+// position filter (another dialog.sheet).
+import Icon from './Icon.astro';
+import MoonIcon from '../icons/moon.svg';
+import SunIcon from '../icons/sun.svg';
+import LinkedinIcon from '../icons/linkedin.svg';
+import { formatUpdated, lastUpdated, pagePath, profileFor, tocFor, ui, views } from '../lib/cv';
+
+interface Props {
+	lang: string;
+	/** '' on the CV page itself (bookmarks to its sections); on other pages the CV page's address, for the way back. */
+	cvHref?: string;
+	/** The profile of the page's view, for which sections the bookmarks list; the full CV by default. */
+	profile?: ReturnType<typeof profileFor>;
+}
+const { lang, cvHref = '', profile } = Astro.props;
+const u = ui(lang);
+const p = profile ?? profileFor(views[0], lang);
+const toc = tocFor(p, lang);
+const [before, after] = u('lastUpdated', { x: '\u0000' }).split('\u0000');
+---
+
+<dialog class="sheet" id="menu-sheet" aria-labelledby="menu-sheet-title">
+	<div class="sheet-head">
+		<img class="sheet-logo" src="/favicon-192.png" width="40" height="40" alt="" />
+		<p class="sheet-title" id="menu-sheet-title">{u('menu')}</p>
+		<button type="button" class="sheet-mode" data-sheet-mode aria-label={u('themeToggle')}>
+			<MoonIcon class="when-light" width={16} height={16} aria-hidden="true" />
+			<SunIcon class="when-dark" width={16} height={16} aria-hidden="true" />
+			<span class="when-light">{u('dark')}</span><span class="when-dark">{u('light')}</span>
+		</button>
+		<!-- Three lines, like the toolbar's menu button, that turn into a cross as the menu opens, and back. -->
+		<button type="button" class="menu-btn" data-sheet-close aria-label={u('closeMenu')}>
+			<span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+		</button>
+	</div>
+	<div class="sheet-body">
+		{
+			cvHref ? (
+				// Other pages (contact, privacy): only the way back to the CV.
+				<ul class="sheet-links">
+					<li>
+						<a href={cvHref}>
+							<Icon name="arrow-left" />
+							<span>{u('backToCv')}</span>
+						</a>
+					</li>
+				</ul>
+			) : (
+				<>
+					<p class="sheet-label">{u('bookmarks')}</p>
+					<ul class="sheet-links">
+						{toc.map((t) => (
+							<li class:list={{ 'is-sub': t.sub }}>
+								<a href={`#${t.id}`}>
+									<Icon name={t.icon} />
+									<span>{t.label}</span>
+								</a>
+							</li>
+						))}
+					</ul>
+				</>
+			)
+		}
+		<p class="sheet-label">{u('getInTouch')}</p>
+		<ul class="sheet-links">
+			<li>
+				<a href={pagePath('/contact/', lang)} data-event="contact-open">
+					<Icon name="message-square" />
+					<span>{u('contact')}</span>
+				</a>
+			</li>
+			{
+				p.linkedin && (
+					<li>
+						<a href={p.linkedin} target="_blank" rel="noopener" title={u('linkedinNewTab')}>
+							<LinkedinIcon class="icon" width={18} height={18} aria-hidden="true" />
+							<span>LinkedIn</span>
+						</a>
+					</li>
+				)
+			}
+		</ul>
+		<ul class="sheet-links sheet-pages">
+			<li>
+				<a href={pagePath('/privacy/', lang)}>
+					<Icon name="shield-check" />
+					<span>{u('privacy')}</span>
+				</a>
+			</li>
+		</ul>
+	</div>
+	<p class="sheet-updated">{before}<time datetime={lastUpdated}>{formatUpdated('long', lang)}</time>{after}</p>
+	<footer class="sheet-foot">© <span data-current-year>{new Date().getFullYear()}</span> {p.name}</footer>
+</dialog>
+
+<script>
+	// Opens and closes the full-screen menus (this one and the CV page's position filter). The menu fades in
+	// while its three lines turn into the close cross, and back when it closes (not with reduced motion).
+	const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const closeSheet = (sheet: HTMLDialogElement) => {
+		const burger = sheet.querySelector('.burger, .swap');
+		if (!burger || still()) return sheet.close();
+		burger.classList.remove('is-x');
+		sheet.classList.add('is-closing');
+		setTimeout(() => {
+			sheet.classList.remove('is-closing');
+			sheet.close();
+		}, 220);
+	};
+	document.querySelectorAll<HTMLButtonElement>('[data-sheet-open]').forEach((button) => {
+		button.addEventListener('click', () => {
+			const sheet = document.getElementById(button.dataset.sheetOpen!) as HTMLDialogElement;
+			sheet.showModal();
+			const burger = sheet.querySelector('.burger, .swap');
+			if (burger) requestAnimationFrame(() => requestAnimationFrame(() => burger.classList.add('is-x')));
+		});
+	});
+	document.querySelectorAll<HTMLDialogElement>('dialog.sheet').forEach((sheet) => {
+		sheet.querySelector('[data-sheet-close]')!.addEventListener('click', () => closeSheet(sheet));
+		sheet.addEventListener('close', () => sheet.querySelector('.burger, .swap')?.classList.remove('is-x'));
+		// A bookmark on this page closes the menu, then the page jumps to it.
+		sheet.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', () => sheet.close()));
+	});
+	// For phones only: they close if the window grows past phone width.
+	matchMedia('(min-width: 40.01rem)').addEventListener('change', (e) => {
+		if (e.matches) document.querySelectorAll<HTMLDialogElement>('dialog.sheet[open]').forEach((d) => d.close());
+	});
+	// Light/dark: remembers the choice, like the toolbar's button on wider screens.
+	const root = document.documentElement;
+	const isDark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches);
+	document.querySelectorAll<HTMLButtonElement>('[data-sheet-mode]').forEach((button) => {
+		button.addEventListener('click', () => {
+			const next = isDark() ? 'light' : 'dark';
+			root.dataset.theme = next;
+			try {
+				localStorage.setItem('theme', next);
+			} catch {}
+		});
+	});
+</script>
+
+<style is:global>
+	/* Round icon button: the phone toolbar's filter and menu, and the menus' close button. Phones only. */
+	.menu-btn {
+		display: none;
+		position: relative;
+		flex: none;
+		align-items: center;
+		justify-content: center;
+		width: 2.75rem;
+		height: 2.75rem;
+		padding: 0;
+		border-radius: 999px;
+		border: 1px solid var(--line);
+		background: var(--surface);
+		color: var(--fg);
+		cursor: pointer;
+		/* No grey flash on tap: the button's own animation shows the press. */
+		-webkit-tap-highlight-color: transparent;
+	}
+
+	.menu-btn .icon {
+		width: 18px;
+		height: 18px;
+	}
+
+	@media (max-width: 40rem) {
+		.menu-btn {
+			display: inline-flex;
+		}
+	}
+
+	.sheet .menu-btn {
+		display: inline-flex;
+	}
+
+	/* A position is highlighted: a blue dot on the filter button. */
+	.menu-btn.is-active::after {
+		content: '';
+		position: absolute;
+		top: 0.45rem;
+		right: 0.45rem;
+		width: 0.5rem;
+		height: 0.5rem;
+		border-radius: 50%;
+		background: var(--blue);
+		box-shadow: 0 0 0 2px var(--surface);
+	}
+
+	.sheet {
+		position: fixed;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		max-width: none;
+		max-height: none;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		background: var(--bg);
+		color: var(--fg);
+	}
+
+	.sheet[open] {
+		display: flex;
+		flex-direction: column;
+		animation: sheet-in 0.22s ease;
+	}
+
+	.sheet.is-closing {
+		animation: sheet-out 0.22s ease forwards;
+	}
+
+	@keyframes sheet-in {
+		from {
+			opacity: 0;
+		}
+	}
+
+	@keyframes sheet-out {
+		to {
+			opacity: 0;
+		}
+	}
+
+	/* The menu button's three lines; .is-x turns them into a cross. */
+	.burger {
+		position: relative;
+		display: block;
+		width: 18px;
+		height: 14px;
+	}
+
+	.burger span {
+		position: absolute;
+		left: 0;
+		width: 100%;
+		height: 2px;
+		border-radius: 2px;
+		background: currentColor;
+		transition:
+			top 0.22s ease,
+			transform 0.22s ease,
+			opacity 0.15s ease;
+	}
+
+	.burger span:nth-child(1) {
+		top: 0;
+	}
+
+	.burger span:nth-child(2) {
+		top: 6px;
+	}
+
+	.burger span:nth-child(3) {
+		top: 12px;
+	}
+
+	.burger.is-x span:nth-child(1) {
+		top: 6px;
+		transform: rotate(45deg);
+	}
+
+	.burger.is-x span:nth-child(2) {
+		opacity: 0;
+	}
+
+	.burger.is-x span:nth-child(3) {
+		top: 6px;
+		transform: rotate(-45deg);
+	}
+
+	/* An icon that turns into the cross (the position filter's eye): one spins and fades out as the other
+	   comes in. */
+	.swap {
+		position: relative;
+		display: block;
+		width: 18px;
+		height: 18px;
+	}
+
+	.swap > span {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		transition:
+			opacity 0.22s ease,
+			transform 0.22s ease;
+	}
+
+	.swap .icon,
+	.swap svg {
+		width: 18px;
+		height: 18px;
+	}
+
+	.swap-to,
+	.swap.is-x .swap-from {
+		opacity: 0;
+		transform: rotate(-90deg) scale(0.6);
+	}
+
+	.swap.is-x .swap-to {
+		opacity: 1;
+		transform: none;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.sheet[open],
+		.sheet.is-closing {
+			animation: none;
+		}
+
+		.burger span,
+		.swap > span {
+			transition: none;
+		}
+	}
+
+	.sheet::backdrop {
+		background: var(--bg);
+	}
+
+	/* The page behind an open menu doesn't scroll. */
+	html:has(dialog.sheet[open]) {
+		overflow: hidden;
+	}
+
+	/* Logo and close button where the toolbar's logo and menu button are. */
+	.sheet-head {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		padding: 1rem 1rem 0.75rem;
+	}
+
+	.sheet-logo {
+		display: block;
+		width: 2.5rem;
+		height: 2.5rem;
+		border-radius: 10px;
+	}
+
+	.sheet-title {
+		flex: 1;
+		margin: 0;
+		font-family: var(--font-display);
+		font-weight: 700;
+		font-size: 1.15rem;
+	}
+
+	/* Light/dark, beside the close button: like the toolbar's mode button on wider screens. */
+	.sheet-mode {
+		min-height: 2.75rem;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		padding: 0 0.9rem;
+		border-radius: 999px;
+		border: 1px solid var(--line);
+		background: var(--surface);
+		color: var(--fg);
+		font: inherit;
+		font-size: 0.85rem;
+		white-space: nowrap;
+		cursor: pointer;
+	}
+
+	.sheet-mode .when-dark {
+		display: none;
+	}
+
+	:root[data-theme='dark'] .sheet-mode .when-dark {
+		display: inline;
+	}
+
+	:root[data-theme='dark'] .sheet-mode .when-light {
+		display: none;
+	}
+
+	@media (prefers-color-scheme: dark) {
+		:root:not([data-theme='light']) .sheet-mode .when-dark {
+			display: inline;
+		}
+
+		:root:not([data-theme='light']) .sheet-mode .when-light {
+			display: none;
+		}
+	}
+
+	.sheet-body {
+		flex: 1;
+		overflow-y: auto;
+		padding: 0.5rem 1rem 1.5rem;
+	}
+
+	/* Like the CV page's card labels (BOOKMARKS). */
+	.sheet-label {
+		margin: 1rem 0 0.4rem;
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--muted);
+	}
+
+	.sheet-links {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.sheet-links a {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		min-height: 3rem;
+		border-bottom: 1px solid var(--line);
+		color: var(--fg);
+		font-size: 1.05rem;
+		text-decoration: none;
+	}
+
+	.sheet-links a .icon {
+		color: var(--link);
+	}
+
+	.sheet-links .is-sub a {
+		padding-left: 1.85rem;
+		font-size: 0.98rem;
+		color: var(--muted);
+	}
+
+	/* The last update, just above the footer line. */
+	.sheet-updated {
+		margin: 0;
+		padding: 0 1rem 0.75rem;
+		color: var(--muted);
+		font-size: 0.85rem;
+		font-style: italic;
+		text-align: center;
+	}
+
+	/* Only the copyright, at the bottom. */
+	.sheet-foot {
+		margin: 0 1rem;
+		padding: 0.9rem 0 calc(0.9rem + env(safe-area-inset-bottom));
+		border-top: 1px solid var(--line);
+		color: var(--muted);
+		font-size: 0.85rem;
+	}
+</style>
