@@ -364,6 +364,13 @@ Email Sending is labeled **Beta** in Cloudflare's docs.
 
 ### 6.1 Email Routing: verify your inbox
 
+> **If `@ladiric.me` mail is already hosted elsewhere (for example iCloud custom email domain): don't
+> onboard the domain in Email Routing.** That would replace your provider's MX records. Skip steps 1–2 and
+> only add and verify your inbox under **Destination Addresses** (steps 3–5): destination addresses belong
+> to the account and can be added without onboarding. Then onboard **Email Sending** (6.2), which only adds
+> records on the `cf-bounce` subdomain. (Cloudflare docs, December 2026: on the Workers Free plan, Email
+> Sending delivers only to verified destination addresses.)
+
 1. Dashboard → **Compute** → **Email Service** → **Email Routing**.
 2. Click **Onboard Domain**, choose `ladiric.me`, review the DNS records it will add (MX, SPF TXT, DKIM
    TXT), then click **Done**.
@@ -576,7 +583,8 @@ Wait until the deploy workflow from step 4 has finished (green check in the **Ac
   `worker/site` while sending again.
 - [ ] **Events:** browse the live site a bit (open a page, download a PDF). Then run `npm run dev` locally
   and open http://localhost:4321/__stats. The events should be listed. Allow a minute or two for them to
-  appear. Visits from the dev server are never counted.
+  appear. Visits from the dev server are never counted. Open https://ladiric.me/?notrack once in each of
+  your own browsers and phones so your visits are left out too.
 - [ ] **Web Analytics:** after a few minutes (it can take longer), Cloudflare dashboard →
   **Web Analytics** → ladiric.me shows your visits.
 - [ ] **SEO files:** https://ladiric.me/robots.txt, https://ladiric.me/sitemap.xml and

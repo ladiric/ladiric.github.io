@@ -39,13 +39,23 @@ const api = (import.meta.env.PUBLIC_API_URL ?? '').replace(/\/$/, '');
 // Cloudflare Web Analytics site token: page views, referrers, countries, devices and page speed, in Cloudflare's
 // own dashboard.
 const beaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN ?? '';
-// Only counted on the published site, so visits on the dev server or a local preview are left out.
+// Only counted on the published site, so visits on the dev server or a local preview are left out. Your own
+// browser can be left out too: open https://ladiric.me/?notrack once (it is remembered; ?track counts it again).
 const LIVE_HOST = 'ladiric.me';
+const counted = `(() => {
+	if (location.hostname !== ${JSON.stringify(LIVE_HOST)}) return false;
+	try {
+		const q = new URLSearchParams(location.search);
+		if (q.has('notrack')) localStorage.setItem('notrack', '1');
+		if (q.has('track')) localStorage.removeItem('notrack');
+		return localStorage.getItem('notrack') !== '1';
+	} catch { return true; }
+})()`;
 // Page views and actions, sent to the Worker, which keeps them in Workers Analytics Engine: CV downloads and the
 // contact link (marked data-event in the page), outside links, cards opened by the visitor, searches.
 // window.siteTrack(name, data) sends one more from other scripts (the contact form).
 const tracking = `(() => {
-	if (location.hostname !== ${JSON.stringify(LIVE_HOST)}) return;
+	if (!${counted}) return;
 	const endpoint = ${JSON.stringify(api + '/event')};
 	const lang = document.documentElement.lang;
 	const track = (e, data = {}) => {
@@ -76,7 +86,7 @@ const tracking = `(() => {
 	});
 })();`;
 // Cloudflare's beacon, added from the page only on the published site.
-const beacon = `if (location.hostname === ${JSON.stringify(LIVE_HOST)}) {
+const beacon = `if (${counted}) {
 	const s = document.createElement('script');
 	s.defer = true;
 	s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
@@ -89,7 +99,8 @@ const beacon = `if (location.hostname === ${JSON.stringify(LIVE_HOST)}) {
 <html lang={lang} data-pattern={pattern}>
 	<head>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<!-- No zooming on phones: the layout is made for the screen width (pinch and double-tap are off). -->
+		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
 		<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
 		<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
 		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -259,7 +270,18 @@ const beacon = `if (location.hostname === ${JSON.stringify(LIVE_HOST)}) {
 	}
 </script>
 
+<script>
+	// iOS Safari ignores user-scalable=no for pinching; its own gesture events still let a page stop it.
+	if (matchMedia('(pointer: coarse)').matches) {
+		document.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
+	}
+</script>
+
 <style is:global>
+	/* No double-tap zoom (and no tap delay) on touch screens. */
+	html {
+		touch-action: manipulation;
+	}
 	/* Nordic night neutrals with granite; Steel cobalt is the one main blue in both modes. */
 	:root {
 		--bg: #f4f5f8;

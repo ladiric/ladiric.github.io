@@ -5,107 +5,337 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="robots" content="noindex" />
 		<title>Site statistics · ladiric.me</title>
+		<link rel="icon" type="image/png" href="%BASE%/logo.png" />
 		<style>
+			@font-face {
+				font-family: 'Space Grotesk';
+				font-weight: 700;
+				src: url('%BASE%/fonts/space-grotesk.ttf') format('truetype');
+			}
+			@font-face {
+				font-family: 'Inter';
+				font-weight: 400;
+				src: url('%BASE%/fonts/inter.ttf') format('truetype');
+			}
+			@font-face {
+				font-family: 'Inter';
+				font-weight: 600;
+				src: url('%BASE%/fonts/inter-semibold.ttf') format('truetype');
+			}
+			@font-face {
+				font-family: 'JetBrains Mono';
+				src: url('%BASE%/fonts/mono.ttf') format('truetype');
+			}
+			/* The site's colours. Series 1 (page views) is the site blue, series 2 (visits) orange; checked for
+			   colour-blind separation on both surfaces. */
 			:root {
-				color-scheme: light dark;
+				color-scheme: light;
 				--bg: #f4f5f8;
 				--card: #fff;
+				--card-2: #eef0f4;
 				--fg: #1b2230;
 				--muted: #555b66;
 				--line: #d8dce5;
+				--grid: #e6e9ef;
 				--accent: #3468b8;
-				--bar: #3468b833;
+				--s1: #3468b8;
+				--s2: #f47230;
+				--dot: #c9ced8;
 			}
 			@media (prefers-color-scheme: dark) {
 				:root {
+					color-scheme: dark;
 					--bg: #0e1420;
 					--card: #161f2e;
+					--card-2: #1e293b;
 					--fg: #e6e9ef;
 					--muted: #9aa3b2;
 					--line: #2a3446;
+					--grid: #222c3d;
 					--accent: #7fa6e6;
-					--bar: #7fa6e633;
+					--s1: #6f97dc;
+					--s2: #e76624;
+					--dot: #263043;
 				}
+			}
+			* {
+				box-sizing: border-box;
 			}
 			body {
 				margin: 0;
-				background: var(--bg);
+				background: var(--bg) radial-gradient(circle, var(--dot) 1.2px, transparent 1.7px) 0 0 / 22px 22px fixed;
 				color: var(--fg);
 				font: 15px/1.5 Inter, system-ui, sans-serif;
 			}
 			main {
-				max-width: 72rem;
+				max-width: 76rem;
 				margin: 0 auto;
 				padding: 1.5rem 1.25rem 3rem;
 			}
-			header {
+			a {
+				color: var(--accent);
+			}
+			.num {
+				font-variant-numeric: tabular-nums;
+			}
+
+			/* ---------- header ---------- */
+			.top {
 				display: flex;
 				flex-wrap: wrap;
-				align-items: baseline;
-				gap: 0.5rem 1.5rem;
-				margin-bottom: 1.25rem;
+				align-items: center;
+				justify-content: space-between;
+				gap: 1rem;
+				margin-bottom: 1rem;
+				padding: 1rem 1.1rem;
+				background: var(--card);
+				border: 1px solid var(--line);
+				border-radius: 0.9rem;
+			}
+			.brand {
+				display: flex;
+				align-items: center;
+				gap: 0.85rem;
+			}
+			.brand img {
+				width: 2.75rem;
+				height: 2.75rem;
+				border-radius: 0.65rem;
 			}
 			h1 {
 				margin: 0;
-				font-size: 1.5rem;
+				font: 700 1.35rem/1.15 'Space Grotesk', system-ui, sans-serif;
+				letter-spacing: -0.01em;
+			}
+			.site {
+				font: 0.82rem/1.3 'JetBrains Mono', ui-monospace, monospace;
+				text-decoration: none;
+			}
+			.site:hover {
+				text-decoration: underline;
+			}
+			.periods {
+				display: inline-flex;
+				padding: 0.2rem;
+				gap: 0.15rem;
+				background: var(--card-2);
+				border-radius: 999px;
 			}
 			.periods button {
-				font: inherit;
-				padding: 0.3rem 0.8rem;
-				border: 1px solid var(--line);
-				background: var(--card);
-				color: var(--fg);
+				font: 500 0.85rem/1 Inter, system-ui, sans-serif;
+				padding: 0.45rem 0.85rem;
+				border: 0;
+				background: transparent;
+				color: var(--muted);
 				border-radius: 999px;
 				cursor: pointer;
 			}
 			.periods button[aria-pressed='true'] {
-				background: var(--accent);
-				border-color: var(--accent);
-				color: #fff;
+				background: var(--card);
+				color: var(--fg);
+				box-shadow: 0 1px 3px #0002;
+			}
+			.periods button[hidden] {
+				display: none;
 			}
 			.note {
+				margin: 0 0 1rem;
 				color: var(--muted);
-				font-size: 0.85rem;
+				font-size: 0.82rem;
 			}
-			.note a {
-				color: var(--accent);
-			}
+
+			/* ---------- tiles ---------- */
 			.tiles {
 				display: grid;
-				grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+				grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
 				gap: 0.75rem;
-				margin-bottom: 1rem;
+				margin-bottom: 0.75rem;
 			}
 			.tile,
 			section {
 				background: var(--card);
 				border: 1px solid var(--line);
-				border-radius: 0.6rem;
-				padding: 0.9rem 1rem;
+				border-radius: 0.9rem;
+				padding: 0.95rem 1.05rem;
 			}
 			.tile b {
 				display: block;
-				font-size: 1.6rem;
+				font: 700 1.75rem/1.1 'Space Grotesk', system-ui, sans-serif;
 				font-variant-numeric: tabular-nums;
+				margin-top: 0.25rem;
 			}
-			.tile span,
+			.label,
 			h2 {
-				font: 500 0.72rem/1.2 ui-monospace, 'JetBrains Mono', monospace;
+				font: 0.7rem/1.2 'JetBrains Mono', ui-monospace, monospace;
 				letter-spacing: 0.1em;
 				text-transform: uppercase;
 				color: var(--muted);
 			}
-			h2 {
-				margin: 0 0 0.6rem;
+			.tile svg {
+				display: block;
+				width: 100%;
+				height: 1.75rem;
+				margin-top: 0.5rem;
+				overflow: visible;
 			}
+			.spark {
+				fill: none;
+				stroke: var(--s1);
+				stroke-width: 1.5;
+				stroke-linejoin: round;
+				stroke-linecap: round;
+			}
+			.spark-area {
+				fill: color-mix(in srgb, var(--s1) 12%, transparent);
+			}
+			.tile.is-visits .spark {
+				stroke: var(--s2);
+			}
+			.tile.is-visits .spark-area {
+				fill: color-mix(in srgb, var(--s2) 12%, transparent);
+			}
+
+			/* ---------- sections ---------- */
 			.grid {
 				display: grid;
-				grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+				grid-template-columns: repeat(auto-fit, minmax(21rem, 1fr));
 				gap: 0.75rem;
 			}
 			.wide {
 				grid-column: 1 / -1;
 			}
+			h2 {
+				margin: 0 0 0.75rem;
+			}
+			.head {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: baseline;
+				justify-content: space-between;
+				gap: 0.25rem 1rem;
+				margin-bottom: 0.6rem;
+			}
+			.head h2 {
+				margin: 0;
+			}
+			.legend {
+				display: flex;
+				gap: 1rem;
+				font-size: 0.82rem;
+				color: var(--muted);
+			}
+			.legend span::before {
+				content: '';
+				display: inline-block;
+				width: 0.7rem;
+				height: 0.7rem;
+				margin-right: 0.35rem;
+				border-radius: 3px;
+				vertical-align: -0.05rem;
+				background: var(--c);
+			}
+			.chart {
+				position: relative;
+			}
+			.chart svg {
+				display: block;
+				width: 100%;
+				overflow: visible;
+			}
+			.chart text {
+				fill: var(--muted);
+				font: 11px Inter, system-ui, sans-serif;
+				font-variant-numeric: tabular-nums;
+			}
+			.chart .end {
+				fill: var(--fg);
+				font-weight: 600;
+			}
+			.gridline {
+				stroke: var(--grid);
+				stroke-width: 1;
+			}
+			.baseline {
+				stroke: var(--line);
+			}
+			.cross {
+				stroke: var(--muted);
+				stroke-width: 1;
+				stroke-dasharray: 3 3;
+			}
+			.hit {
+				fill: transparent;
+				cursor: crosshair;
+			}
+			.cell:hover,
+			.col:hover {
+				stroke: var(--fg);
+				stroke-width: 1.5;
+			}
+			details.table {
+				margin-top: 0.6rem;
+				font-size: 0.85rem;
+			}
+			details.table summary {
+				cursor: pointer;
+				color: var(--muted);
+			}
+			details.table .scroll {
+				max-height: 16rem;
+				overflow: auto;
+				margin-top: 0.4rem;
+			}
+			details.table table th {
+				text-align: left;
+				font-weight: 600;
+				padding: 0.2rem 0;
+			}
+			.cal-legend {
+				display: flex;
+				align-items: center;
+				justify-content: flex-end;
+				gap: 3px;
+				margin-top: 0.5rem;
+				font-size: 0.78rem;
+				color: var(--muted);
+			}
+			.cal-legend i {
+				width: 11px;
+				height: 11px;
+				border-radius: 2px;
+				background: var(--c);
+			}
+			.cal-legend span {
+				margin: 0 0.3rem;
+			}
+			.split {
+				display: flex;
+				height: 1.6rem;
+				gap: 2px;
+				margin: 0.3rem 0 0.6rem;
+			}
+			.split div {
+				border-radius: 4px;
+				min-width: 4px;
+			}
+			.split-labels {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.25rem 1.25rem;
+				font-size: 0.88rem;
+			}
+			.split-labels > span::before {
+				content: '';
+				display: inline-block;
+				width: 0.7rem;
+				height: 0.7rem;
+				margin-right: 0.4rem;
+				border-radius: 3px;
+				vertical-align: -0.05rem;
+				background: var(--c);
+			}
+
+			/* ---------- ranked lists ---------- */
 			table {
 				width: 100%;
 				border-collapse: collapse;
@@ -116,15 +346,14 @@
 			}
 			td.k {
 				position: relative;
-				padding-left: 0.4rem;
+				padding-left: 0.45rem;
 				overflow-wrap: anywhere;
 			}
 			td.k i {
 				position: absolute;
-				inset: 0.1rem auto 0.1rem 0;
-				background: var(--bar);
-				border-radius: 3px;
-				z-index: 0;
+				inset: 0.12rem auto 0.12rem 0;
+				background: color-mix(in srgb, var(--s1) 18%, transparent);
+				border-radius: 4px;
 			}
 			td.k span {
 				position: relative;
@@ -137,118 +366,380 @@
 			.empty {
 				color: var(--muted);
 				font-style: italic;
-			}
-			svg {
-				display: block;
-				width: 100%;
-				height: 140px;
-			}
-			svg rect {
-				fill: var(--accent);
-			}
-			svg text {
-				fill: var(--muted);
-				font-size: 10px;
+				margin: 0;
 			}
 			.error {
 				padding: 0.8rem 1rem;
-				border-radius: 0.5rem;
+				border-radius: 0.6rem;
 				background: #c83c3c1a;
+			}
+
+			/* ---------- tooltip ---------- */
+			#tip {
+				position: fixed;
+				z-index: 10;
+				pointer-events: none;
+				padding: 0.45rem 0.6rem;
+				background: var(--fg);
+				color: var(--bg);
+				border-radius: 0.45rem;
+				font-size: 0.8rem;
+				line-height: 1.4;
+				box-shadow: 0 4px 14px #0003;
+				white-space: nowrap;
+			}
+			#tip b {
+				font-weight: 600;
+			}
+			#tip i {
+				display: inline-block;
+				width: 0.6rem;
+				height: 0.6rem;
+				margin-right: 0.35rem;
+				border-radius: 2px;
+				background: var(--c);
 			}
 		</style>
 	</head>
 	<body>
 		<main>
-			<header>
-				<h1>Site statistics</h1>
+			<header class="top">
+				<div class="brand">
+					<img src="%BASE%/logo.png" alt="" width="44" height="44" />
+					<div>
+						<h1>Site statistics</h1>
+						<a class="site" href="https://ladiric.me" target="_blank" rel="noopener">ladiric.me ↗</a>
+					</div>
+				</div>
 				<div class="periods" role="group" aria-label="Period">
 					<button type="button" data-days="7">7 days</button>
 					<button type="button" data-days="30">30 days</button>
 					<button type="button" data-days="90">90 days</button>
+					<button type="button" data-days="365" hidden>1 year</button>
 				</div>
-				<p class="note">
-					Events from the site's Worker (Workers Analytics Engine, kept 3 months). Page speed, and visits counted by Cloudflare
-					itself, are in <a href="https://dash.cloudflare.com/?to=/:account/web-analytics" target="_blank" rel="noopener">Web Analytics</a>.
-				</p>
 			</header>
+			<p class="note" id="note">
+				Visits come from Cloudflare Web Analytics; everything else from the site's own events. Only ladiric.me is counted, never
+				the dev server; to leave out your own browser, open <a href="https://ladiric.me/?notrack" target="_blank" rel="noopener">ladiric.me/?notrack</a>
+				once in it.<span id="kept"></span>
+			</p>
 			<div id="out"><p class="note">Loading…</p></div>
 		</main>
+		<div id="tip" hidden></div>
 
 		<script>
+			const BASE = '%BASE%';
 			const out = document.getElementById('out');
-			const NAMES = {
-				pageview: 'Page views',
-				'cv-download': 'CV downloads',
-				'contact-open': 'Contact page opened',
-				'contact-sent': 'Messages sent',
-				outbound: 'Outside links',
-				'card-open': 'Cards opened',
-				search: 'Searches',
-			};
+			const tip = document.getElementById('tip');
+			const fmt = (n) => Math.round(n).toLocaleString('en-GB');
 			const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-			const table = (title, rows, opts = {}) => {
+			const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+			const DAY = 86400000;
+			const TILES = [
+				['visit', 'Visits'],
+				['pageview', 'Page views'],
+				['cv-download', 'CV downloads'],
+				['contact-open', 'Contact opened'],
+				['contact-sent', 'Messages sent'],
+				['search', 'Searches'],
+				['card-open', 'Cards opened'],
+				['outbound', 'Outside links'],
+			];
+			const SERIES = [
+				['pageview', 'Page views', '--s1'],
+				['visit', 'Visits', '--s2'],
+			];
+
+			// ---------- dates (the counts come per hour in UTC; the page shows your own time zone) ----------
+			const dayKey = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+			const startOfDay = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+			const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+			const longDate = (d) => d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+			const shortDate = (d) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+
+			// ---------- tooltip ----------
+			const showTip = (html, x, y) => {
+				tip.innerHTML = html;
+				tip.hidden = false;
+				const w = tip.offsetWidth;
+				const h = tip.offsetHeight;
+				tip.style.left = `${Math.min(innerWidth - w - 8, Math.max(8, x - w / 2))}px`;
+				tip.style.top = `${y - h - 12 < 8 ? y + 16 : y - h - 12}px`;
+			};
+			const hideTip = () => (tip.hidden = true);
+			const swatch = (v) => `<i style="--c:var(${v})"></i>`;
+
+			// ---------- pieces ----------
+			const list = (title, rows, opts = {}) => {
 				const max = Math.max(1, ...rows.map((r) => r.n));
 				const body = rows.length
 					? `<table>${rows
 							.map(
 								(r) =>
-									`<tr><td class="k"><i style="width:${((r.n / max) * 100).toFixed(1)}%"></i><span>${esc((opts.label ?? ((k) => k))(r.key) || '—')}</span></td><td class="n">${r.n.toLocaleString('en-US')}</td></tr>`,
+									`<tr><td class="k"><i style="width:${((r.n / max) * 100).toFixed(1)}%"></i><span>${esc((opts.label ?? ((k) => k))(r.key) || '—')}</span></td><td class="n">${fmt(r.n)}</td></tr>`,
 							)
 							.join('')}</table>`
 					: '<p class="empty">Nothing yet</p>';
 				return `<section class="${opts.wide ? 'wide' : ''}"><h2>${title}</h2>${body}</section>`;
 			};
-			// Page views per day as bars, with a date under the first, middle and last.
-			const chart = (rows, days) => {
-				const byDay = new Map(rows.map((r) => [r.key, r.n]));
-				const list = [];
-				for (let i = days - 1; i >= 0; i--) {
-					const d = new Date(Date.now() - i * 86400000).toISOString().slice(0, 10);
-					list.push([d, byDay.get(d) ?? 0]);
-				}
-				const max = Math.max(1, ...list.map(([, n]) => n));
-				const w = 1000 / list.length;
-				const bars = list
-					.map(([d, n], i) => {
-						const h = (n / max) * 110;
-						return `<rect x="${(i * w + w * 0.15).toFixed(1)}" y="${(115 - h).toFixed(1)}" width="${(w * 0.7).toFixed(1)}" height="${h.toFixed(1)}" rx="1.5"><title>${d}: ${n}</title></rect>`;
-					})
-					.join('');
-				const labels = [0, Math.floor(list.length / 2), list.length - 1]
-					.map((i) => `<text x="${(i * w + w / 2).toFixed(1)}" y="134" text-anchor="middle">${list[i][0].slice(5)}</text>`)
-					.join('');
-				return `<section class="wide"><h2>Page views per day (most: ${max})</h2><svg viewBox="0 0 1000 140" preserveAspectRatio="none" role="img" aria-label="Page views per day">${bars}${labels}</svg></section>`;
+
+			const sparkline = (values) => {
+				if (values.length < 2) return '';
+				const max = Math.max(1, ...values);
+				const step = 100 / (values.length - 1);
+				const pts = values.map((v, i) => `${(i * step).toFixed(2)},${(28 - (v / max) * 26).toFixed(2)}`);
+				return `<svg viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true"><path class="spark-area" d="M0,28L${pts.join('L')}L100,28Z"/><path class="spark" vector-effect="non-scaling-stroke" d="M${pts.join('L')}"/></svg>`;
 			};
 
-			async function load(days) {
+			// Page views and visits per day: lines on one axis (both are counts), crosshair and tooltip on hover,
+			// the latest values named at the right end.
+			function trend(el, days, series) {
+				const w = el.clientWidth;
+				const h = 220;
+				const pad = { l: 34, r: 74, t: 10, b: 24 };
+				const iw = w - pad.l - pad.r;
+				const ih = h - pad.t - pad.b;
+				const max = Math.max(1, ...series.flatMap((s) => s.values));
+				const nice = (() => {
+					const raw = max / 4;
+					const mag = 10 ** Math.floor(Math.log10(raw));
+					const step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => s >= raw) ?? raw;
+					return Math.max(1, Math.ceil(step));
+				})();
+				const top = Math.ceil(max / nice) * nice;
+				const x = (i) => pad.l + (days.length === 1 ? iw / 2 : (i / (days.length - 1)) * iw);
+				const y = (v) => pad.t + ih - (v / top) * ih;
+				let svg = '';
+				for (let v = 0; v <= top; v += nice) {
+					svg += `<line class="${v ? 'gridline' : 'baseline'}" x1="${pad.l}" x2="${pad.l + iw}" y1="${y(v)}" y2="${y(v)}"/>`;
+					svg += `<text x="${pad.l - 8}" y="${y(v) + 4}" text-anchor="end">${fmt(v)}</text>`;
+				}
+				const ticks = Math.min(days.length, Math.max(2, Math.floor(iw / 90)));
+				for (let t = 0; t < ticks; t++) {
+					const i = Math.round((t / (ticks - 1 || 1)) * (days.length - 1));
+					svg += `<text x="${x(i)}" y="${h - 6}" text-anchor="${t === 0 ? 'start' : t === ticks - 1 ? 'end' : 'middle'}">${shortDate(days[i])}</text>`;
+				}
+				const ends = [];
+				series.forEach((s, k) => {
+					const pts = s.values.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`);
+					if (k === 0) svg += `<path d="M${x(0)},${y(0)}L${pts.join('L')}L${x(days.length - 1)},${y(0)}Z" fill="color-mix(in srgb, var(${s.color}) 10%, transparent)"/>`;
+					svg += `<path d="M${pts.join('L')}" fill="none" stroke="var(${s.color})" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+					ends.push({ y: y(s.values.at(-1)), text: `${fmt(s.values.at(-1))} ${s.name.toLowerCase()}` });
+				});
+				// End labels, nudged apart when they would overlap.
+				ends.sort((a, b) => a.y - b.y);
+				for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 14) ends[i].y = ends[i - 1].y + 14;
+				ends.forEach((e) => (svg += `<text class="end" x="${pad.l + iw + 8}" y="${e.y + 4}">${esc(e.text)}</text>`));
+				svg += `<g class="hover" visibility="hidden"><line class="cross" y1="${pad.t}" y2="${pad.t + ih}"/>${series
+					.map((s) => `<circle r="4.5" fill="var(${s.color})" stroke="var(--card)" stroke-width="2"/>`)
+					.join('')}</g>`;
+				svg += `<rect class="hit" x="${pad.l - 6}" y="0" width="${iw + 12}" height="${h}"/>`;
+				el.innerHTML = `<svg height="${h}" role="img" aria-label="Page views and visits per day">${svg}</svg>`;
+				const g = el.querySelector('.hover');
+				const hit = el.querySelector('.hit');
+				hit.addEventListener('pointermove', (ev) => {
+					const box = hit.getBoundingClientRect();
+					const rel = ev.clientX - box.left - 6;
+					const i = Math.max(0, Math.min(days.length - 1, Math.round((rel / iw) * (days.length - 1))));
+					g.setAttribute('visibility', 'visible');
+					g.querySelector('line').setAttribute('x1', x(i));
+					g.querySelector('line').setAttribute('x2', x(i));
+					g.querySelectorAll('circle').forEach((c, k) => {
+						c.setAttribute('cx', x(i));
+						c.setAttribute('cy', y(series[k].values[i]));
+					});
+					showTip(
+						`<b>${longDate(days[i])}</b><br>${series.map((s) => `${swatch(s.color)}${s.name}: <b>${fmt(s.values[i])}</b>`).join('<br>')}`,
+						box.left + x(i) - (pad.l - 6),
+						box.top + Math.min(...series.map((s) => y(s.values[i]))),
+					);
+				});
+				hit.addEventListener('pointerleave', () => {
+					g.setAttribute('visibility', 'hidden');
+					hideTip();
+				});
+			}
+
+			// A calendar of page views per day: weeks as columns (Monday on top), darker for busier days.
+			function calendar(el, byDay, from, to) {
+				const first = addDays(from, -((from.getDay() + 6) % 7));
+				const weeks = Math.ceil((to - first) / DAY / 7 + 0.01);
+				const left = 30;
+				// Squares as large as the card allows (11–22px), smaller screens scroll sideways.
+				const gap = 3;
+				const size = Math.max(11, Math.min(22, Math.floor((el.clientWidth - left) / weeks) - gap));
+				const topPad = 18;
+				const values = [];
+				for (let d = first; d <= to; d = addDays(d, 1)) values.push(byDay.get(dayKey(d))?.pageview ?? 0);
+				const max = Math.max(1, ...values);
+				const level = (v) => (v <= 0 ? 0 : Math.min(4, Math.ceil((v / max) * 4)));
+				const fills = ['var(--card-2)', ...[30, 55, 78, 100].map((p) => `color-mix(in srgb, var(--s1) ${p}%, var(--card))`)];
+				let svg = '';
+				['Mon', '', 'Wed', '', 'Fri', '', ''].forEach((n, r) => {
+					if (n) svg += `<text x="0" y="${topPad + r * (size + gap) + size - 2}">${n}</text>`;
+				});
+				let lastMonth = -1;
+				for (let wk = 0; wk < weeks; wk++) {
+					for (let r = 0; r < 7; r++) {
+						const d = addDays(first, wk * 7 + r);
+						if (d > to) break;
+						if (r === 0 && d.getDate() <= 7 && d.getMonth() !== lastMonth) {
+							lastMonth = d.getMonth();
+							svg += `<text x="${left + wk * (size + gap)}" y="11">${d.toLocaleDateString('en-GB', { month: 'short' })}</text>`;
+						}
+						const before = d < from;
+						const counts = byDay.get(dayKey(d)) ?? {};
+						svg += `<rect class="cell" data-d="${dayKey(d)}" x="${left + wk * (size + gap)}" y="${topPad + r * (size + gap)}" width="${size}" height="${size}" rx="3" fill="${before ? 'transparent' : fills[level(counts.pageview ?? 0)]}"${before ? ' style="pointer-events:none"' : ''}/>`;
+					}
+				}
+				const w = left + weeks * (size + gap);
+				const hgt = topPad + 7 * (size + gap);
+				el.innerHTML = `<div style="overflow-x:auto"><svg width="${w}" height="${hgt}" style="min-width:${w}px" role="img" aria-label="Page views per day, as a calendar">${svg}</svg></div>
+					<div class="cal-legend"><span>Less</span>${fills.map((c) => `<i style="--c:${c}"></i>`).join('')}<span>More (${fmt(max)})</span></div>`;
+				// Scroll to the latest weeks on narrow screens.
+				const scroller = el.firstElementChild;
+				scroller.scrollLeft = scroller.scrollWidth;
+				el.querySelectorAll('.cell').forEach((cell) =>
+					cell.addEventListener('pointerenter', () => {
+						const d = new Date(`${cell.dataset.d}T12:00`);
+						const c = byDay.get(cell.dataset.d) ?? {};
+						const box = cell.getBoundingClientRect();
+						showTip(
+							`<b>${longDate(d)}</b><br>${swatch('--s1')}Page views: <b>${fmt(c.pageview ?? 0)}</b>${data.visits ? `<br>${swatch('--s2')}Visits: <b>${fmt(c.visit ?? 0)}</b>` : ''}${c['cv-download'] ? `<br>CV downloads: <b>${fmt(c['cv-download'])}</b>` : ''}`,
+							box.left + box.width / 2,
+							box.top,
+						);
+					}),
+				);
+				el.addEventListener('pointerleave', hideTip);
+			}
+
+			// Page views by hour of the day, in your time zone.
+			function hours(el, counts) {
+				const w = el.clientWidth;
+				const h = 150;
+				const pad = { l: 4, r: 4, t: 8, b: 22 };
+				const iw = w - pad.l - pad.r;
+				const ih = h - pad.t - pad.b;
+				const max = Math.max(1, ...counts);
+				const cw = iw / 24;
+				let svg = `<line class="baseline" x1="${pad.l}" x2="${pad.l + iw}" y1="${pad.t + ih}" y2="${pad.t + ih}"/>`;
+				counts.forEach((v, i) => {
+					const bh = Math.max(v ? 3 : 0, (v / max) * ih);
+					const bx = pad.l + i * cw + 1;
+					const bw = Math.max(2, cw - 2);
+					const by = pad.t + ih - bh;
+					const r = Math.min(4, bw / 2, bh);
+					// Rounded at the top only, flat on the baseline.
+					if (bh > 0) svg += `<path class="col" d="M${bx},${by + bh}V${by + r}Q${bx},${by} ${bx + r},${by}H${bx + bw - r}Q${bx + bw},${by} ${bx + bw},${by + r}V${by + bh}Z" fill="var(--s1)"/>`;
+					svg += `<rect class="hit" data-i="${i}" x="${pad.l + i * cw}" y="0" width="${cw}" height="${h}"/>`;
+					if (i % 6 === 0 || i === 23) svg += `<text x="${pad.l + i * cw + cw / 2}" y="${h - 6}" text-anchor="middle">${String(i).padStart(2, '0')}</text>`;
+				});
+				el.innerHTML = `<svg height="${h}" role="img" aria-label="Page views by hour of the day">${svg}</svg>`;
+				el.querySelectorAll('.hit').forEach((hit) =>
+					hit.addEventListener('pointerenter', () => {
+						const i = Number(hit.dataset.i);
+						const box = hit.getBoundingClientRect();
+						showTip(`<b>${String(i).padStart(2, '0')}:00–${String(i).padStart(2, '0')}:59</b><br>Page views: <b>${fmt(counts[i])}</b>`, box.left + box.width / 2, box.top + 20);
+					}),
+				);
+				el.addEventListener('pointerleave', hideTip);
+			}
+
+			const split = (title, rows, names) => {
+				const total = rows.reduce((a, r) => a + r.n, 0);
+				if (!total) return `<section><h2>${title}</h2><p class="empty">Nothing yet</p></section>`;
+				const colors = ['--s1', '--s2', '--muted'];
+				const parts = rows.map((r, i) => ({ ...r, c: colors[Math.min(i, 2)], pct: (r.n / total) * 100 }));
+				return `<section><h2>${title}</h2><div class="split" role="img" aria-label="${esc(parts.map((p) => `${names[p.key] ?? p.key} ${Math.round(p.pct)}%`).join(', '))}">${parts
+					.map((p) => `<div style="flex:${p.n};background:var(${p.c})" title="${esc(names[p.key] ?? p.key)}: ${fmt(p.n)}"></div>`)
+					.join('')}</div><div class="split-labels">${parts
+					.map((p) => `<span style="--c:var(${p.c})">${esc(names[p.key] ?? p.key)} <b class="num">${Math.round(p.pct)}%</b> <span class="num" style="color:var(--muted)">(${fmt(p.n)})</span></span>`)
+					.join('')}</div></section>`;
+			};
+
+			// ---------- the page ----------
+			let data = null;
+			let days = 30;
+
+			function render() {
+				const today = startOfDay(new Date());
+				const from = addDays(today, -(days - 1));
+				// Hourly UTC counts → per local day, and per local hour within the period.
+				const byDay = new Map();
+				const hourCounts = Array(24).fill(0);
+				for (const [h, counts] of data.hourly) {
+					const t = new Date(`${h}:00:00Z`);
+					const key = dayKey(t);
+					const day = byDay.get(key) ?? {};
+					for (const [e, n] of Object.entries(counts)) day[e] = (day[e] ?? 0) + n;
+					byDay.set(key, day);
+					if (t >= from) hourCounts[t.getHours()] += counts.pageview ?? 0;
+				}
+				const range = [];
+				for (let d = from; d <= today; d = addDays(d, 1)) range.push(d);
+				const per = (e) => range.map((d) => byDay.get(dayKey(d))?.[e] ?? 0);
+				const total = (e) => per(e).reduce((a, b) => a + b, 0);
+
+				const tiles = TILES.filter(([k]) => k !== 'visit' || data.visits)
+					.map(
+						([k, name]) =>
+							`<div class="tile ${k === 'visit' ? 'is-visits' : ''}"><span class="label">${name}</span><b>${fmt(total(k))}</b>${sparkline(per(k))}</div>`,
+					)
+					.join('');
+				const series = SERIES.filter(([k]) => k !== 'visit' || data.visits).map(([k, name, color]) => ({ name, color, values: per(k) }));
+				const legend = series.length > 1 ? `<div class="legend">${series.map((s) => `<span style="--c:var(${s.color})">${s.name}</span>`).join('')}</div>` : '';
+				const tableRows = range
+					.map((d, i) => `<tr><td>${longDate(d)}</td>${series.map((s) => `<td class="n">${fmt(s.values[i])}</td>`).join('')}</tr>`)
+					.reverse()
+					.join('');
+				const calFrom = addDays(today, -(Math.min(data.maxDays, 366) - 1));
+				const calTitle = data.maxDays > 90 ? 'Page views, last 12 months' : 'Page views, last 13 weeks';
+				const listNote = data.listDays < days ? ` (last ${data.listDays} days)` : '';
+
+				out.innerHTML = `<div class="tiles">${tiles}</div><div class="grid">
+					<section class="wide"><div class="head"><h2>Per day</h2>${legend}</div><div class="chart" id="trend"></div>
+						<details class="table"><summary>Show as a table</summary><div class="scroll"><table><tr><th>Day</th>${series.map((s) => `<th class="n">${s.name}</th>`).join('')}</tr>${tableRows}</table></div></details></section>
+					<section class="wide"><h2>${calTitle}</h2><div class="chart" id="calendar"></div></section>
+					<section><h2>Time of day (your time)</h2><div class="chart" id="hours"></div></section>
+					${split('Devices', data.devices, { mobile: 'Mobile', desktop: 'Desktop' })}
+					${list(`CV downloads${listNote}`, data.downloads)}
+					${list(`Pages${listNote}`, data.pages)}
+					${list(`Came from${listNote}`, data.referrers)}
+					${list(`Outside links clicked${listNote}`, data.outbound)}
+					${list(`Cards opened${listNote}`, data.cards)}
+					${list(`Searches${listNote}`, data.searches)}
+					${list(`Language${listNote}`, data.languages)}
+					${list(`Countries${listNote}`, data.countries)}
+				</div>`;
+				const draw = () => {
+					trend(document.getElementById('trend'), range, series);
+					hours(document.getElementById('hours'), hourCounts);
+				};
+				draw();
+				calendar(document.getElementById('calendar'), byDay, calFrom, today);
+				new ResizeObserver(() => draw()).observe(document.getElementById('trend'));
+			}
+
+			async function load(wanted) {
+				days = wanted;
 				document.querySelectorAll('[data-days]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.days === String(days))));
 				history.replaceState(null, '', `?days=${days}`);
-				out.innerHTML = '<p class="note">Loading…</p>';
-				let data;
 				try {
-					const res = await fetch(`/__stats/api?days=${days}`);
+					const res = await fetch(`${BASE}/api?days=${days}`);
 					data = await res.json();
 					if (!res.ok) throw new Error(data.error || res.statusText);
 				} catch (error) {
 					out.innerHTML = `<p class="error">${esc(error.message)}</p>`;
 					return;
 				}
-				const total = Object.fromEntries(data.events.map((r) => [r.key, r.n]));
-				const tiles = Object.entries(NAMES)
-					.map(([k, name]) => `<div class="tile"><b>${(total[k] ?? 0).toLocaleString('en-US')}</b><span>${name}</span></div>`)
-					.join('');
-				out.innerHTML = `<div class="tiles">${tiles}</div><div class="grid">
-					${chart(data.daily, data.days)}
-					${table('CV downloads', data.downloads)}
-					${table('Pages', data.pages)}
-					${table('Came from', data.referrers)}
-					${table('Outside links clicked', data.outbound)}
-					${table('Cards opened', data.cards)}
-					${table('Searches', data.searches)}
-					${table('Language', data.languages)}
-					${table('Countries', data.countries)}
-					${table('Devices', data.devices)}
-				</div>`;
+				// The year only with the archive (the container); Cloudflare itself keeps 90 days.
+				document.querySelector('[data-days="365"]').hidden = data.maxDays <= 90;
+				if (data.archive) {
+					const since = new Date(`${data.archive}:00:00Z`);
+					document.getElementById('kept').textContent = ` History kept here since ${longDate(since)}.`;
+				}
+				render();
 			}
 
 			document.querySelectorAll('[data-days]').forEach((b) => b.addEventListener('click', () => load(Number(b.dataset.days))));

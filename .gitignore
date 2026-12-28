@@ -29,3 +29,9 @@ pnpm-debug.log*
 # Cloudflare Worker: local secrets and wrangler's state
 .dev.vars*
 .wrangler/
+
+# Statistics container image, built locally (npm run stats:image)
+ladiric-stats.tar
+
+# Personal notes, kept out of the repository
+docs/LINKEDIN.md

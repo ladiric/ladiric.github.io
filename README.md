@@ -47,8 +47,13 @@ npm run dev      # http://localhost:4321
 
 - **`/__edit`** is a form-based editor for `cv.json`. It shows languages side by side, validates
   against the schema, and keeps earlier versions in `.cv-backups/`, which git ignores.
-- **`/__stats`** shows the visit statistics from Cloudflare. It needs `CF_ACCOUNT_ID` and `CF_STATS_TOKEN`
-  in `.env` (see `.env.example`).
+- **`/__stats`** is a dashboard of the visit statistics from Cloudflare: tiles, a daily chart, a calendar
+  and ranked lists. It needs `CF_ACCOUNT_ID` and `CF_STATS_TOKEN` in `.env` (see `.env.example`). The same
+  dashboard also runs at home in a container that keeps the history beyond Cloudflare's three months (see
+  [tools/cv-stats/README.md](tools/cv-stats/README.md)).
+
+Only ladiric.me is counted, never the dev server. To leave out your own browser, open
+https://ladiric.me/?notrack once in it.
 
 ## Project layout
 
@@ -66,7 +71,7 @@ tools/
   pdf/                  Typst template and fonts for the PDF CV
   og/                   Typst template for the share image
   cv-editor/            the /__edit editor (Vite plugin)
-  cv-stats/             the /__stats page (Vite plugin)
+  cv-stats/             the statistics dashboard: /__stats and the home container
 worker/site/            Cloudflare Worker: contact form and event counter
 docs/SETUP.md           step-by-step setup: GitHub, Pages, Cloudflare, search engines
 ```

@@ -1,0 +1,20 @@
+# The statistics dashboard at home. The image is built on your computer (`npm run stats:image`) and imported on
+# the server; it is never downloaded from a registry. On a Synology: Container Manager → Project → Create, point
+# it at a folder holding this file and a .env next to it (CF_ACCOUNT_ID, CF_STATS_TOKEN, optionally
+# STATS_PASSWORD). Then open http://<nas-address>:8080. See README.md in this folder.
+services:
+  stats:
+    image: ladiric-stats:latest
+    # The imported image only: never look for it online.
+    pull_policy: never
+    container_name: ladiric-stats
+    restart: unless-stopped
+    ports:
+      # The NAS port on the left (STATS_PORT in .env, default 8080); the container always listens on 8080.
+      - "${STATS_PORT:-8080}:8080"
+    env_file: .env
+    environment:
+      TZ: Europe/Stockholm
+    volumes:
+      # The archive of hourly counts: the history beyond Cloudflare's three months. Keep it backed up.
+      - ./data:/data

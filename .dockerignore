@@ -1,0 +1,11 @@
+# Only the statistics container is built from here (tools/cv-stats/Dockerfile); keep secrets and bulk out.
+.env
+.env.*
+.git
+node_modules
+dist
+.astro
+.cv-backups
+.wrangler
+.dev.vars*
+ladiric-stats.tar
