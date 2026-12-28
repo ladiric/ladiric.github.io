@@ -51,7 +51,8 @@ export function cvStructuredData(view: View, lang: string) {
 		url,
 		name: cvTitle(view, lang),
 		inLanguage: lang,
-		dateModified: lastUpdated,
+		// Google wants a full date and time here (a plain date fails its Rich Results Test).
+		dateModified: `${lastUpdated}T00:00:00Z`,
 		mainEntity: person,
 	};
 }
